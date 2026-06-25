@@ -1,0 +1,40 @@
+/* Schafer Method — Typography tokens
+   One typeface, four weights. Display = Black Italic (the loud hero voice);
+   UI labels/buttons = Medium with +4% tracking, UPPERCASE for eyebrows;
+   body = Regular at 1.4 line-height. */
+
+:root {
+  --font-sans: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Weights */
+  --fw-regular: 400; /* @kind font */
+  --fw-medium: 500; /* @kind font */
+  --fw-bold: 700; /* @kind font */
+  --fw-black: 900; /* @kind font */
+
+  /* Type scale (px values measured from the source) */
+  --fs-display: 70px;   /* hero — Black Italic */
+  --fs-h1: 46px;
+  --fs-h2: 40px;
+  --fs-h3: 32px;
+  --fs-title: 24px;     /* counters, plan titles — Medium */
+  --fs-lead: 16px;      /* lead paragraph / pillar title */
+  --fs-body: 14px;      /* default body */
+  --fs-label: 12px;     /* UI labels, buttons, captions */
+  --fs-eyebrow: 11px;   /* tracked uppercase eyebrow (e.g. "ONLINE") */
+
+  /* Line heights */
+  --lh-tight: 1;        /* @kind font */ /* headings, labels */
+  --lh-body: 1.4;       /* @kind font */ /* paragraphs */
+
+  /* Letter spacing */
+  --ls-label: 0.04em;   /* default UI tracking */
+  --ls-eyebrow: 0.4em;  /* wide-tracked eyebrow caps */
+
+  /* Semantic text roles */
+  --text-display: italic var(--fw-black) var(--fs-display)/var(--lh-tight) var(--font-display);
+  --text-title:   var(--fw-medium) var(--fs-title)/var(--lh-tight) var(--font-sans);
+  --text-body:    var(--fw-regular) var(--fs-body)/var(--lh-body) var(--font-sans);
+  --text-label:   var(--fw-medium) var(--fs-label)/var(--lh-tight) var(--font-sans);
+}

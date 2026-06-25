@@ -1,0 +1,24 @@
+/* Shared page chrome styles for the Schafer Method product pages. */
+*{box-sizing:border-box;}
+html,body{margin:0;background:var(--navy);font-family:var(--font-sans);-webkit-font-smoothing:antialiased;color:#fff;}
+#root{max-width:1440px;margin:0 auto;overflow:hidden;position:relative;}
+a{color:inherit;}
+.kmenu .kmenu-rule{height:1.5px;width:100%;background:var(--ball);border-radius:2px;transform:scaleX(0);transform-origin:left;transition:transform .22s ease;}
+.kmenu:hover .kmenu-rule,.kmenu[data-active="true"] .kmenu-rule{transform:scaleX(1);}
+.kbtn{transition:transform .12s ease;}
+.kbtn .kbtn-pill,.kbtn .kbtn-circle{transition:filter .15s ease,background .15s ease;}
+.kbtn:hover .kbtn-pill,.kbtn:hover .kbtn-circle{filter:brightness(1.06);}
+.kbtn:active{transform:scale(.97);}
+.kicb{transition:transform .12s ease,background .15s ease,filter .15s ease;}
+.kicb:hover{filter:brightness(1.08);}
+.kicb:active{transform:scale(.92);}
+.chip{appearance:none;cursor:pointer;font-family:var(--font-sans);font-weight:500;font-size:13px;letter-spacing:.04em;
+  padding:9px 18px;border-radius:100px;border:1px solid var(--white-40);background:transparent;color:#fff;transition:all .16s ease;}
+.chip:hover{background:var(--white-16);}
+.chip[data-on="true"]{background:var(--ball);color:var(--navy);border-color:var(--ball);}
+.field{width:100%;height:48px;padding:0 16px;border-radius:6px;border:1px solid var(--white-40);background:var(--white-16);
+  color:#fff;font-family:var(--font-sans);font-size:14px;outline:none;transition:border-color .15s ease;}
+.field:focus{border-color:var(--ball);}
+.field::placeholder{color:rgba(255,255,255,.45);}
+.prodcard{transition:transform .2s ease, box-shadow .2s ease;}
+.prodcard:hover{transform:translateY(-4px);}

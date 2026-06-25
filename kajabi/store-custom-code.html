@@ -1,0 +1,450 @@
+<!--
+  ================================================================
+  SCHAFER METHOD — Store Page Custom Code
+  ================================================================
+  Как добавить на Kajabi:
+
+  1. ШРИФТ (один раз для всего сайта)
+     Settings → Site Details → Custom Code → Head:
+     <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+
+  2. CSS
+     Website → Theme → Edit CSS → вставить содержимое блока <style> ниже
+     (или Settings → Custom Code → CSS, если поддерживается темой)
+
+  3. JavaScript
+     Settings → Custom Code → Body (End of Body)
+     Вставить содержимое блока <script> ниже
+  ================================================================
+-->
+
+
+<!-- ═══════════════════════ CSS ═══════════════════════════════ -->
+<style>
+/* ── Design tokens ──────────────────────────────────────────── */
+:root {
+  --navy:      rgb(19, 29, 42);
+  --navy-deep: rgb(15, 23, 34);
+  --ball:      rgb(223, 255, 41);
+  --white-16:  rgba(255,255,255,.16);
+  --white-40:  rgba(255,255,255,.4);
+  --font:      "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* ── Global ─────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+body, body#encore-theme {
+  background: var(--navy) !important;
+  font-family: var(--font) !important;
+  color: #fff !important;
+}
+main { background: var(--navy) !important; }
+
+/* ── Header / Nav ───────────────────────────────────────────── */
+.header {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 200 !important;
+  background: rgba(19,29,42,.78) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border-bottom: 1px solid var(--white-16) !important;
+  font-family: var(--font) !important;
+}
+.header .logo__image { filter: brightness(0) invert(1); }
+.header a, .header .dropdown__trigger,
+.header a.link-list__link { color: #fff !important; font-family: var(--font) !important; }
+.header .user__avatar { border-radius: 100px; }
+
+/* ── Hero ───────────────────────────────────────────────────── */
+#section-1593046296756 {
+  min-height: 520px !important;
+  background-position: center 30% !important;
+  display: flex !important;
+  align-items: center !important;
+}
+#section-1593046296756 .section__overlay {
+  background: linear-gradient(180deg,
+    rgba(19,29,42,.55) 0%,
+    rgba(19,29,42,.35) 40%,
+    rgba(19,29,42,.98) 100%) !important;
+}
+#section-1593046296756 .sizer {
+  padding-top: 120px !important;
+  padding-bottom: 96px !important;
+  position: relative !important;
+  z-index: 1 !important;
+}
+/* Eyebrow label above h1 */
+#section-1593046296756 .block::before {
+  content: '● THE COACHING VAULT' !important;
+  display: block !important;
+  font-family: var(--font) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: .4em !important;
+  color: var(--ball) !important;
+  margin-bottom: 20px !important;
+}
+#section-1593046296756 h1 {
+  font-family: var(--font) !important;
+  font-size: clamp(48px, 8vw, 88px) !important;
+  font-weight: 900 !important;
+  font-style: italic !important;
+  line-height: .92 !important;
+  letter-spacing: .01em !important;
+  color: #fff !important;
+  text-transform: none !important;
+  margin: 0 !important;
+}
+
+/* ── Products section background ────────────────────────────── */
+#section-1593046178513 { background: var(--navy) !important; }
+#section-1593046178513 .section__overlay { background: var(--navy) !important; }
+#section-1593046178513 .sizer { padding-bottom: 80px !important; }
+#section-1593046178513 .container { position: relative; z-index: 1; }
+
+/* ── Save-more lime card ────────────────────────────────────── */
+#block-1643566181633 {
+  width: 100% !important;
+  position: static !important;
+  left: auto !important;
+  transform: none !important;
+  background: var(--ball) !important;
+  border-radius: 20px !important;
+  padding: 48px !important;
+  margin-bottom: 48px !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+#block-1643566181633 .block {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+}
+#block-1643566181633 .sm-strip-header {
+  display: flex !important;
+  align-items: flex-end !important;
+  justify-content: space-between !important;
+  gap: 40px !important;
+  margin-bottom: 32px !important;
+  flex-wrap: wrap !important;
+}
+#block-1643566181633 h2 {
+  font-family: var(--font) !important;
+  font-size: clamp(28px, 3.6vw, 48px) !important;
+  font-weight: 900 !important;
+  font-style: italic !important;
+  line-height: .96 !important;
+  letter-spacing: .01em !important;
+  color: var(--navy) !important;
+  margin: 0 !important;
+  max-width: 520px !important;
+}
+#block-1643566181633 .sm-strip-desc {
+  max-width: 300px !important;
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+  color: rgba(3,3,4,.7) !important;
+}
+/* Hide original raw paragraphs — JS injects structured tier cards instead */
+#block-1643566181633 p { display: none !important; }
+
+/* ── Tier cards (DOM built by JS below) ─────────────────────── */
+.sm-tier-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 16px !important;
+}
+.sm-tier {
+  border-radius: 16px !important;
+  padding: 24px !important;
+  background: transparent !important;
+  border: 1.5px solid rgba(3,3,4,.22) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+  font-family: var(--font) !important;
+}
+.sm-tier-label {
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: rgba(3,3,4,.7) !important;
+  letter-spacing: .03em !important;
+}
+.sm-tier-pct {
+  display: flex !important;
+  align-items: baseline !important;
+  gap: 6px !important;
+}
+.sm-tier-num {
+  font-size: 52px !important;
+  font-weight: 900 !important;
+  font-style: italic !important;
+  line-height: 1 !important;
+  color: var(--navy) !important;
+  font-family: var(--font) !important;
+}
+.sm-tier-unit {
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: rgba(3,3,4,.6) !important;
+}
+.sm-tier-code-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+.sm-tier-code-lbl {
+  font-size: 11px !important;
+  letter-spacing: .08em !important;
+  color: rgba(3,3,4,.5) !important;
+  font-weight: 500 !important;
+}
+.sm-tier-code {
+  font-weight: 700 !important;
+  font-size: 14px !important;
+  letter-spacing: .14em !important;
+  padding: 5px 12px !important;
+  border-radius: 6px !important;
+  border: 1px dashed rgba(3,3,4,.32) !important;
+  color: var(--navy) !important;
+  font-family: var(--font) !important;
+}
+
+/* ── Product cards ──────────────────────────────────────────── */
+.block-type--offer .block {
+  background: var(--navy-deep) !important;
+  border: none !important;
+  border-radius: 20px !important;
+  box-shadow: inset 0 0 0 1px var(--white-16) !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  transition: box-shadow .22s !important;
+}
+.block-type--offer .block:hover {
+  box-shadow: inset 0 0 0 1.5px rgba(223,255,41,.55) !important;
+}
+.block-type--offer .card {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+}
+.block-type--offer .card__image {
+  width: 100% !important;
+  height: 220px !important;
+  object-fit: cover !important;
+  border-radius: 0 !important;
+  display: block !important;
+}
+.block-type--offer .card__body {
+  background: transparent !important;
+  padding: 20px 22px 22px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 !important;
+  gap: 8px !important;
+}
+.block-type--offer .card__title {
+  font-family: var(--font) !important;
+  font-size: 19px !important;
+  font-weight: 500 !important;
+  letter-spacing: .02em !important;
+  line-height: 1.2 !important;
+  color: #fff !important;
+  margin: 0 !important;
+}
+.block-type--offer .card__text {
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  color: rgba(255,255,255,.6) !important;
+  flex: 1 !important;
+  margin: 0 !important;
+}
+.block-type--offer .card__price {
+  font-family: var(--font) !important;
+  font-size: 22px !important;
+  font-weight: 900 !important;
+  font-style: italic !important;
+  color: var(--ball) !important;
+  margin: 4px 0 0 !important;
+}
+.block-type--offer .cta__wrapper {
+  margin-top: 14px !important;
+  justify-content: flex-start !important;
+}
+.block-type--offer .btn {
+  height: 40px !important;
+  padding: 0 20px !important;
+  border-radius: 100px !important;
+  background: var(--ball) !important;
+  border: none !important;
+  color: var(--navy) !important;
+  font-family: var(--font) !important;
+  font-weight: 700 !important;
+  font-size: 12px !important;
+  letter-spacing: .06em !important;
+  text-transform: uppercase !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  width: auto !important;
+  transition: filter .15s !important;
+  line-height: 1 !important;
+}
+.block-type--offer .btn:hover {
+  background: var(--ball) !important;
+  color: var(--navy) !important;
+  filter: brightness(1.07) !important;
+}
+
+/* ── How to Apply ───────────────────────────────────────────── */
+#block-1780076391053 { margin-top: 56px !important; }
+#block-1780076391053 .block {
+  background: var(--navy-deep) !important;
+  border: none !important;
+  border-radius: 20px !important;
+  box-shadow: inset 0 0 0 1px var(--white-16) !important;
+  padding: 44px !important;
+}
+#section-1593046178513 h3 {
+  font-family: var(--font) !important;
+  font-size: clamp(24px, 3vw, 40px) !important;
+  font-weight: 900 !important;
+  color: #fff !important;
+  letter-spacing: .02em !important;
+  margin-bottom: 36px !important;
+}
+#block-1780076391053 ol {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 28px !important;
+  counter-reset: howto !important;
+}
+#block-1780076391053 ol li {
+  counter-increment: howto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+}
+#block-1780076391053 ol li::before {
+  content: "0" counter(howto) !important;
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 100px !important;
+  background: var(--ball) !important;
+  color: var(--navy) !important;
+  font-weight: 700 !important;
+  font-size: 13px !important;
+  letter-spacing: .12em !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  font-family: var(--font) !important;
+}
+#block-1780076391053 ol li p {
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+  color: rgba(255,255,255,.65) !important;
+  margin: 0 !important;
+}
+
+/* ── Footer ─────────────────────────────────────────────────── */
+.footer, footer.footer {
+  background: var(--navy-deep) !important;
+  border-top: 1px solid var(--white-16) !important;
+}
+.footer .copyright {
+  color: rgba(255,255,255,.5) !important;
+  font-size: 12px !important;
+  letter-spacing: .04em !important;
+  font-family: var(--font) !important;
+}
+.footer a, .footer .link-list__link {
+  color: rgba(255,255,255,.65) !important;
+  font-family: var(--font) !important;
+}
+.footer a:hover { color: #fff !important; }
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .sm-tier-grid { grid-template-columns: 1fr 1fr !important; }
+  #block-1780076391053 ol { grid-template-columns: 1fr 1fr !important; }
+}
+@media (max-width: 600px) {
+  #block-1643566181633 { padding: 32px 20px !important; }
+  .sm-tier-grid { grid-template-columns: 1fr !important; }
+  #block-1780076391053 ol { grid-template-columns: 1fr !important; }
+  #block-1780076391053 .block { padding: 28px !important; }
+}
+</style>
+
+
+<!-- ═══════════════════════ JavaScript ════════════════════════ -->
+<script>
+(function () {
+  var TIERS = [
+    { label: 'Buy 2 modules', off: 14, code: '2TEST' },
+    { label: 'Buy 4 modules', off: 20, code: '4TEST' },
+    { label: 'Buy 5 modules', off: 25, code: '5TEST' },
+  ];
+
+  function buildTiers() {
+    var block = document.getElementById('block-1643566181633');
+    if (!block) return;
+
+    // Wrap h2 + description in a flex header row
+    var h2 = block.querySelector('h2');
+    if (h2 && !block.querySelector('.sm-strip-header')) {
+      var header = document.createElement('div');
+      header.className = 'sm-strip-header';
+
+      var desc = document.createElement('p');
+      desc.className = 'sm-strip-desc';
+      desc.style.cssText = 'display:block!important';
+      desc.textContent = 'Add modules to your cart, then enter the matching code at checkout. The discount applies to your entire order.';
+
+      h2.parentNode.insertBefore(header, h2);
+      header.appendChild(h2);
+      header.appendChild(desc);
+    }
+
+    // Build tier grid (idempotent)
+    if (block.querySelector('.sm-tier-grid')) return;
+
+    var grid = document.createElement('div');
+    grid.className = 'sm-tier-grid';
+
+    TIERS.forEach(function (t) {
+      var card = document.createElement('div');
+      card.className = 'sm-tier';
+      card.innerHTML =
+        '<span class="sm-tier-label">' + t.label + '</span>' +
+        '<div class="sm-tier-pct">' +
+          '<span class="sm-tier-num">' + t.off + '%</span>' +
+          '<span class="sm-tier-unit">off everything</span>' +
+        '</div>' +
+        '<div class="sm-tier-code-row">' +
+          '<span class="sm-tier-code-lbl">CODE</span>' +
+          '<span class="sm-tier-code">' + t.code + '</span>' +
+        '</div>';
+      grid.appendChild(card);
+    });
+
+    var innerBlock = block.querySelector('.block') || block;
+    innerBlock.appendChild(grid);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', buildTiers);
+  } else {
+    buildTiers();
+  }
+})();
+</script>

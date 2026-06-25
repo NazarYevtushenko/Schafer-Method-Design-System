@@ -1,0 +1,14 @@
+/* Generated from Figma Variables. First mode = :root default.
+   FLOAT tokens are unitless — multiply by 1px in calc() where a length is needed. */
+
+:root {
+  --ball: rgb(223,255,41); /* @kind color */
+  --black-20: rgba(0,0,0,0.2); /* @kind color */
+  --black-40: rgba(0,0,0,0.4); /* @kind color */
+  --bone: rgb(231,222,205); /* @kind color */
+  --dark-24: rgba(3,3,4,0.24); /* @kind color */
+  --navy: rgb(19,29,42); /* @kind color */
+  --whie-40: rgba(255,255,255,0.4); /* @kind color */
+  --white-16: rgba(255,255,255,0.16); /* @kind color */
+  --white: rgb(255,255,255); /* @kind color */
+}

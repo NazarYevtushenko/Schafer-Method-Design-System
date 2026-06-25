@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Store — The Schafer Method</title>
+
+<!--
+  ================================================================
+  KAJABI SETUP
+  ================================================================
+  1. Go to Settings → Site Details → Custom Code → Head
+     Paste the <link> tag below (font)
+
+  2. Create a Landing Page → add a "Custom HTML" section
+     Paste everything from <nav> to the closing </script> tag
+
+  3. Find every "KAJABI:" comment in this file and replace
+     the placeholder URLs with your real values
+
+  Option B: Upload this file as a standalone Kajabi custom page
+  via Pages → Create Page → Custom Page
+  ================================================================
+-->
+
+<!-- KAJABI: Add this to Site Details → Custom Code → Head -->
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet" />
+
+<style>
+/* ── Tokens ───────────────────────────── */
+:root {
+  --navy:      rgb(19, 29, 42);
+  --navy-deep: rgb(15, 23, 34);
+  --ball:      rgb(223, 255, 41);
+  --white:     rgb(255, 255, 255);
+  --white-40:  rgba(255, 255, 255, 0.4);
+  --white-16:  rgba(255, 255, 255, 0.16);
+  --font:      "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* ── Reset ───────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--navy); font-family: var(--font); -webkit-font-smoothing: antialiased; color: #fff; }
+a { color: inherit; text-decoration: none; }
+button { font-family: var(--font); cursor: pointer; }
+img { display: block; }
+
+/* ── Page wrapper ───────────────────────────── */
+.sm { max-width: 1440px; margin: 0 auto; position: relative; overflow-x: hidden; background: var(--navy); }
+
+/* ── Logo ───────────────────────────── */
+.sm-logo { display: inline-flex; align-items: center; gap: 14px; color: #fff; }
+.sm-logo svg { flex-shrink: 0; }
+.sm-logo-text { display: flex; flex-direction: column; line-height: 1; }
+.sm-logo-word { font-weight: 900; font-style: italic; font-size: 17px; letter-spacing: .01em; }
+.sm-logo-sub  { font-weight: 700; font-size: 7px; letter-spacing: .4em; margin-top: 3px; opacity: .85; }
+
+/* ── Nav ───────────────────────────── */
+.sm-nav {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 22px 60px;
+  background: rgba(19,29,42,.72);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--white-16);
+}
+.sm-nav-links { display: flex; gap: 36px; }
+.sm-navlink {
+  position: relative; display: inline-flex; flex-direction: column; gap: 8px;
+  background: none; border: none; padding: 0;
+  font-weight: 500; font-size: 12px; letter-spacing: .04em; color: #fff;
+}
+.sm-navlink-rule {
+  height: 1.5px; width: 100%; background: var(--ball); border-radius: 2px;
+  transform: scaleX(0); transform-origin: left; transition: transform .22s ease;
+}
+.sm-navlink:hover .sm-navlink-rule,
+.sm-navlink.active .sm-navlink-rule { transform: scaleX(1); }
+
+/* Cart button */
+.sm-cart-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  height: 40px; padding: 0 8px 0 18px; border-radius: 100px;
+  background: var(--white-16); border: 1px solid var(--white-40);
+  color: #fff; font-weight: 500; font-size: 12px; letter-spacing: .04em;
+  transition: filter .15s;
+}
+.sm-cart-btn:hover { filter: brightness(1.08); }
+.sm-cart-count {
+  min-width: 24px; height: 24px; padding: 0 7px; border-radius: 100px;
+  background: var(--white-40); color: var(--navy);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 12px; transition: background .2s;
+}
+.sm-cart-count.has-items { background: var(--ball); }
+
+/* ── Tag ───────────────────────────── */
+.sm-tag {
+  display: inline-flex; align-items: center;
+  height: 28px; padding: 0 12px; border-radius: 100px;
+  font-weight: 500; font-size: 12px; letter-spacing: .04em; white-space: nowrap;
+}
+.sm-tag-accent  { background: var(--ball);     color: var(--navy); }
+.sm-tag-outline { background: transparent;      color: #fff; border: 1px solid var(--white-40); }
+.sm-tag-glass   { background: var(--white-16);  color: #fff; }
+
+/* ── Button ───────────────────────────── */
+.sm-btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: none; border: none; padding: 0; cursor: pointer;
+  transition: transform .12s;
+}
+.sm-btn:active { transform: scale(.97); }
+.sm-btn-pill {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  height: 36px; padding: 0 16px; border-radius: 100px;
+  font-weight: 500; font-size: 12px; letter-spacing: .04em; white-space: nowrap;
+  transition: filter .15s;
+}
+.sm-btn-pill:hover { filter: brightness(1.06); }
+.sm-btn-circle {
+  width: 36px; height: 36px; border-radius: 100px;
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  transition: filter .15s;
+}
+.sm-btn-circle:hover { filter: brightness(1.06); }
+.sm-btn-lg .sm-btn-pill  { height: 44px; padding: 0 20px; }
+.sm-btn-lg .sm-btn-circle { width: 44px; height: 44px; }
+.sm-btn-fw { width: 100%; }
+.sm-btn-fw .sm-btn-pill { width: 100%; }
+
+.sm-btn-accent .sm-btn-pill, .sm-btn-accent .sm-btn-circle { background: var(--ball); color: var(--navy); }
+.sm-btn-light  .sm-btn-pill, .sm-btn-light  .sm-btn-circle { background: var(--white); color: var(--navy); }
+.sm-btn-glass  .sm-btn-pill, .sm-btn-glass  .sm-btn-circle { background: var(--white-16); color: #fff; border: 1px solid var(--white-40); }
+
+.sm-btn-price {
+  display: inline-flex; align-items: center;
+  height: 28px; padding: 0 12px; border-radius: 100px;
+  background: var(--navy); color: var(--ball); font-weight: 500; font-size: 12px;
+}
+
+/* Icon button */
+.sm-icb {
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 100px; border: none; cursor: pointer;
+  transition: filter .15s, transform .12s;
+}
+.sm-icb:hover  { filter: brightness(1.08); }
+.sm-icb:active { transform: scale(.92); }
+
+/* ── Eyebrow ───────────────────────────── */
+.sm-eyebrow {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 11px; font-weight: 700; letter-spacing: .4em; color: var(--ball);
+}
+.sm-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ball); flex-shrink: 0; }
+
+/* ── Hero ───────────────────────────── */
+.sm-hero {
+  position: relative; overflow: hidden;
+  padding: 120px 60px 96px;
+}
+.sm-hero-bg {
+  position: absolute; inset: 0;
+  background-size: cover; background-position: center 30%;
+}
+.sm-hero-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(19,29,42,.55) 0%, rgba(19,29,42,.35) 40%, rgba(19,29,42,.95) 100%);
+}
+.sm-hero-content { position: relative; display: flex; flex-direction: column; gap: 20px; max-width: 760px; }
+.sm-hero h1 { font-weight: 900; font-style: italic; font-size: 88px; line-height: .92; letter-spacing: .01em; color: #fff; }
+.sm-hero p  { max-width: 560px; font-size: 15px; line-height: 1.5; color: rgba(255,255,255,.85); }
+
+/* ── Save Strip ───────────────────────────── */
+.sm-strip { padding: 72px 60px; background: var(--ball); }
+.sm-strip-header {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 40px; margin-bottom: 36px; flex-wrap: wrap;
+}
+.sm-strip h2 { font-weight: 900; font-style: italic; font-size: 52px; line-height: .96; letter-spacing: .01em; color: var(--navy); max-width: 620px; }
+.sm-strip p  { max-width: 320px; font-size: 14px; line-height: 1.5; color: rgba(3,3,4,.7); }
+.sm-tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.sm-tier {
+  border-radius: 20px; padding: 28px;
+  background: transparent; border: 1.5px solid rgba(3,3,4,.22);
+  display: flex; flex-direction: column; gap: 18px; transition: all .3s;
+}
+.sm-tier.unlocked { background: var(--navy); border-color: var(--navy); }
+.sm-tier-top { display: flex; align-items: center; justify-content: space-between; }
+.sm-tier-label { font-size: 13px; font-weight: 500; letter-spacing: .04em; color: rgba(3,3,4,.7); }
+.sm-tier.unlocked .sm-tier-label { color: var(--ball); }
+.sm-tier-badge {
+  font-size: 10px; font-weight: 700; letter-spacing: .2em;
+  color: var(--navy); background: var(--ball);
+  padding: 4px 9px; border-radius: 100px; display: none;
+}
+.sm-tier.active .sm-tier-badge { display: block; }
+.sm-tier-pct { display: flex; align-items: baseline; gap: 8px; }
+.sm-tier-num  { font-size: 56px; font-weight: 900; font-style: italic; line-height: 1; color: var(--navy); }
+.sm-tier.unlocked .sm-tier-num { color: #fff; }
+.sm-tier-unit { font-size: 13px; font-weight: 500; color: rgba(3,3,4,.6); }
+.sm-tier.unlocked .sm-tier-unit { color: rgba(255,255,255,.7); }
+.sm-tier-code-row { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+.sm-tier-code-lbl { font-size: 11px; letter-spacing: .04em; color: rgba(3,3,4,.5); }
+.sm-tier.unlocked .sm-tier-code-lbl { color: rgba(255,255,255,.55); }
+.sm-tier-code {
+  font-weight: 700; font-size: 14px; letter-spacing: .12em;
+  padding: 6px 12px; border-radius: 6px;
+  border: 1px dashed rgba(3,3,4,.3); color: var(--navy);
+}
+.sm-tier.unlocked .sm-tier-code { border-color: var(--ball); color: var(--ball); }
+
+/* ── Products ───────────────────────────── */
+.sm-products { padding: 80px 60px; }
+.sm-products-hd {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 24px; margin-bottom: 40px; flex-wrap: wrap;
+}
+.sm-products-hd h2 { font-weight: 900; font-size: 44px; line-height: 1; letter-spacing: .02em; color: #fff; }
+.sm-products-meta { font-size: 13px; letter-spacing: .04em; color: rgba(255,255,255,.55); }
+.sm-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.sm-card {
+  position: relative; border-radius: 20px; overflow: hidden;
+  background: var(--navy-deep); box-shadow: inset 0 0 0 1px var(--white-16);
+  display: flex; flex-direction: column; transition: box-shadow .2s;
+}
+.sm-card.in-cart { box-shadow: inset 0 0 0 1.5px var(--ball); }
+.sm-card-img { position: relative; height: 240px; overflow: hidden; }
+.sm-card-img img { width: 100%; height: 100%; object-fit: cover; }
+.sm-card-scrim {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(3,3,4,.35) 0%, rgba(3,3,4,0) 45%, rgba(15,23,34,.85) 100%);
+}
+.sm-card-logo { position: absolute; left: 18px; top: 18px; }
+.sm-card-badge {
+  position: absolute; right: 18px; top: 18px;
+  min-width: 26px; height: 26px; padding: 0 8px; border-radius: 100px;
+  background: var(--ball); color: var(--navy);
+  display: none; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 13px;
+}
+.sm-card-badge.show { display: inline-flex; }
+.sm-card-body { display: flex; flex-direction: column; gap: 12px; padding: 22px 24px 24px; flex: 1; }
+.sm-card-body h3 { font-size: 20px; font-weight: 500; letter-spacing: .02em; line-height: 1.15; color: #fff; }
+.sm-card-body p  { font-size: 13px; line-height: 1.5; color: rgba(255,255,255,.65); flex: 1; }
+.sm-card-footer  { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 6px; }
+.sm-card-price   { font-size: 22px; font-weight: 900; font-style: italic; color: var(--ball); }
+.sm-stepper      { display: none; align-items: center; gap: 8px; }
+.sm-stepper.show { display: flex; }
+.sm-stepper-qty  { min-width: 18px; text-align: center; font-size: 15px; font-weight: 700; color: #fff; }
+
+/* ── How To ───────────────────────────── */
+.sm-howto { padding: 80px 60px; background: var(--navy-deep); }
+.sm-howto h2 { font-weight: 900; font-size: 44px; line-height: 1; letter-spacing: .02em; color: #fff; margin-bottom: 48px; }
+.sm-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+.sm-step  { display: flex; flex-direction: column; gap: 16px; }
+.sm-step-num {
+  font-size: 13px; font-weight: 700; letter-spacing: .2em; color: var(--navy);
+  background: var(--ball); width: 40px; height: 40px; border-radius: 100px;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.sm-step h3 { font-size: 18px; font-weight: 500; color: #fff; line-height: 1.2; }
+.sm-step p  { font-size: 13px; line-height: 1.5; color: rgba(255,255,255,.62); }
+
+/* ── Pricing ───────────────────────────── */
+.sm-pricing { padding: 80px 60px; }
+.sm-pricing-hd { display: grid; grid-template-columns: 1fr 0.5fr; gap: 40px; align-items: start; margin-bottom: 56px; }
+.sm-pricing h2 { font-weight: 900; font-style: italic; font-size: 60px; line-height: 1; letter-spacing: .01em; color: #fff; }
+.sm-pricing-intro { display: flex; flex-direction: column; gap: 24px; padding-top: 8px; }
+.sm-pricing-intro p { font-size: 14px; line-height: 1.5; color: rgba(255,255,255,.82); }
+.sm-plans { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.sm-plan {
+  position: relative; overflow: hidden; border-radius: 20px; padding: 24px;
+  min-height: 420px; display: flex; flex-direction: column; justify-content: space-between;
+  background: linear-gradient(180deg, rgba(3,3,4,0) 0%, rgba(3,3,4,.7) 100%), var(--navy-deep);
+  box-shadow: inset 0 0 0 1px var(--white-16);
+}
+.sm-plan.highlight { box-shadow: inset 0 0 0 1.5px var(--ball); }
+.sm-plan-bg {
+  position: absolute; right: -40px; top: 40px;
+  width: 320px; height: 320px; opacity: .14;
+  background-size: cover; background-position: center;
+  border-radius: 20px; transform: rotate(-12deg);
+}
+.sm-plan-top { position: relative; display: flex; flex-direction: column; gap: 24px; }
+.sm-plan-title-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.sm-plan-title-row h3 { font-size: 24px; font-weight: 500; letter-spacing: .02em; color: #fff; }
+.sm-plan-features { display: flex; flex-direction: column; gap: 12px; }
+.sm-plan-feat { display: flex; align-items: center; gap: 10px; }
+.sm-plan-feat-icon {
+  width: 18px; height: 18px; border-radius: 50%; background: var(--ball);
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.sm-plan-feat span:last-child { font-size: 14px; color: rgba(255,255,255,.9); }
+.sm-plan-bottom {
+  position: relative; display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 16px; margin-top: 32px;
+}
+.sm-plan-price-lbl { font-size: 12px; letter-spacing: .04em; color: rgba(255,255,255,.6); margin-bottom: 6px; }
+.sm-plan-amount    { font-size: 40px; font-weight: 900; font-style: italic; color: #fff; }
+.sm-plan-unit      { font-size: 12px; color: var(--ball); letter-spacing: .04em; margin-left: 10px; }
+
+/* ── FAQ ───────────────────────────── */
+.sm-faq { position: relative; overflow: hidden; padding: 80px 60px; }
+.sm-faq-bg { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.sm-faq-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(rgba(15,23,34,.82), rgba(15,23,34,.97));
+}
+.sm-faq-eyebrow { position: relative; margin-bottom: 28px; }
+.sm-faq-layout  { position: relative; display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 80px; align-items: start; }
+.sm-faq-left    { display: flex; flex-direction: column; gap: 28px; }
+.sm-faq-left h2 { font-weight: 900; font-size: 56px; line-height: 1; letter-spacing: .02em; color: #fff; }
+.sm-guarantee {
+  background: var(--white-16); border: 1px solid var(--white-40); border-radius: 5px;
+  padding: 24px; display: flex; flex-direction: column; gap: 12px;
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+.sm-guarantee h3 { font-size: 24px; font-weight: 500; color: #fff; }
+.sm-guarantee p  { font-size: 14px; line-height: 1.5; color: rgba(255,255,255,.8); }
+.sm-faq-item    { border-bottom: 1px solid var(--white-16); padding: 20px 0; }
+.sm-faq-btn     {
+  background: none; border: none; cursor: pointer; width: 100%;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0; text-align: left;
+}
+.sm-faq-q       { font-size: 16px; font-weight: 500; color: #fff; line-height: 1.4; }
+.sm-faq-icon    {
+  width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%;
+  background: var(--white-16); display: inline-flex; align-items: center; justify-content: center;
+  transition: background .18s;
+}
+.sm-faq-item.open .sm-faq-icon { background: var(--ball); }
+.sm-faq-body    { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .24s ease; }
+.sm-faq-item.open .sm-faq-body { grid-template-rows: 1fr; }
+.sm-faq-body > div { overflow: hidden; }
+.sm-faq-body p  { padding-top: 14px; font-size: 14px; line-height: 1.5; color: rgba(255,255,255,.75); }
+
+/* ── Footer ───────────────────────────── */
+.sm-footer { background: var(--navy-deep); padding: 64px 60px 40px; display: flex; flex-direction: column; gap: 48px; }
+.sm-footer-grid { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: 40px; }
+.sm-footer-brand { display: flex; flex-direction: column; gap: 16px; max-width: 320px; }
+.sm-footer-brand p { font-size: 14px; line-height: 1.5; color: rgba(255,255,255,.6); }
+.sm-footer-col { display: flex; flex-direction: column; gap: 14px; }
+.sm-footer-col-hd { font-size: 11px; font-weight: 700; letter-spacing: .3em; color: var(--ball); }
+.sm-footer-col a { font-size: 14px; color: rgba(255,255,255,.72); }
+.sm-footer-col a:hover { color: #fff; }
+.sm-footer-bottom {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 24px; border-top: 1px solid var(--white-16); flex-wrap: wrap; gap: 16px;
+}
+.sm-footer-copy { font-size: 12px; color: rgba(255,255,255,.5); letter-spacing: .04em; }
+
+/* ── Cart Overlay + Drawer ───────────────────────────── */
+.sm-overlay {
+  position: fixed; inset: 0; background: rgba(3,3,4,.5);
+  opacity: 0; pointer-events: none; transition: opacity .3s; z-index: 40;
+}
+.sm-overlay.open { opacity: 1; pointer-events: auto; }
+.sm-drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; width: 420px; max-width: 100%;
+  background: var(--navy); border-left: 1px solid var(--white-16);
+  transform: translateX(100%); transition: transform .34s cubic-bezier(.4,0,.1,1);
+  z-index: 41; display: flex; flex-direction: column;
+}
+.sm-drawer.open { transform: translateX(0); }
+.sm-drawer-hd {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 24px 28px; border-bottom: 1px solid var(--white-16);
+}
+.sm-drawer-hd-title { font-size: 20px; font-weight: 500; color: #fff; }
+.sm-drawer-items { flex: 1; overflow-y: auto; padding: 20px 28px; display: flex; flex-direction: column; gap: 16px; }
+.sm-drawer-empty { font-size: 14px; color: rgba(255,255,255,.5); margin-top: 24px; }
+.sm-drawer-item { display: flex; gap: 14px; align-items: center; }
+.sm-drawer-item img { width: 56px; height: 56px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
+.sm-drawer-item-info { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.sm-drawer-item-name  { font-size: 14px; font-weight: 500; color: #fff; line-height: 1.2; }
+.sm-drawer-item-price { font-size: 13px; color: var(--ball); font-weight: 700; }
+.sm-drawer-item-ctrl  { display: flex; align-items: center; gap: 8px; }
+.sm-drawer-item-qty   { min-width: 16px; text-align: center; font-size: 13px; font-weight: 700; color: #fff; }
+.sm-drawer-upsell { padding: 14px 28px; background: var(--white-16); border-top: 1px solid var(--white-16); font-size: 12px; color: rgba(255,255,255,.8); }
+.sm-drawer-ft { padding: 22px 28px; border-top: 1px solid var(--white-16); display: flex; flex-direction: column; gap: 14px; }
+.sm-drawer-row { display: flex; justify-content: space-between; font-size: 13px; color: rgba(255,255,255,.7); }
+.sm-drawer-row.discount { color: var(--ball); }
+.sm-drawer-total { display: flex; justify-content: space-between; align-items: baseline; padding-top: 8px; border-top: 1px solid var(--white-16); }
+.sm-drawer-total-lbl { font-size: 14px; color: #fff; }
+.sm-drawer-total-amt { font-size: 26px; font-weight: 900; font-style: italic; color: #fff; }
+
+/* ── Mobile Nav ───────────────────────────── */
+.sm-nav-right { display: flex; align-items: center; gap: 10px; }
+.sm-hamburger {
+  display: none; width: 36px; height: 36px; border-radius: 100px; flex-shrink: 0;
+  background: var(--white-16); border: 1px solid var(--white-40);
+  align-items: center; justify-content: center;
+}
+
+/* ── Responsive ───────────────────────────── */
+@media (max-width: 860px) {
+  .sm-nav { padding: 16px 20px; }
+  .sm-nav-links {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; gap: 0; background: var(--navy);
+    border-bottom: 1px solid var(--white-16); padding: 8px 20px 16px;
+  }
+  .sm-nav-links.open { display: flex; }
+  .sm-navlink { padding: 14px 0; border-bottom: 1px solid var(--white-16); }
+  .sm-hamburger { display: inline-flex; }
+
+  .sm-hero { padding: 90px 20px 64px; }
+  .sm-hero h1 { font-size: 52px; }
+  .sm-hero p { font-size: 14px; }
+
+  .sm-strip { padding: 48px 20px; }
+  .sm-strip-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .sm-strip h2 { font-size: 36px; }
+  .sm-tier-grid { grid-template-columns: 1fr; }
+
+  .sm-products { padding: 56px 20px; }
+  .sm-products-hd { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .sm-products-hd h2 { font-size: 30px; }
+  .sm-grid { grid-template-columns: 1fr; gap: 20px; }
+
+  .sm-howto { padding: 56px 20px; }
+  .sm-howto h2 { font-size: 30px; margin-bottom: 32px; }
+  .sm-steps { grid-template-columns: 1fr 1fr; gap: 24px; }
+
+  .sm-pricing { padding: 56px 20px; }
+  .sm-pricing-hd { grid-template-columns: 1fr; gap: 24px; }
+  .sm-pricing h2 { font-size: 38px; }
+  .sm-plans { grid-template-columns: 1fr; gap: 24px; }
+  .sm-plan { min-height: auto; }
+
+  .sm-faq { padding: 56px 20px; }
+  .sm-faq-left h2 { font-size: 36px; }
+  .sm-faq-layout { grid-template-columns: 1fr; gap: 40px; }
+
+  .sm-footer { padding: 48px 20px 28px; }
+  .sm-footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .sm-footer-bottom { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 560px) {
+  .sm-hero h1 { font-size: 38px; }
+  .sm-steps { grid-template-columns: 1fr; }
+  .sm-footer-grid { grid-template-columns: 1fr; }
+  .sm-plan-bg { display: none; }
+  .sm-tier-num { font-size: 44px; }
+}
+</style>
+</head>
+<body>
+<div class="sm">
+
+<!-- ═══════════════════ NAV ═══════════════════ -->
+<nav class="sm-nav">
+  <!-- KAJABI: Link logo to your store page URL -->
+  <a href="#" class="sm-logo">
+    <svg width="51" height="24" viewBox="0 0 144.718 68.224" fill="currentColor">
+      <path d="M 31.104 0.193 C 39.928 -0.669 48.729 1.67 55.774 6.809 C 70.78 17.755 74.279 38.993 63.149 54.005 C 57.135 62.117 49.107 66.43 39.199 67.967 C 29.704 68.699 21.181 66.921 13.449 61.019 C 6.273 55.541 1.536 47.756 0.333 38.756 C -0.919 29.905 1.387 20.917 6.743 13.774 C 12.894 5.692 21.186 1.532 31.104 0.193 Z"/>
+      <path d="M 106.117 0.195 C 109.558 0.002 118.808 -0.09 127.727 3.455 C 145.697 20.929 144.674 31.002 144.668 45.254 C 144.637 52.911 144.654 60.568 144.718 68.224 C 134.747 68.004 124.079 68.196 114.052 68.195 C 103.872 68.293 96.43 67.148 88.048 60.693 C 80.998 55.25 76.418 47.198 75.332 38.338 C 74.185 29.47 76.602 20.509 82.048 13.431 C 88 5.66 96.557 1.45 106.117 0.195 Z"/>
+    </svg>
+    <span class="sm-logo-text">
+      <span class="sm-logo-word">SCHAFER</span>
+      <span class="sm-logo-sub">ONLINE</span>
+    </span>
+  </a>
+
+  <div class="sm-nav-links" id="smNavLinks">
+    <!-- KAJABI: Update hrefs to your actual page URLs -->
+    <a href="#" class="sm-navlink active"><span>Store</span><span class="sm-navlink-rule"></span></a>
+    <a href="#" class="sm-navlink"><span>Modules</span><span class="sm-navlink-rule"></span></a>
+    <a href="#" class="sm-navlink"><span>Meet Your Coach</span><span class="sm-navlink-rule"></span></a>
+  </div>
+
+  <div class="sm-nav-right">
+    <button class="sm-cart-btn" onclick="smOpenCart()">
+      Cart
+      <span class="sm-cart-count" id="smCartCount">0</span>
+    </button>
+    <button class="sm-hamburger" id="smHamburger" onclick="smToggleNav()" aria-label="Menu">
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="#fff" stroke-width="1.5">
+        <path d="M0 1H16M0 6H16M0 11H16"/>
+      </svg>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<section class="sm-hero">
+  <!-- KAJABI: Upload hero-court.png to Kajabi Library → Files, paste CDN URL below -->
+  <div class="sm-hero-bg" id="smHeroBg" style="background-image:url('https://dev.schafermethod.online/wp-content/uploads/2026/06/header.webp')"></div>
+  <div class="sm-hero-content">
+    <div class="sm-eyebrow"><span class="sm-dot"></span>THE COACHING VAULT</div>
+    <h1>The Store</h1>
+    <p>Buy modules individually, or stack them up. The more of the method you take, the more you save — bundle pricing is built right into your cart.</p>
+  </div>
+</section>
+
+
+<!-- ═══════════════════ PRICING ═══════════════════ -->
+<section class="sm-pricing">
+  <div class="sm-pricing-hd">
+    <h2>Don't just play Padel. Command it.</h2>
+    <div class="sm-pricing-intro">
+      <span class="sm-tag sm-tag-outline">PICK WHAT SUITS YOU</span>
+      <p>One year from now, you will have played dozens of matches. Will you still be making the same mistakes — or will you be the player everyone wants as a partner?</p>
+    </div>
+  </div>
+  <div class="sm-plans">
+
+    <!-- Plan: Full Method -->
+    <div class="sm-plan highlight">
+      <div class="sm-plan-bg" style="background-image:url('https://dev.schafermethod.online/wp-content/uploads/2026/06/premium_bg.webp')"></div>
+      <div class="sm-plan-top">
+        <div class="sm-plan-title-row">
+          <h3>The Full Schafer Method</h3>
+          <span class="sm-tag sm-tag-accent">BEST VALUE</span>
+        </div>
+        <div class="sm-plan-features">
+          <div class="sm-plan-feat">
+            <span class="sm-plan-feat-icon"><svg width="11" height="11" viewBox="0 0 15 15" fill="rgb(19,29,42)"><path d="M 12.127 8.25 L 0 8.25 L 0 6.75 L 12.127 6.75 L 6.431 1.054 L 7.5 0 L 15 7.5 L 7.5 15 L 6.431 13.946 L 12.127 8.25 Z"/></svg></span>
+            <span>All 15 Professional Modules</span>
+          </div>
+          <div class="sm-plan-feat">
+            <span class="sm-plan-feat-icon"><svg width="11" height="11" viewBox="0 0 15 15" fill="rgb(19,29,42)"><path d="M 12.127 8.25 L 0 8.25 L 0 6.75 L 12.127 6.75 L 6.431 1.054 L 7.5 0 L 15 7.5 L 7.5 15 L 6.431 13.946 L 12.127 8.25 Z"/></svg></span>
+            <span>Full Access FOR 1 Year</span>
+          </div>
+          <div class="sm-plan-feat">
+            <span class="sm-plan-feat-icon"><svg width="11" height="11" viewBox="0 0 15 15" fill="rgb(19,29,42)"><path d="M 12.127 8.25 L 0 8.25 L 0 6.75 L 12.127 6.75 L 6.431 1.054 L 7.5 0 L 15 7.5 L 7.5 15 L 6.431 13.946 L 12.127 8.25 Z"/></svg></span>
+            <span>The Extra Bonus</span>
+          </div>
+        </div>
+      </div>
+      <div class="sm-plan-bottom">
+        <div>
+          <div class="sm-plan-price-lbl">One payment</div>
+          <div><span class="sm-plan-amount">€289</span><span class="sm-plan-unit">Save €446!</span></div>
+        </div>
+        <a href="https://padel.schafermethod.online/" class="sm-btn sm-btn-accent">
+          <span class="sm-btn-pill">Get The Full Schafer Method</span>
+          <span class="sm-btn-circle"><svg width="12" height="12" viewBox="0 0 12.394 12.394" fill="currentColor"><path d="M 1.044 12.394 L 0 11.35 L 9.84 1.5 L 0.894 1.5 L 0.894 0 L 12.394 0 L 12.394 11.5 L 10.894 11.5 L 10.894 2.554 L 1.044 12.394 Z"/></svg></span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Plan: Modular -->
+    <div class="sm-plan">
+      <div class="sm-plan-bg" style="background-image:url('https://dev.schafermethod.online/wp-content/uploads/2026/06/cta_bg1.webp')"></div>
+      <div class="sm-plan-top">
+        <div class="sm-plan-title-row">
+          <h3>The Modular Approach</h3>
+          <span class="sm-tag sm-tag-outline">One Single Focus Area</span>
+        </div>
+        <div class="sm-plan-features">
+          <div class="sm-plan-feat">
+            <span class="sm-plan-feat-icon"><svg width="11" height="11" viewBox="0 0 15 15" fill="rgb(19,29,42)"><path d="M 12.127 8.25 L 0 8.25 L 0 6.75 L 12.127 6.75 L 6.431 1.054 L 7.5 0 L 15 7.5 L 7.5 15 L 6.431 13.946 L 12.127 8.25 Z"/></svg></span>
+            <span>Pick and choose your focus</span>
+          </div>
+          <div class="sm-plan-feat">
+            <span class="sm-plan-feat-icon"><svg width="11" height="11" viewBox="0 0 15 15" fill="rgb(19,29,42)"><path d="M 12.127 8.25 L 0 8.25 L 0 6.75 L 12.127 6.75 L 6.431 1.054 L 7.5 0 L 15 7.5 L 7.5 15 L 6.431 13.946 L 12.127 8.25 Z"/></svg></span>
+            <span>Access FOR 1 Year</span>
+          </div>
+        </div>
+      </div>
+      <div class="sm-plan-bottom">
+        <div>
+          <div class="sm-plan-price-lbl">From</div>
+          <div><span class="sm-plan-amount">€49</span><span class="sm-plan-unit">Per Module</span></div>
+        </div>
+        <a href="/kajabi/modules.html" class="sm-btn sm-btn-light">
+          <span class="sm-btn-pill">Select Modules</span>
+          <span class="sm-btn-circle"><svg width="12" height="12" viewBox="0 0 12.394 12.394" fill="currentColor"><path d="M 1.044 12.394 L 0 11.35 L 9.84 1.5 L 0.894 1.5 L 0.894 0 L 12.394 0 L 12.394 11.5 L 10.894 11.5 L 10.894 2.554 L 1.044 12.394 Z"/></svg></span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════ FAQ ═══════════════════ -->
+<section class="sm-faq">
+  <div class="sm-faq-bg" style="background-image:url('https://dev.schafermethod.online/wp-content/uploads/2026/06/faq_bg.webp')"></div>
+  <div class="sm-faq-eyebrow">
+    <div class="sm-eyebrow"><span class="sm-dot"></span>INVESTMENT PROTECTION</div>
+  </div>
+  <div class="sm-faq-layout">
+    <div class="sm-faq-left">
+      <h2>Questions? Answers.</h2>
+      <div class="sm-guarantee">
+        <h3>Our 100% Satisfaction Guarantee</h3>
+        <p>Work through the method. If it doesn't sharpen your game, we'll make it right — your investment is protected.</p>
+        <div style="margin-top:8px">
+          <button class="sm-btn sm-btn-accent">
+            <span class="sm-btn-pill">Improve My Game</span>
+            <span class="sm-btn-circle"><svg width="12" height="12" viewBox="0 0 12.394 12.394" fill="currentColor"><path d="M 1.044 12.394 L 0 11.35 L 9.84 1.5 L 0.894 1.5 L 0.894 0 L 12.394 0 L 12.394 11.5 L 10.894 11.5 L 10.894 2.554 L 1.044 12.394 Z"/></svg></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="sm-faq-list">
+
+      <div class="sm-faq-item open">
+        <button class="sm-faq-btn" onclick="smToggleFaq(0)">
+          <span class="sm-faq-q">Is this for Beginners?</span>
+          <span class="sm-faq-icon"><svg id="smFaqIcon0" width="17" height="17" viewBox="0 0 13 1.5" fill="rgb(19,29,42)"><path d="M 0 0 L 13 0 L 13 1.5 L 0 1.5 Z"/></svg></span>
+        </button>
+        <div class="sm-faq-body"><div><p>It does include the necessary fundamentals but scales quickly to advanced tactics — so the course is suitable from beginners to upper intermediate.</p></div></div>
+      </div>
+
+      <div class="sm-faq-item">
+        <button class="sm-faq-btn" onclick="smToggleFaq(1)">
+          <span class="sm-faq-q">Can I watch on my phone?</span>
+          <span class="sm-faq-icon"><svg id="smFaqIcon1" width="14" height="14" viewBox="0 0 13 13" fill="#fff"><path d="M 5.75 13 L 5.75 7.25 L 0 7.25 L 0 5.75 L 5.75 5.75 L 5.75 0 L 7.25 0 L 7.25 5.75 L 13 5.75 L 13 7.25 L 7.25 7.25 L 7.25 13 Z"/></svg></span>
+        </button>
+        <div class="sm-faq-body"><div><p>Yes. Every module streams on any device — phone, tablet, laptop or TV — so you can study between matches, anywhere.</p></div></div>
+      </div>
+
+      <div class="sm-faq-item">
+        <button class="sm-faq-btn" onclick="smToggleFaq(2)">
+          <span class="sm-faq-q">How long do I have access?</span>
+          <span class="sm-faq-icon"><svg id="smFaqIcon2" width="14" height="14" viewBox="0 0 13 13" fill="#fff"><path d="M 5.75 13 L 5.75 7.25 L 0 7.25 L 0 5.75 L 5.75 5.75 L 5.75 0 L 7.25 0 L 7.25 5.75 L 13 5.75 L 13 7.25 L 7.25 7.25 L 7.25 13 Z"/></svg></span>
+        </button>
+        <div class="sm-faq-body"><div><p>Lifetime access. Buy once and revisit the full method whenever you want, at your own pace.</p></div></div>
+      </div>
+
+      <div class="sm-faq-item">
+        <button class="sm-faq-btn" onclick="smToggleFaq(3)">
+          <span class="sm-faq-q">What if I'm interested in just one topic?</span>
+          <span class="sm-faq-icon"><svg id="smFaqIcon3" width="14" height="14" viewBox="0 0 13 13" fill="#fff"><path d="M 5.75 13 L 5.75 7.25 L 0 7.25 L 0 5.75 L 5.75 5.75 L 5.75 0 L 7.25 0 L 7.25 5.75 L 13 5.75 L 13 7.25 L 7.25 7.25 L 7.25 13 Z"/></svg></span>
+        </button>
+        <div class="sm-faq-body"><div><p>Take the Modular Approach — cherry-pick any single module for €49 and add more whenever you're ready.</p></div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<footer class="sm-footer">
+  <div class="sm-footer-grid">
+    <div class="sm-footer-brand">
+      <a href="#" class="sm-logo">
+        <svg width="51" height="24" viewBox="0 0 144.718 68.224" fill="currentColor"><path d="M 31.104 0.193 C 39.928 -0.669 48.729 1.67 55.774 6.809 C 70.78 17.755 74.279 38.993 63.149 54.005 C 57.135 62.117 49.107 66.43 39.199 67.967 C 29.704 68.699 21.181 66.921 13.449 61.019 C 6.273 55.541 1.536 47.756 0.333 38.756 C -0.919 29.905 1.387 20.917 6.743 13.774 C 12.894 5.692 21.186 1.532 31.104 0.193 Z"/><path d="M 106.117 0.195 C 109.558 0.002 118.808 -0.09 127.727 3.455 C 145.697 20.929 144.674 31.002 144.668 45.254 C 144.637 52.911 144.654 60.568 144.718 68.224 C 134.747 68.004 124.079 68.196 114.052 68.195 C 103.872 68.293 96.43 67.148 88.048 60.693 C 80.998 55.25 76.418 47.198 75.332 38.338 C 74.185 29.47 76.602 20.509 82.048 13.431 C 88 5.66 96.557 1.45 106.117 0.195 Z"/></svg>
+        <span class="sm-logo-text"><span class="sm-logo-word">SCHAFER</span><span class="sm-logo-sub">ONLINE</span></span>
+      </a>
+      <p>Professional padel coaching, on demand. The exact method used to take players from gifted amateurs to national champions.</p>
+    </div>
+    <div class="sm-footer-col">
+      <span class="sm-footer-col-hd">COURSE</span>
+      <a href="#">Modules</a><a href="#">Pricing</a><a href="#">Meet Your Coach</a>
+    </div>
+    <div class="sm-footer-col">
+      <span class="sm-footer-col-hd">SUPPORT</span>
+      <a href="#">FAQ</a><a href="#">Contact</a><a href="#">Guarantee</a>
+    </div>
+    <div class="sm-footer-col">
+      <span class="sm-footer-col-hd">LEGAL</span>
+      <a href="#">Terms</a><a href="#">Privacy</a>
+    </div>
+  </div>
+  <div class="sm-footer-bottom">
+    <span class="sm-footer-copy">© 2026 The Schafer Method. All rights reserved.</span>
+    <a href="https://schafermethod.online" class="sm-btn sm-btn-accent">
+      <span class="sm-btn-pill">Unlock The Schafer Method<span class="sm-btn-price">€289</span></span>
+      <span class="sm-btn-circle"><svg width="12" height="12" viewBox="0 0 12.394 12.394" fill="currentColor"><path d="M 1.044 12.394 L 0 11.35 L 9.84 1.5 L 0.894 1.5 L 0.894 0 L 12.394 0 L 12.394 11.5 L 10.894 11.5 L 10.894 2.554 L 1.044 12.394 Z"/></svg></span>
+    </a>
+  </div>
+</footer>
+
+<!-- ═══════════════════ CART OVERLAY + DRAWER ═══════════════════ -->
+<div class="sm-overlay" id="smOverlay" onclick="smCloseCart()"></div>
+
+<div class="sm-drawer" id="smDrawer">
+  <div class="sm-drawer-hd">
+    <span class="sm-drawer-hd-title">Your Cart</span>
+    <button class="sm-icb" style="width:40px;height:40px;background:var(--white-16);border:1px solid var(--white-40);" onclick="smCloseCart()">
+      <svg width="14" height="14" viewBox="0 0 13.308 13.308" fill="#fff"><path d="M 1.054 13.308 L 0 12.254 L 5.6 6.654 L 0 1.054 L 1.054 0 L 6.654 5.6 L 12.254 0 L 13.308 1.054 L 7.708 6.654 L 13.308 12.254 L 12.254 13.308 L 6.654 7.708 L 1.054 13.308 Z"/></svg>
+    </button>
+  </div>
+  <div class="sm-drawer-items" id="smDrawerItems">
+    <span class="sm-drawer-empty" id="smDrawerEmpty">Your cart is empty. Add modules to unlock bundle savings.</span>
+  </div>
+  <div class="sm-drawer-upsell" id="smDrawerUpsell" style="display:none"></div>
+  <div class="sm-drawer-ft">
+    <div class="sm-drawer-row"><span>Subtotal</span><span id="smSubtotal">€0.00</span></div>
+    <div class="sm-drawer-row discount" id="smDiscountRow" style="display:none">
+      <span id="smDiscountLabel">Bundle discount</span>
+      <span id="smDiscountVal">−€0.00</span>
+    </div>
+    <div class="sm-drawer-total">
+      <span class="sm-drawer-total-lbl">Total</span>
+      <span class="sm-drawer-total-amt" id="smTotal">€0.00</span>
+    </div>
+    <a href="https://padel.schafermethod.online/" class="sm-btn sm-btn-accent sm-btn-fw" id="smCheckoutBtn">
+      <span class="sm-btn-pill">Checkout</span>
+      <span class="sm-btn-circle"><svg width="12" height="12" viewBox="0 0 12.394 12.394" fill="currentColor"><path d="M 1.044 12.394 L 0 11.35 L 9.84 1.5 L 0.894 1.5 L 0.894 0 L 12.394 0 L 12.394 11.5 L 10.894 11.5 L 10.894 2.554 L 1.044 12.394 Z"/></svg></span>
+    </a>
+  </div>
+</div>
+
+</div><!-- /.sm -->
+
+<script>
+// ================================================================
+// KAJABI CONFIGURATION — replace every placeholder before going live
+// ================================================================
+const SM_PRODUCTS = [
+  { id: 1, name: 'Module 1: Introduction',    price: 100, imgId: 'smImg1' },
+  { id: 2, name: 'Module 2: Before the Game', price: 110, imgId: 'smImg2' },
+  { id: 3, name: 'Module 3: The Grip',        price: 150, imgId: 'smImg3' },
+  { id: 4, name: 'Module 4: Flat Forehand',   price: 80,  imgId: 'smImg4' },
+  { id: 5, name: 'Module 5: Flat Backhand',   price: 100, imgId: 'smImg5' },
+];
+
+const SM_TIERS = [
+  { count: 2, code: '2TEST', off: 14 },
+  { count: 4, code: '4TEST', off: 20 },
+  { count: 5, code: '5TEST', off: 25 },
+];
+
+const smCart = {};
+
+function smDistinct() { return Object.keys(smCart).length; }
+function smTotalQty() { return Object.values(smCart).reduce((s, n) => s + n, 0); }
+function smSubtotalVal() {
+  return SM_PRODUCTS.reduce((s, p) => s + p.price * (smCart[p.id] || 0), 0);
+}
+function smActiveTier() {
+  const n = smDistinct(); let t = null;
+  for (const x of SM_TIERS) if (n >= x.count) t = x;
+  return t;
+}
+function smNextTier() {
+  const n = smDistinct();
+  for (const x of SM_TIERS) if (n < x.count) return x;
+  return null;
+}
+
+function smAdd(id) {
+  smCart[id] = (smCart[id] || 0) + 1;
+  smUpdateUI();
+}
+
+function smRemove(id) {
+  if (!smCart[id]) return;
+  smCart[id]--;
+  if (smCart[id] <= 0) delete smCart[id];
+  smUpdateUI();
+}
+
+function smUpdateUI() {
+  const distinct  = smDistinct();
+  const totalQty  = smTotalQty();
+  const subtotal  = smSubtotalVal();
+  const tier      = smActiveTier();
+  const next      = smNextTier();
+  const discount  = tier ? subtotal * (tier.off / 100) : 0;
+  const total     = subtotal - discount;
+
+  // Nav badge
+  const countEl = document.getElementById('smCartCount');
+  countEl.textContent = totalQty;
+  countEl.classList.toggle('has-items', totalQty > 0);
+
+  // Per-product card UI
+  SM_PRODUCTS.forEach(p => {
+    const qty     = smCart[p.id] || 0;
+    const card    = document.querySelector(`.sm-card[data-id="${p.id}"]`);
+    if (!card) return;
+    card.classList.toggle('in-cart', qty > 0);
+    const badge   = document.getElementById(`smBadge${p.id}`);
+    const addBtn  = document.getElementById(`smAddBtn${p.id}`);
+    const stepper = document.getElementById(`smStepper${p.id}`);
+    const qtyEl   = document.getElementById(`smQty${p.id}`);
+    if (badge)   { badge.textContent = qty; badge.classList.toggle('show', qty > 0); }
+    if (addBtn)  addBtn.style.display = qty > 0 ? 'none' : '';
+    if (stepper) stepper.classList.toggle('show', qty > 0);
+    if (qtyEl)   qtyEl.textContent = qty;
+  });
+
+  // Tier cards
+  SM_TIERS.forEach((t, i) => {
+    const card = document.getElementById(`smTier${i}`);
+    if (!card) return;
+    card.classList.toggle('unlocked', distinct >= t.count);
+    card.classList.toggle('active',   tier && tier.count === t.count);
+  });
+
+  // Cart drawer items
+  const itemsEl  = document.getElementById('smDrawerItems');
+  const emptyEl  = document.getElementById('smDrawerEmpty');
+  const items    = SM_PRODUCTS.filter(p => smCart[p.id]);
+
+  // Remove old item rows (keep .sm-drawer-empty)
+  itemsEl.querySelectorAll('.sm-drawer-item').forEach(el => el.remove());
+  emptyEl.style.display = items.length ? 'none' : '';
+
+  items.forEach(p => {
+    const row = document.createElement('div');
+    row.className = 'sm-drawer-item';
+    row.innerHTML = `
+      <img src="${document.querySelector('.sm-card[data-id="${p.id}"] img').src}" alt="" class="sm-card-img" style="width:56px;height:56px;border-radius:10px;object-fit:cover;flex-shrink:0" />
+      <div class="sm-drawer-item-info">
+        <span class="sm-drawer-item-name">${p.name}</span>
+        <span class="sm-drawer-item-price">€${(p.price * smCart[p.id]).toFixed(2)}</span>
+      </div>
+      <div class="sm-drawer-item-ctrl">
+        <button class="sm-icb" style="width:30px;height:30px;background:var(--white-16);" onclick="smRemove(${p.id})">
+          <svg width="12" height="2" viewBox="0 0 13 1.5" fill="#fff"><path d="M 0 0 L 13 0 L 13 1.5 L 0 1.5 Z"/></svg>
+        </button>
+        <span class="sm-drawer-item-qty">${smCart[p.id]}</span>
+        <button class="sm-icb" style="width:30px;height:30px;background:var(--ball);" onclick="smAdd(${p.id})">
+          <svg width="12" height="12" viewBox="0 0 13 13" fill="rgb(19,29,42)"><path d="M 5.75 13 L 5.75 7.25 L 0 7.25 L 0 5.75 L 5.75 5.75 L 5.75 0 L 7.25 0 L 7.25 5.75 L 13 5.75 L 13 7.25 L 7.25 7.25 L 7.25 13 Z"/></svg>
+        </button>
+      </div>`;
+    itemsEl.appendChild(row);
+  });
+
+  // Upsell banner
+  const upsellEl = document.getElementById('smDrawerUpsell');
+  if (next && distinct > 0) {
+    const more = next.count - distinct;
+    upsellEl.style.display = '';
+    upsellEl.innerHTML = `Add ${more} more module${more > 1 ? 's' : ''} to unlock <b style="color:var(--ball)">${next.off}% off</b>`;
+  } else {
+    upsellEl.style.display = 'none';
+  }
+
+  // Totals
+  document.getElementById('smSubtotal').textContent   = `€${subtotal.toFixed(2)}`;
+  document.getElementById('smTotal').textContent       = `€${total.toFixed(2)}`;
+  const discRow = document.getElementById('smDiscountRow');
+  if (tier) {
+    discRow.style.display = '';
+    document.getElementById('smDiscountLabel').textContent = `Bundle · ${tier.code} (${tier.off}%)`;
+    document.getElementById('smDiscountVal').textContent   = `−€${discount.toFixed(2)}`;
+  } else {
+    discRow.style.display = 'none';
+  }
+
+  // Checkout button label
+  const chkBtn = document.getElementById('smCheckoutBtn');
+  if (chkBtn) {
+    const pill = chkBtn.querySelector('.sm-btn-pill');
+    pill.childNodes[0].textContent = totalQty
+      ? `Checkout · ${totalQty} item${totalQty > 1 ? 's' : ''}`
+      : 'Checkout';
+  }
+}
+
+function smToggleNav() {
+  document.getElementById('smNavLinks').classList.toggle('open');
+}
+
+function smOpenCart()  {
+  document.getElementById('smOverlay').classList.add('open');
+  document.getElementById('smDrawer').classList.add('open');
+}
+function smCloseCart() {
+  document.getElementById('smOverlay').classList.remove('open');
+  document.getElementById('smDrawer').classList.remove('open');
+}
+
+// FAQ accordion
+function smToggleFaq(idx) {
+  document.querySelectorAll('.sm-faq-item').forEach((item, i) => {
+    const isOpen = i === idx ? !item.classList.contains('open') : false;
+    item.classList.toggle('open', isOpen);
+    const icon = item.querySelector('.sm-faq-icon svg');
+    if (icon) {
+      if (isOpen) {
+        icon.setAttribute('viewBox', '0 0 13 1.5');
+        icon.setAttribute('height', '2');
+        icon.querySelector('path').setAttribute('d', 'M 0 0 L 13 0 L 13 1.5 L 0 1.5 Z');
+        icon.setAttribute('fill', 'rgb(19,29,42)');
+      } else {
+        icon.setAttribute('viewBox', '0 0 13 13');
+        icon.setAttribute('height', '14');
+        icon.querySelector('path').setAttribute('d', 'M 5.75 13 L 5.75 7.25 L 0 7.25 L 0 5.75 L 5.75 5.75 L 5.75 0 L 7.25 0 L 7.25 5.75 L 13 5.75 L 13 7.25 L 7.25 7.25 L 7.25 13 Z');
+        icon.setAttribute('fill', '#fff');
+      }
+    }
+  });
+}
+
+// Init
+smUpdateUI();
+</script>
+
+</body>
+</html>

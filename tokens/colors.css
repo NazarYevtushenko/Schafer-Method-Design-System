@@ -1,0 +1,52 @@
+/* Schafer Method — Color tokens
+   Sourced from the Figma "Variable collection" + measured usage.
+   Palette: deep Navy field, electric padel-ball Ball (lime), warm Bone,
+   crisp White, near-black ink, plus protective alpha overlays. */
+
+:root {
+  /* ── Brand base ─────────────────────────────────────── */
+  --navy: rgb(19, 29, 42);        /* primary surface / brand ground */
+  --ball: rgb(223, 255, 41);      /* electric lime — the padel ball accent */
+  --bone: rgb(231, 222, 205);     /* warm off-white, secondary surface */
+  --white: rgb(255, 255, 255);
+  --ink: rgb(3, 3, 4);            /* near-black text/fills on light */
+  --black: rgb(0, 0, 0);
+
+  /* Tints / shades */
+  --navy-deep: rgb(15, 23, 34);   /* footer / darker panels */
+  --ball-soft: rgb(255, 241, 41); /* warmer yellow variant */
+  --grey-500: rgb(159, 159, 159); /* muted captions on dark */
+  --grey-700: rgb(68, 68, 68);
+
+  /* ── Alpha overlays (image protection + glass) ───────── */
+  --white-40: rgba(255, 255, 255, 0.4);   /* hairline borders on dark */
+  --white-16: rgba(255, 255, 255, 0.16);  /* glass fill on dark */
+  --black-20: rgba(0, 0, 0, 0.2);
+  --black-40: rgba(0, 0, 0, 0.4);
+  --ink-70: rgba(3, 3, 4, 0.7);
+  --ink-80: rgba(3, 3, 4, 0.8);
+  --ink-24: rgba(3, 3, 4, 0.24);
+  --ink-20: rgba(3, 3, 4, 0.2);
+
+  /* Image protection gradient (top→bottom darken over photos) */
+  --scrim-hero: linear-gradient(180deg, rgba(0,0,0,0.2) 26%, rgba(0,0,0,0) 39%),
+                linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)); /* @kind color */
+
+  /* ── Semantic aliases ───────────────────────────────── */
+  --surface-base: var(--navy);          /* page background */
+  --surface-deep: var(--navy-deep);
+  --surface-light: var(--white);        /* light hero / cards */
+  --surface-bone: var(--bone);
+  --surface-glass: var(--white-16);
+
+  --text-on-dark: var(--white);
+  --text-on-dark-muted: var(--white-40);
+  --text-on-light: var(--navy);
+  --text-on-light-muted: var(--ink-70);
+
+  --accent: var(--ball);
+  --accent-ink: var(--navy);             /* text/icon color that sits ON --ball */
+
+  --border-hairline: var(--white-40);
+  --border-light: var(--ink-20);
+}

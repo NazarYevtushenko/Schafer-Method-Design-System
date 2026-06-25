@@ -1,0 +1,7 @@
+/* Schafer Method — Webfonts
+   Brand typeface: Satoshi Variable (Indian Type Foundry, via Fontshare).
+   Loaded from the Fontshare CDN — the genuine family used in the Figma source.
+   If you need fully self-hosted binaries, download from https://www.fontshare.com/fonts/satoshi
+   and replace this import with local @font-face rules. */
+
+@import url("https://api.fontshare.com/v2/css?f[]=satoshi@400,401,500,501,700,701,900,901&display=swap");
