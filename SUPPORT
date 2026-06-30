@@ -1,0 +1,6 @@
+kajabi\modules.html:344:.sm-footer-col-hd { font-size: 11px; font-weight: 700; letter-spacing: .3em; color: var(--ball); }
+kajabi\modules.html:694:      <span class="sm-footer-col-hd">LEGAL</span>
+kajabi\store.html:323:.sm-footer-col-hd { font-size: 11px; font-weight: 700; letter-spacing: .3em; color: var(--ball); }
+kajabi\store.html:542:      <span class="sm-footer-col-hd">LEGAL</span>
+kajabi\subscription.html:244:.sm-footer-col-hd { font-size: 11px; font-weight: 700; letter-spacing: .3em; color: var(--ball); }
+kajabi\subscription.html:412:        <span class="sm-footer-col-hd">LEGAL</span>

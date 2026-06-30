@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Subscription — The Schafer Method</title>
+
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet" />
+
+<style>
+:root {
+  --navy: rgb(19, 29, 42);
+  --navy-deep: rgb(15, 23, 34);
+  --ball: rgb(223, 255, 41);
+  --white: rgb(255, 255, 255);
+  --white-40: rgba(255, 255, 255, .4);
+  --white-16: rgba(255, 255, 255, .16);
+  --font: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { min-height: 100%; background: var(--navy); color: #fff; font-family: var(--font); -webkit-font-smoothing: antialiased; }
+body { overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+button { font-family: var(--font); }
+img { display: block; }
+
+.sm { max-width: 1440px; min-height: 100vh; margin: 0 auto; background: var(--navy); overflow: hidden; }
+
+.sm-logo { display: inline-flex; align-items: center; color: #fff; text-decoration: none; }
+.sm-logo-img { display: block; width: 210px; height: auto; }
+
+.sm-nav {
+  position: sticky; top: 0; z-index: 30;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 22px 60px;
+  background: rgba(19,29,42,.78);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--white-16);
+}
+.sm-nav-links { display: flex; gap: 36px; }
+.sm-navlink {
+  position: relative; display: inline-flex; flex-direction: column; gap: 8px;
+  font-weight: 500; font-size: 12px; letter-spacing: .04em; color: #fff;
+}
+.sm-navlink-rule {
+  height: 1.5px; width: 100%; background: var(--ball); border-radius: 2px;
+  transform: scaleX(0); transform-origin: left; transition: transform .22s ease;
+}
+.sm-navlink:hover .sm-navlink-rule,
+.sm-navlink.active .sm-navlink-rule { transform: scaleX(1); }
+
+.sm-total {
+  position: fixed; top: 20px; right: 28px; z-index: 60;
+  display: inline-flex; align-items: center; gap: 10px;
+  min-height: 52px; padding: 0 8px 0 20px;
+  border-radius: 100px; background: rgba(255,255,255,.94);
+  color: var(--navy); border: 1px solid rgba(3,3,4,.3);
+  box-shadow: 0 18px 34px rgba(0,0,0,.28);
+}
+.sm-total-text { font-size: 16px; font-weight: 900; letter-spacing: .01em; white-space: nowrap; }
+.sm-total-cart {
+  width: 38px; height: 38px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--ball); color: var(--navy); border: 1px solid rgba(3,3,4,.16);
+}
+
+.sm-btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: none; border: none; padding: 0; cursor: pointer; transition: transform .12s;
+}
+.sm-btn:active { transform: scale(.97); }
+.sm-btn-pill {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  height: 38px; padding: 0 18px; border-radius: 100px;
+  font-weight: 500; font-size: 12px; letter-spacing: .04em; white-space: nowrap;
+  background: var(--ball); color: var(--navy);
+}
+.sm-btn-circle {
+  width: 38px; height: 38px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--ball); color: var(--navy);
+}
+.sm-btn-light .sm-btn-pill,
+.sm-btn-light .sm-btn-circle { background: #fff; color: var(--navy); }
+
+.sm-tag {
+  display: inline-flex; align-items: center; height: 28px; padding: 0 12px;
+  border-radius: 100px; font-weight: 500; font-size: 12px; letter-spacing: .04em;
+  white-space: nowrap;
+}
+.sm-tag-accent { background: var(--ball); color: var(--navy); }
+.sm-tag-outline { background: transparent; color: #fff; border: 1px solid var(--white-40); }
+.sm-tag-glass { background: var(--white-16); color: #fff; }
+
+.sm-hero {
+  position: relative; padding: 72px 60px 46px; overflow: hidden;
+  background:
+    linear-gradient(110deg, rgba(15,23,34,.98) 0%, rgba(15,23,34,.78) 52%, rgba(15,23,34,.92) 100%),
+    url("../assets/images/hero-court.png") center / cover no-repeat;
+}
+.sm-hero-inner { display: grid; grid-template-columns: minmax(0, .9fr) minmax(360px, .7fr); gap: 56px; align-items: end; }
+.sm-hero-copy { display: flex; flex-direction: column; gap: 22px; max-width: 720px; }
+.sm-eyebrow {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-size: 11px; font-weight: 700; letter-spacing: .4em; color: var(--ball);
+}
+.sm-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ball); flex: none; }
+.sm-hero h1 { font-weight: 900; font-style: italic; font-size: 72px; line-height: .94; letter-spacing: .01em; }
+.sm-hero p { max-width: 610px; font-size: 15px; line-height: 1.55; color: rgba(255,255,255,.78); }
+.sm-hero-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+
+.sm-summary {
+  display: flex; flex-direction: column; gap: 18px;
+  padding: 24px; border-radius: 5px;
+  background: var(--white-16); border: 1px solid var(--white-40);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+.sm-summary-top { display: flex; justify-content: space-between; gap: 20px; align-items: start; }
+.sm-summary-title { display: flex; flex-direction: column; gap: 8px; }
+.sm-summary-title span:first-child { font-size: 12px; letter-spacing: .22em; font-weight: 700; color: var(--ball); }
+.sm-summary-title strong { font-size: 28px; font-weight: 900; font-style: italic; color: #fff; }
+.sm-summary-price { font-size: 44px; font-weight: 900; font-style: italic; color: #fff; white-space: nowrap; }
+.sm-summary-list { display: flex; flex-direction: column; gap: 10px; }
+.sm-summary-row { display: flex; align-items: center; gap: 10px; font-size: 14px; color: rgba(255,255,255,.84); }
+.sm-check {
+  width: 18px; height: 18px; border-radius: 50%; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--ball); color: var(--navy);
+}
+
+.sm-plans-section { padding: 58px 60px 70px; background: var(--navy); }
+.sm-section-head { display: flex; justify-content: space-between; gap: 30px; align-items: end; margin-bottom: 28px; }
+.sm-section-title { display: flex; flex-direction: column; gap: 10px; }
+.sm-section-title h2 { font-size: 34px; font-weight: 900; font-style: italic; line-height: 1; }
+.sm-section-title p { max-width: 520px; font-size: 14px; line-height: 1.5; color: rgba(255,255,255,.68); }
+.sm-toggle {
+  display: inline-flex; padding: 4px; border-radius: 100px;
+  background: var(--white-16); border: 1px solid var(--white-40);
+}
+.sm-toggle button {
+  height: 34px; border: 0; border-radius: 100px; padding: 0 14px;
+  background: transparent; color: rgba(255,255,255,.72);
+  font-weight: 700; font-size: 11px; letter-spacing: .12em;
+}
+.sm-toggle button.active { background: var(--ball); color: var(--navy); }
+
+.sm-plan-group { display: flex; flex-direction: column; gap: 22px; margin-bottom: 44px; }
+.sm-group-title { display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,.9); }
+.sm-group-title h3 { font-size: 22px; font-weight: 500; }
+.sm-plan-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+.sm-plan-card {
+  position: relative; overflow: hidden; min-height: 260px; border: 0; border-radius: 6px;
+  background: var(--navy-deep); color: #fff; text-align: left; cursor: pointer;
+  box-shadow: inset 0 0 0 1px var(--white-16);
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+.sm-plan-card:hover { transform: translateY(-2px); filter: brightness(1.04); }
+.sm-plan-card.active { box-shadow: inset 0 0 0 5px var(--ball), 0 20px 46px rgba(0,0,0,.32); }
+.sm-plan-card::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(3,3,4,0) 25%, rgba(3,3,4,.78) 100%);
+}
+.sm-plan-img {
+  position: absolute; inset: 0; background-size: cover; background-position: center top;
+  transform: scale(1.02); opacity: .98;
+}
+.sm-plan-img.alt { filter: grayscale(1) contrast(1.08); }
+.sm-plan-badge {
+  position: absolute; top: 14px; right: 14px; z-index: 2;
+  display: inline-flex; flex-direction: column; justify-content: center; align-items: center;
+  width: 78px; height: 78px; border-radius: 18px;
+  background: linear-gradient(145deg, rgba(255,255,255,.36), rgba(255,255,255,.08));
+  border: 1px solid rgba(255,255,255,.48); color: #fff;
+  box-shadow: 0 14px 26px rgba(0,0,0,.25), inset 0 0 16px rgba(255,255,255,.18);
+}
+.sm-plan-badge span { font-size: 9px; font-weight: 900; letter-spacing: .1em; color: rgba(255,255,255,.6); }
+.sm-plan-badge strong { font-size: 31px; line-height: .9; font-weight: 900; text-shadow: 0 2px 0 rgba(0,0,0,.24); }
+.sm-plan-price {
+  position: absolute; right: 14px; bottom: 14px; z-index: 2;
+  min-width: 58px; height: 38px; padding: 0 12px; border-radius: 100px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--ball); color: var(--navy); font-weight: 900; font-size: 14px;
+  box-shadow: 0 10px 24px rgba(0,0,0,.28);
+}
+.sm-plan-info {
+  position: absolute; left: 18px; right: 86px; bottom: 18px; z-index: 2;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.sm-plan-name { font-size: 16px; font-weight: 700; line-height: 1.15; }
+.sm-plan-sub { font-size: 12px; color: rgba(255,255,255,.68); line-height: 1.35; }
+.sm-plan-selected {
+  position: absolute; left: 14px; top: 14px; z-index: 3;
+  width: 32px; height: 32px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--ball); color: var(--navy); opacity: 0; transform: scale(.86);
+  transition: opacity .18s, transform .18s;
+}
+.sm-plan-card.active .sm-plan-selected { opacity: 1; transform: scale(1); }
+
+.sm-included { padding: 62px 60px 78px; background: var(--navy-deep); }
+.sm-included-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 26px; }
+.sm-included h2 { font-size: 34px; font-weight: 900; font-style: italic; color: rgba(255,255,255,.94); }
+.sm-module-track {
+  display: grid; grid-template-columns: repeat(7, minmax(190px, 1fr)); gap: 18px;
+  overflow-x: auto; padding-bottom: 8px; scrollbar-width: thin;
+}
+.sm-module-card {
+  position: relative; min-height: 150px; border-radius: 6px; overflow: hidden;
+  background: var(--navy); box-shadow: inset 0 0 0 1px var(--white-16);
+}
+.sm-module-card::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(110deg, rgba(223,255,41,.55) 0%, rgba(223,255,41,.18) 28%, rgba(15,23,34,.15) 55%, rgba(15,23,34,.78) 100%);
+}
+.sm-module-card img { width: 100%; height: 100%; min-height: 150px; object-fit: cover; filter: saturate(.85) contrast(1.05); }
+.sm-module-num {
+  position: absolute; left: 16px; bottom: 12px; z-index: 2;
+  font-size: 42px; font-weight: 900; font-style: italic; color: #fff;
+}
+.sm-module-title {
+  position: absolute; right: 12px; bottom: 14px; z-index: 2;
+  max-width: 110px; text-align: right; font-size: 11px; line-height: 1.2;
+  font-weight: 700; letter-spacing: .08em; color: #fff; text-transform: uppercase;
+}
+.sm-module-icon {
+  position: absolute; right: 12px; top: 12px; z-index: 2;
+  width: 22px; height: 22px; border-radius: 50%; background: var(--ball);
+  display: inline-flex; align-items: center; justify-content: center; color: var(--navy);
+}
+
+.sm-footer { background: var(--navy); padding: 48px 60px 34px; display: flex; flex-direction: column; align-items: center; gap: 28px; }
+.sm-footer-grid { width: min(100%, 860px); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 56px; align-items: center; }
+.sm-footer-brand { display: flex; flex-direction: column; gap: 14px; max-width: 460px; }
+.sm-footer-brand p { font-size: 14px; line-height: 1.5; color: rgba(255,255,255,.6); }
+.sm-socials { display: flex; align-items: center; gap: 10px; }
+.sm-social {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: #fff; background: var(--white-16); border: 1px solid var(--white-40);
+}
+.sm-social svg { width: 17px; height: 17px; display: block; }
+.sm-footer-col { display: flex; flex-direction: column; gap: 12px; align-items: flex-end; }
+.sm-footer-col-hd { font-size: 11px; font-weight: 700; letter-spacing: .3em; color: var(--ball); }
+.sm-footer-col a { font-size: 14px; color: rgba(255,255,255,.72); }
+.sm-footer-bottom { width: min(100%, 860px); display: flex; justify-content: space-between; align-items: center; padding-top: 22px; border-top: 1px solid var(--white-16); gap: 16px; flex-wrap: wrap; }
+.sm-footer-copy { font-size: 12px; color: rgba(255,255,255,.5); letter-spacing: .04em; }
+
+@media (max-width: 1180px) {
+  .sm-plan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sm-hero-inner { grid-template-columns: 1fr; }
+}
+@media (max-width: 820px) {
+  .sm-nav { padding: 18px 20px; }
+  .sm-nav-links { display: none; }
+  .sm-logo-img { width: 178px; }
+  .sm-total { top: auto; right: 16px; bottom: 16px; min-height: 48px; }
+  .sm-total-text { font-size: 14px; }
+  .sm-hero { padding: 48px 20px 34px; }
+  .sm-hero h1 { font-size: 42px; }
+  .sm-plans-section, .sm-included, .sm-footer { padding-left: 20px; padding-right: 20px; }
+  .sm-section-head, .sm-included-head { align-items: flex-start; flex-direction: column; }
+  .sm-plan-grid { grid-template-columns: 1fr; }
+  .sm-plan-card { min-height: 230px; }
+  .sm-summary-price { font-size: 34px; }
+  .sm-footer-grid { grid-template-columns: 1fr; gap: 30px; }
+  .sm-footer-col { align-items: flex-start; }
+}
+@media (max-width: 520px) {
+  .sm-hero h1 { font-size: 36px; }
+  .sm-section-title h2, .sm-included h2 { font-size: 30px; }
+  .sm-summary-top { flex-direction: column; }
+  .sm-toggle { width: 100%; }
+  .sm-toggle button { flex: 1; }
+}
+</style>
+</head>
+
+<body>
+<div class="sm">
+  <a class="sm-total" id="smPlanCheckout" href="checkout.html?offer=annual-rewards" aria-live="polite">
+    <span class="sm-total-text">Total <span id="smTotal">159 €</span></span>
+    <span class="sm-total-cart">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M 7.2 19.6 C 7.2 20.4 6.5 21.1 5.7 21.1 C 4.9 21.1 4.2 20.4 4.2 19.6 C 4.2 18.8 4.9 18.1 5.7 18.1 C 6.5 18.1 7.2 18.8 7.2 19.6 Z M 18.8 19.6 C 18.8 20.4 18.1 21.1 17.3 21.1 C 16.5 21.1 15.8 20.4 15.8 19.6 C 15.8 18.8 16.5 18.1 17.3 18.1 C 18.1 18.1 18.8 18.8 18.8 19.6 Z M 3 3.2 L 5.2 3.2 L 6.1 6.1 L 21.2 6.1 L 18.9 14.5 L 7.6 14.5 L 8 15.9 L 19.5 15.9 L 19.5 17.4 L 6.9 17.4 L 3.9 4.7 L 3 4.7 Z"/></svg>
+    </span>
+  </a>
+
+  <nav class="sm-nav">
+    <a href="store.html" class="sm-logo"><img class="sm-logo-img" src="../assets/logo/GERMAN SCHAFER_logo horizontal 2-26 white.png" alt="Schafer Method" /></a>
+    <div class="sm-nav-links">
+      <a href="store.html" class="sm-navlink"><span>Store</span><span class="sm-navlink-rule"></span></a>
+      <a href="modules.html" class="sm-navlink"><span>Modules</span><span class="sm-navlink-rule"></span></a>
+      <a href="subscription.html" class="sm-navlink active"><span>Subscription</span><span class="sm-navlink-rule"></span></a>
+    </div>
+  </nav>
+
+  <section class="sm-hero">
+    <div class="sm-hero-inner">
+      <div class="sm-hero-copy">
+        <div class="sm-eyebrow"><span class="sm-dot"></span>SUBSCRIPTION ACCESS</div>
+        <h1>Choose How You Train.</h1>
+        <p>Pick the rhythm that fits your season: monthly or annual, lessons only or the full reward track. Every option unlocks structured padel training built from The Schafer Method.</p>
+        <div class="sm-hero-actions">
+          <a href="#plans" class="sm-btn">
+            <span class="sm-btn-pill">Choose Subscription</span>
+            <span class="sm-btn-circle"><svg width="12" height="12" viewBox="0 0 12.394 12.394" fill="currentColor"><path d="M 1.044 12.394 L 0 11.35 L 9.84 1.5 L 0.894 1.5 L 0.894 0 L 12.394 0 L 12.394 11.5 L 10.894 11.5 L 10.894 2.554 L 1.044 12.394 Z"/></svg></span>
+          </a>
+          <span class="sm-tag sm-tag-outline">Cancel anytime</span>
+        </div>
+      </div>
+      <aside class="sm-summary">
+        <div class="sm-summary-top">
+          <div class="sm-summary-title">
+            <span>SELECTED PLAN</span>
+            <strong id="smSelectedName">Annual with rewards</strong>
+          </div>
+          <div class="sm-summary-price" id="smSelectedPrice">159 €</div>
+        </div>
+        <div class="sm-summary-list">
+          <div class="sm-summary-row"><span class="sm-check"><svg width="11" height="11" viewBox="0 0 15 15" fill="currentColor"><path d="M 12.127 8.25 L 0 8.25 L 0 6.75 L 12.127 6.75 L 6.431 1.054 L 7.5 0 L 15 7.5 L 7.5 15 L 6.431 13.946 L 12.127 8.25 Z"/></svg></span><span id="smBillingText">Best value annual billing</span></div>
+          <div class="sm-summary-row"><span class="sm-check"><svg width="11" height="11" viewBox="0 0 15 15" fill="currentColor"><path d="M 12.127 8.25 L 0 8.25 L 0 6.75 L 12.127 6.75 L 6.431 1.054 L 7.5 0 L 15 7.5 L 7.5 15 L 6.431 13.946 L 12.127 8.25 Z"/></svg></span><span id="smRewardsText">Includes reward track</span></div>
+          <div class="sm-summary-row"><span class="sm-check"><svg width="11" height="11" viewBox="0 0 15 15" fill="currentColor"><path d="M 12.127 8.25 L 0 8.25 L 0 6.75 L 12.127 6.75 L 6.431 1.054 L 7.5 0 L 15 7.5 L 7.5 15 L 6.431 13.946 L 12.127 8.25 Z"/></svg></span><span>Full lesson library included</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="sm-plans-section" id="plans">
+    <div class="sm-section-head">
+      <div class="sm-section-title">
+        <h2>Subscription Plans</h2>
+        <p>Tap a card to update your total. The annual reward plan is selected by default because it unlocks the complete experience.</p>
+      </div>
+      <div class="sm-toggle" aria-label="Plan filter">
+        <button class="active" type="button" data-filter="all">All</button>
+        <button type="button" data-filter="annual">Annual</button>
+        <button type="button" data-filter="monthly">Monthly</button>
+      </div>
+    </div>
+
+    <div class="sm-plan-group" data-group="lessons">
+      <div class="sm-group-title"><span class="sm-tag sm-tag-outline">LESSONS ONLY</span><h3>No rewards</h3></div>
+      <div class="sm-plan-grid">
+        <button class="sm-plan-card" type="button" data-plan="annual-lessons" data-filter="annual">
+          <span class="sm-plan-img alt" style="background-image:url('../assets/images/coach-german.jpg')"></span>
+          <span class="sm-plan-selected"><svg width="13" height="13" viewBox="0 0 15 15" fill="currentColor"><path d="M 12.127 8.25 L 0 8.25 L 0 6.75 L 12.127 6.75 L 6.431 1.054 L 7.5 0 L 15 7.5 L 7.5 15 L 6.431 13.946 L 12.127 8.25 Z"/></svg></span>
+          <span class="sm-plan-badge"><span>HELLO</span><strong>365</strong></span>
+          <span class="sm-plan-price">99 €</span>
+          <span class="sm-plan-info"><span class="sm-plan-name">Annual without rewards</span><span class="sm-plan-sub">Lessons library for the full year</span></span>
+        </button>
+        <button class="sm-plan-card" type="button" data-plan="monthly-lessons" data-filter="monthly">
+          <span class="sm-plan-img alt" style="background-image:url('../assets/images/coach-action.jpg')"></span>
+          <span class="sm-plan-selected"><svg width="13" height="13" viewBox="0 0 15 15" fill="currentColor"><path d="M 12.127 8.25 L 0 8.25 L 0 6.75 L 12.127 6.75 L 6.431 1.054 L 7.5 0 L 15 7.5 L 7.5 15 L 6.431 13.946 L 12.127 8.25 Z"/></svg></span>
+          <span class="sm-plan-badge"><span>HELLO</span><strong>30</strong></span>
+          <span class="sm-plan-price">12 €</span>
+          <span class="sm-plan-info"><span class="sm-plan-name">Monthly without rewards</span><span class="sm-plan-sub">Flexible monthly lesson access</span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="sm-plan-group" data-group="rewards">
+      <div class="sm-group-title"><span class="sm-tag sm-tag-accent">FULL EXPERIENCE</span><h3>With rewards</h3></div>
+      <div class="sm-plan-grid">
+        <button class="sm-plan-card active" type="button" data-plan="annual-rewards" data-filter="annual">
+          <span class="sm-plan-img" style="background-image:url('../assets/images/coach-german.jpg')"></span>
+          <span class="sm-plan-selected"><svg width="13" height="13" viewBox="0 0 15 15" fill="currentColor"><path d="M 12.127 8.25 L 0 8.25 L 0 6.75 L 12.127 6.75 L 6.431 1.054 L 7.5 0 L 15 7.5 L 7.5 15 L 6.431 13.946 L 12.127 8.25 Z"/></svg></span>
+          <span class="sm-plan-badge"><span>HELLO</span><strong>365</strong></span>
+          <span class="sm-plan-price">159 €</span>
+          <span class="sm-plan-info"><span class="sm-plan-name">Annual with rewards</span><span class="sm-plan-sub">Best value plus reward path</span></span>
+        </button>
+        <button class="sm-plan-card" type="button" data-plan="monthly-rewards" data-filter="monthly">
+          <span class="sm-plan-img" style="background-image:url('../assets/images/coach-action.jpg')"></span>
+          <span class="sm-plan-selected"><svg width="13" height="13" viewBox="0 0 15 15" fill="currentColor"><path d="M 12.127 8.25 L 0 8.25 L 0 6.75 L 12.127 6.75 L 6.431 1.054 L 7.5 0 L 15 7.5 L 7.5 15 L 6.431 13.946 L 12.127 8.25 Z"/></svg></span>
+          <span class="sm-plan-badge"><span>HELLO</span><strong>30</strong></span>
+          <span class="sm-plan-price">25 €</span>
+          <span class="sm-plan-info"><span class="sm-plan-name">Monthly with rewards</span><span class="sm-plan-sub">Monthly access plus reward path</span></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sm-included">
+    <div class="sm-included-head">
+      <div class="sm-section-title">
+        <h2>Included in the Subscription</h2>
+        <p>The subscription unlocks the method as a guided library: fundamentals first, tactics next, then match patterns you can repeat.</p>
+      </div>
+      <span class="sm-tag sm-tag-outline">7 STARTER MODULES</span>
+    </div>
+    <div class="sm-module-track">
+      <div class="sm-module-card"><img src="../assets/images/module.png" alt="" /><span class="sm-module-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.2 0 4-1.8 4-4s-1.8-4-4-4-4 1.8-4 4 1.8 4 4 4Zm0 2c-3.3 0-7 1.7-7 4v2h14v-2c0-2.3-3.7-4-7-4Z"/></svg></span><span class="sm-module-num">1</span><span class="sm-module-title">Method Foundation</span></div>
+      <div class="sm-module-card"><img src="../assets/images/coach-action.jpg" alt="" /><span class="sm-module-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.2 0 4-1.8 4-4s-1.8-4-4-4-4 1.8-4 4 1.8 4 4 4Zm0 2c-3.3 0-7 1.7-7 4v2h14v-2c0-2.3-3.7-4-7-4Z"/></svg></span><span class="sm-module-num">2</span><span class="sm-module-title">Before the Game</span></div>
+      <div class="sm-module-card"><img src="../assets/images/review-player.png" alt="" /><span class="sm-module-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.2 0 4-1.8 4-4s-1.8-4-4-4-4 1.8-4 4 1.8 4 4 4Zm0 2c-3.3 0-7 1.7-7 4v2h14v-2c0-2.3-3.7-4-7-4Z"/></svg></span><span class="sm-module-num">3</span><span class="sm-module-title">Grip & Contact</span></div>
+      <div class="sm-module-card"><img src="../assets/images/hero-court.png" alt="" /><span class="sm-module-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.2 0 4-1.8 4-4s-1.8-4-4-4-4 1.8-4 4 1.8 4 4 4Zm0 2c-3.3 0-7 1.7-7 4v2h14v-2c0-2.3-3.7-4-7-4Z"/></svg></span><span class="sm-module-num">4</span><span class="sm-module-title">Court Position</span></div>
+      <div class="sm-module-card"><img src="../assets/images/coach-german.jpg" alt="" /><span class="sm-module-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.2 0 4-1.8 4-4s-1.8-4-4-4-4 1.8-4 4 1.8 4 4 4Zm0 2c-3.3 0-7 1.7-7 4v2h14v-2c0-2.3-3.7-4-7-4Z"/></svg></span><span class="sm-module-num">5</span><span class="sm-module-title">Net Control</span></div>
+      <div class="sm-module-card"><img src="../assets/images/module.png" alt="" /><span class="sm-module-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.2 0 4-1.8 4-4s-1.8-4-4-4-4 1.8-4 4 1.8 4 4 4Zm0 2c-3.3 0-7 1.7-7 4v2h14v-2c0-2.3-3.7-4-7-4Z"/></svg></span><span class="sm-module-num">6</span><span class="sm-module-title">Defensive Reset</span></div>
+      <div class="sm-module-card"><img src="../assets/images/review-player.png" alt="" /><span class="sm-module-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.2 0 4-1.8 4-4s-1.8-4-4-4-4 1.8-4 4 1.8 4 4 4Zm0 2c-3.3 0-7 1.7-7 4v2h14v-2c0-2.3-3.7-4-7-4Z"/></svg></span><span class="sm-module-num">7</span><span class="sm-module-title">Match Patterns</span></div>
+    </div>
+  </section>
+
+  <footer class="sm-footer">
+    <div class="sm-footer-grid">
+      <div class="sm-footer-brand">
+        <a href="store.html" class="sm-logo"><img class="sm-logo-img" src="../assets/logo/GERMAN SCHAFER_logo horizontal 2-26 white.png" alt="Schafer Method" /></a>
+        <p>Professional padel coaching, on demand. The exact method used to take players from gifted amateurs to national champions.</p>
+        <div class="sm-socials" aria-label="Social links">
+          <a href="#" class="sm-social" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.4"/><circle cx="17.4" cy="6.6" r="1"/></svg></a>
+          <a href="#" class="sm-social" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M 21.2 7.1 C 21 6.3 20.3 5.7 19.5 5.5 C 17.9 5.1 12 5.1 12 5.1 C 12 5.1 6.1 5.1 4.5 5.5 C 3.7 5.7 3 6.3 2.8 7.1 C 2.4 8.7 2.4 12 2.4 12 C 2.4 12 2.4 15.3 2.8 16.9 C 3 17.7 3.7 18.3 4.5 18.5 C 6.1 18.9 12 18.9 12 18.9 C 12 18.9 17.9 18.9 19.5 18.5 C 20.3 18.3 21 17.7 21.2 16.9 C 21.6 15.3 21.6 12 21.6 12 C 21.6 12 21.6 8.7 21.2 7.1 Z M 10.1 14.9 L 10.1 9.1 L 15.1 12 Z"/></svg></a>
+          <a href="#" class="sm-social" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M 15.7 3 C 16 5.4 17.4 6.9 19.8 7.1 L 19.8 10 C 18.4 10.1 17.1 9.7 15.8 8.9 L 15.8 14.3 C 15.8 21.1 8.4 23.2 5.4 18.3 C 3.5 15.1 4.7 9.6 10.8 9.4 L 10.8 12.5 C 10.3 12.6 9.8 12.7 9.3 12.9 C 7.8 13.6 7.2 15 7.6 16.2 C 8.4 18.5 12.8 19.2 12.5 14.7 L 12.5 3 Z"/></svg></a>
+        </div>
+      </div>
+      <div class="sm-footer-col">
+        <span class="sm-footer-col-hd">LEGAL</span>
+        <a href="#">Terms</a><a href="#">Privacy</a>
+      </div>
+    </div>
+    <div class="sm-footer-bottom">
+      <span class="sm-footer-copy">© 2026 The Schafer Method. All rights reserved.</span>
+      <a href="checkout.html?offer=annual-rewards" class="sm-btn sm-btn-light" id="smFooterCheckout">
+        <span class="sm-btn-pill">Start Subscription</span>
+        <span class="sm-btn-circle"><svg width="12" height="12" viewBox="0 0 12.394 12.394" fill="currentColor"><path d="M 1.044 12.394 L 0 11.35 L 9.84 1.5 L 0.894 1.5 L 0.894 0 L 12.394 0 L 12.394 11.5 L 10.894 11.5 L 10.894 2.554 L 1.044 12.394 Z"/></svg></span>
+      </a>
+    </div>
+  </footer>
+</div>
+
+<script>
+const plans = {
+  "annual-lessons": {
+    name: "Annual without rewards",
+    price: 99,
+    billing: "Annual lessons-only billing",
+    rewards: "Reward track not included",
+  },
+  "monthly-lessons": {
+    name: "Monthly without rewards",
+    price: 12,
+    billing: "Monthly lessons-only billing",
+    rewards: "Reward track not included",
+  },
+  "annual-rewards": {
+    name: "Annual with rewards",
+    price: 159,
+    billing: "Best value annual billing",
+    rewards: "Includes reward track",
+  },
+  "monthly-rewards": {
+    name: "Monthly with rewards",
+    price: 25,
+    billing: "Flexible monthly billing",
+    rewards: "Includes reward track",
+  },
+};
+
+const cards = Array.from(document.querySelectorAll(".sm-plan-card"));
+const filterButtons = Array.from(document.querySelectorAll(".sm-toggle button"));
+const total = document.getElementById("smTotal");
+const selectedName = document.getElementById("smSelectedName");
+const selectedPrice = document.getElementById("smSelectedPrice");
+const billingText = document.getElementById("smBillingText");
+const rewardsText = document.getElementById("smRewardsText");
+const checkoutLinks = [document.getElementById("smPlanCheckout"), document.getElementById("smFooterCheckout")];
+
+function selectPlan(id) {
+  const plan = plans[id];
+  if (!plan) return;
+  cards.forEach((card) => card.classList.toggle("active", card.dataset.plan === id));
+  total.textContent = plan.price + " €";
+  selectedName.textContent = plan.name;
+  selectedPrice.textContent = plan.price + " €";
+  billingText.textContent = plan.billing;
+  rewardsText.textContent = plan.rewards;
+  checkoutLinks.forEach((link) => { if (link) link.href = "checkout.html?offer=" + encodeURIComponent(id); });
+}
+
+function filterPlans(filter) {
+  filterButtons.forEach((btn) => btn.classList.toggle("active", btn.dataset.filter === filter));
+  cards.forEach((card) => {
+    const visible = filter === "all" || card.dataset.filter === filter;
+    card.style.display = visible ? "" : "none";
+  });
+}
+
+cards.forEach((card) => card.addEventListener("click", () => selectPlan(card.dataset.plan)));
+filterButtons.forEach((btn) => btn.addEventListener("click", () => filterPlans(btn.dataset.filter)));
+selectPlan("annual-rewards");
+</script>
+</body>
+</html>

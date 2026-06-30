@@ -51,7 +51,17 @@ main { background: var(--navy) !important; }
   border-bottom: 1px solid var(--white-16) !important;
   font-family: var(--font) !important;
 }
-.header .logo__image { filter: brightness(0) invert(1); }
+.header .logo {
+  display: inline-flex !important;
+  width: 210px !important;
+  height: 39px !important;
+  background: url("../assets/logo/GERMAN SCHAFER_logo horizontal 2-26 white.png") center / contain no-repeat !important;
+}
+.header .logo__image {
+  width: 210px !important;
+  height: 39px !important;
+  opacity: 0 !important;
+}
 .header a, .header .dropdown__trigger,
 .header a.link-list__link { color: #fff !important; font-family: var(--font) !important; }
 .header .user__avatar { border-radius: 100px; }

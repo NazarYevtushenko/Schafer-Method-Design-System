@@ -86,17 +86,13 @@ function KTag({ children, variant = "dark", style = {} }) {
 }
 
 function KLogo({ size = 28, color = "var(--white)", sub = "METHOD", word = "SCHAFER" }) {
+  const height = size * 1.35;
   return (
-    <span style={{ display: "inline-flex", alignItems: "center", gap: 14, color }}>
-      <svg width={(144.718 / 68.224) * size} height={size} viewBox="0 0 144.718 68.224" fill="currentColor" style={{ display: "block", flex: "none" }}>
-        <path d="M 31.104 0.193 C 31.142 0.184 31.18 0.175 31.219 0.165 C 39.928 -0.669 48.729 1.67 55.774 6.809 C 70.78 17.755 74.279 38.993 63.149 54.005 C 57.135 62.117 49.107 66.43 39.199 67.967 C 29.704 68.699 21.181 66.921 13.449 61.019 C 6.273 55.541 1.536 47.756 0.333 38.756 C -0.919 29.905 1.387 20.917 6.743 13.774 C 12.894 5.692 21.186 1.532 31.104 0.193 Z" />
-        <path d="M 106.117 0.195 C 106.465 0.103 109.097 0.008 109.558 0.002 C 118.808 -0.09 127.727 3.455 134.405 9.878 C 145.697 20.929 144.674 31.002 144.668 45.254 C 144.637 52.911 144.654 60.568 144.718 68.224 C 134.747 68.004 124.079 68.196 114.052 68.195 C 103.872 68.293 96.43 67.148 88.048 60.693 C 80.998 55.25 76.418 47.198 75.332 38.338 C 74.185 29.47 76.602 20.509 82.048 13.431 C 88 5.66 96.557 1.45 106.117 0.195 Z" />
-      </svg>
-      <span style={{ display: "flex", flexDirection: "column", lineHeight: 1 }}>
-        <span style={{ fontWeight: 900, fontStyle: "italic", fontSize: size * 0.72, letterSpacing: ".01em" }}>{word}</span>
-        <span style={{ fontWeight: 700, fontSize: size * 0.3, letterSpacing: ".4em", marginTop: size * 0.12, opacity: 0.85 }}>{sub}</span>
-      </span>
-    </span>
+    <img
+      src="../../assets/logo/GERMAN SCHAFER_logo horizontal 2-26 white.png"
+      alt="Schafer Method"
+      style={{ display: "block", height, width: "auto", maxWidth: "100%", objectFit: "contain", flex: "none", color }}
+    />
   );
 }
 

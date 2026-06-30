@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<!-- saved from url=(2180)https://js.stripe.com/v3/elements-inner-accessory-target-569dfe57c53b3d6850d92f273058fa00.html#__shared_params__[version]=basil&__shared_params__[light_experiment_assignments]=%7B%22token%22%3A%2261ce528d-8af4-4fcd-a392-eb9aad73f636%22%2C%22assignments%22%3A%7B%7D%7D&fonts[0][type]=custom_font_source&fonts[0][family]=Inter&fonts[0][src]=url(https%3A%2F%2Fsage.kajabi-cdn.com%2Ffonts%2Finter%2FInter-Regular.woff2%3Fv%3D1)&fonts[0][weight]=400&fonts[0][__resolveFontRelativeTo]=https%3A%2F%2Fmarko-kaldoja.mykajabi.com%2F__preview_offer%2F9CHVEmaC%3Fpreview_theme_id%3D2166332670&fonts[1][type]=custom_font_source&fonts[1][family]=Inter&fonts[1][src]=url(https%3A%2F%2Fsage.kajabi-cdn.com%2Ffonts%2Finter%2FInter-Medium.woff2%3Fv%3D1)&fonts[1][weight]=500&fonts[1][__resolveFontRelativeTo]=https%3A%2F%2Fmarko-kaldoja.mykajabi.com%2F__preview_offer%2F9CHVEmaC%3Fpreview_theme_id%3D2166332670&fonts[2][type]=custom_font_source&fonts[2][family]=Inter&fonts[2][src]=url(https%3A%2F%2Fsage.kajabi-cdn.com%2Ffonts%2Finter%2FInter-SemiBold.woff2%3Fv%3D1)&fonts[2][weight]=600&fonts[2][__resolveFontRelativeTo]=https%3A%2F%2Fmarko-kaldoja.mykajabi.com%2F__preview_offer%2F9CHVEmaC%3Fpreview_theme_id%3D2166332670&wait=false&rtl=false&publicOptions[business][name]=Schafer+Method&publicOptions[fields][billingDetails][email]=never&publicOptions[readOnly]=false&publicOptions[wallets][googlePay]=never&publicOptions[wallets][applePay]=never&publicOptions[layout][type]=tabs&publicOptions[layout][radios]=true&publicOptions[layout][spacedAccordionItems]=false&stripeAccount=acct_1QS536EgHnyc0l2G&locale=en&elementsInitSource=stripe.elements&elementId=payment-fc20b64d-1907-4406-823d-7d0190c80779&componentName=payment&keyMode=live&apiKey=pk_live_51QS536EgHnyc0l2GmxBdwIfo0lAJ2WzwvvpG3ebjzg5nmRWBaqFxkiUVHbwBT0Xu7rqy83g7khe0oHjpoQVwOQ3z00aAyG37o3&frameMessagingStrategy=direct&cryptoWalletDetected=false&accessoryCssUrl=https%3A%2F%2Fjs.stripe.com%2Fv3%2Ffingerprinted%2Fcss%2Felements-inner-payment-07ae99bd2829101907a2e0f7a79b26c7.css&referrer=https%3A%2F%2Fmarko-kaldoja.mykajabi.com%2F__preview_offer%2F9CHVEmaC%3Fpreview_theme_id%3D2166332670&controllerId=__privateStripeController6231 -->
+<html dir="ltr" lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- prettier-ignore -->
+<script>!function(){"use strict";function e(t){var n=i[t];if(void 0!==n)return n.exports;var r=i[t]={exports:{}};return o[t](r,r.exports,e),r.exports}function t(e,t,n){return t in e?Object.defineProperty(e,t,{value:n,enumerable:!0,configurable:!0,writable:!0}):e[t]=n,e}function n(e,t){var n=Object.keys(e);if(Object.getOwnPropertySymbols){var r=Object.getOwnPropertySymbols(e);t&&(r=r.filter((function(t){return Object.getOwnPropertyDescriptor(e,t).enumerable}))),n.push.apply(n,r)}return n}function r(e){for(var r=1;r<arguments.length;r++){var a=null!=arguments[r]?arguments[r]:{};r%2?n(Object(a),!0).forEach((function(n){t(e,n,a[n])})):Object.getOwnPropertyDescriptors?Object.defineProperties(e,Object.getOwnPropertyDescriptors(a)):n(Object(a)).forEach((function(t){Object.defineProperty(e,t,Object.getOwnPropertyDescriptor(a,t))}))}return e}function a(){return a=Object.assign?Object.assign.bind():function(e){for(var t=1;t<arguments.length;t++){var n=arguments[t];for(var r in n)Object.prototype.hasOwnProperty.call(n,r)&&(e[r]=n[r])}return e},a.apply(this,arguments)}var o={72602:function(e,t,n){function r(e){l.length||(i(),!0),l[l.length]=e}function a(){for(;f<l.length;){var e=f;if(f+=1,l[e].call(),f>1024){for(var t=0,n=l.length-f;t<n;t++)l[t]=l[t+f];l.length-=f,f=0}}l.length=0,f=0,!1}function o(e){return function(){function t(){clearTimeout(n),clearInterval(r),e()}var n=setTimeout(t,0),r=setInterval(t,50)}}e.exports=r;var i,s,c,u,l=[],f=0,p=void 0!==n.g?n.g:self,d=p.MutationObserver||p.WebKitMutationObserver;"function"==typeof d?(s=1,c=new d(a),u=document.createTextNode(""),c.observe(u,{characterData:!0}),i=function(){s=-s,u.data=s}):i=o(a),r.requestFlush=i,r.makeRequestCallFromTimer=o},52689:function(e,t,n){function r(){}function a(e){if("object"!=typeof this)throw new TypeError("Promises must be constructed via new");if("function"!=typeof e)throw new TypeError("Promise constructor's argument is not a function");this._x=0,this._y=0,this._z=null,this._A=null,e!==r&&l(e,this)}function o(e,t){for(;3===e._y;)e=e._z;if(a._B&&a._B(e),0===e._y)return 0===e._x?(e._x=1,void(e._A=t)):1===e._x?(e._x=2,void(e._A=[e._A,t])):void e._A.push(t);!function(e,t){f((function(){var n=1===e._y?t.onFulfilled:t.onRejected;if(null!==n){var r=function(e,t){try{return e(t)}catch(e){return p=e,d}}(n,e._z);r===d?s(t.promise,p):i(t.promise,r)}else 1===e._y?i(t.promise,e._z):s(t.promise,e._z)}))}(e,t)}function i(e,t){if(t===e)return s(e,new TypeError("A promise cannot be resolved with itself."));if(t&&("object"==typeof t||"function"==typeof t)){var n=function(e){try{return e.then}catch(e){return p=e,d}}(t);if(n===d)return s(e,p);if(n===e.then&&t instanceof a)return e._y=3,e._z=t,void c(e);if("function"==typeof n)return void l(n.bind(t),e)}e._y=1,e._z=t,c(e)}function s(e,t){e._y=2,e._z=t,a._C&&a._C(e,t),c(e)}function c(e){if(1===e._x&&(o(e,e._A),e._A=null),2===e._x){for(var t=0;t<e._A.length;t++)o(e,e._A[t]);e._A=null}}function u(e,t,n){this.onFulfilled="function"==typeof e?e:null,this.onRejected="function"==typeof t?t:null,this.promise=n}function l(e,t){var n=!1,r=function(e,t,n){try{e(t,n)}catch(e){return p=e,d}}(e,(function(e){n||(n=!0,i(t,e))}),(function(e){n||(n=!0,s(t,e))}));n||r!==d||(n=!0,s(t,p))}var f=n(72602),p=null,d={};e.exports=a,a._B=null,a._C=null,a._D=r,a.prototype.then=function(e,t){if(this.constructor!==a)return function(e,t,n){return new e.constructor((function(i,s){var c=new a(r);c.then(i,s),o(e,new u(t,n,c))}))}(this,e,t);var n=new a(r);return o(this,new u(e,t,n)),n}},45949:function(e,t,n){function r(e){var t=new c(c._D);return t._y=1,t._z=e,t}function a(e){return{status:"fulfilled",value:e}}function o(e){return{status:"rejected",reason:e}}function i(e){if(e&&("object"==typeof e||"function"==typeof e)){if(e instanceof c&&e.then===c.prototype.then)return e.then(a,o);var t=e.then;if("function"==typeof t)return new c(t.bind(e)).then(a,o)}return a(e)}function s(e){if("function"==typeof AggregateError)return new AggregateError(e,"All promises were rejected");var t=new Error("All promises were rejected");return t.name="AggregateError",t.errors=e,t}var c=n(52689);e.exports=c;var u=r(!0),l=r(!1),f=r(null),p=r(void 0),d=r(0),m=r("");c.resolve=function(e){if(e instanceof c)return e;if(null===e)return f;if(void 0===e)return p;if(!0===e)return u;if(!1===e)return l;if(0===e)return d;if(""===e)return m;if("object"==typeof e||"function"==typeof e)try{var t=e.then;if("function"==typeof t)return new c(t.bind(e))}catch(e){return new c((function(t,n){n(e)}))}return r(e)};var y=function(e){return"function"==typeof Array.from?(y=Array.from,Array.from(e)):(y=function(e){return Array.prototype.slice.call(e)},Array.prototype.slice.call(e))};c.all=function(e){var t=y(e);return new c((function(e,n){function r(o,i){if(i&&("object"==typeof i||"function"==typeof i)){if(i instanceof c&&i.then===c.prototype.then){for(;3===i._y;)i=i._z;return 1===i._y?r(o,i._z):(2===i._y&&n(i._z),void i.then((function(e){r(o,e)}),n))}var s=i.then;if("function"==typeof s)return void new c(s.bind(i)).then((function(e){r(o,e)}),n)}t[o]=i,0==--a&&e(t)}if(0===t.length)return e([]);for(var a=t.length,o=0;o<t.length;o++)r(o,t[o])}))},c.allSettled=function(e){return c.all(y(e).map(i))},c.reject=function(e){return new c((function(t,n){n(e)}))},c.race=function(e){return new c((function(t,n){y(e).forEach((function(e){c.resolve(e).then(t,n)}))}))},c.prototype.catch=function(e){return this.then(null,e)},c.any=function(e){return new c((function(t,n){function r(e){i||(i=!0,t(e))}function a(e){u.push(e),u.length===o.length&&n(s(u))}var o=y(e),i=!1,u=[];0===o.length?n(s(u)):o.forEach((function(e){c.resolve(e).then(r,a)}))}))}},51783:function(e,t,n){var r=n(52689);e.exports=r,r.prototype.finally=function(e){return this.then((function(t){return r.resolve(e()).then((function(){return t}))}),(function(t){return r.resolve(e()).then((function(){throw t}))}))}},10474:function(e,t,n){n.d(t,{K7:function(){return r.K}});var r=n(87827)},87827:function(e,t,n){n.d(t,{K:function(){return s}});var r,a=n(45949),o=n.n(a),i=(n(51783),window.Promise),s=i&&null!=i&&null!==(r=i.prototype)&&void 0!==r&&r.finally?i:o();o().allSettled}},i={};e.n=function(t){var n=t&&t.__esModule?function(){return t.default}:function(){return t};return e.d(n,{a:n}),n},e.d=function(t,n){for(var r in n)e.o(n,r)&&!e.o(t,r)&&Object.defineProperty(t,r,{enumerable:!0,get:n[r]})},e.g=function(){if("object"==typeof globalThis)return globalThis;try{return this||new Function("return this")()}catch(e){if("object"==typeof window)return window}}(),e.o=function(e,t){return Object.prototype.hasOwnProperty.call(e,t)};var s,c=function(e,t){return Object.prototype.hasOwnProperty.call(e,t)},u=/^(http(s)?):\/\//,l=function(e){if(!function(e){return u.test(e)}(e))return null;var t;try{t=new URL(e)}catch(n){(t=document.createElement("a")).href=e}var n=t.protocol,r=t.host,a=t.pathname,o=t.hash,i=/:80$/,s=/:443$/;return"http:"===n&&i.test(r)?r=r.replace(i,""):"https:"===n&&s.test(r)&&(r=r.replace(s,"")),{host:r,protocol:n,origin:"".concat(n,"//").concat(r),pathname:a,hash:o}},f=l("https://payments.stripe.com"),p=(f&&f.origin,new Set(["https://checkout.stripe.com","https://checkout.link.com","https://buy.stripe.com","https://book.stripe.com","https://donate.stripe.com","https://js.stripe.com"]),new Set(["https://stripejsdevapp-checkout.corp.stripe.com","https://checkout.stripe.com","https://buy.stripe.com","https://book.stripe.com","https://donate.stripe.com"]),new Set(["https://crypto-standalone-site.corp.stripe.com","https://crypto-standalone-site.qa.corp.stripe.com","https://payments.playground.klarna.com","https://pay.playground.klarna.com","https://login.playground.klarna.com","https://js.playground.klarna.com","https://js.klarna.com","https://payments.klarna.com","https://pay.klarna.com","https://pay.test.klarna.com","https://login.klarna.com"]),function(e,t){var n=l(e),r=l(t);return!(!n||!r)&&n.origin===r.origin}),d=function(e){return function(e){return p(e,"https://js.stripe.com/v3/")}(e)||function(e){var t=l(e),n=t?t.host:"";return"stripe.com"===n||!!n.match(/\.stripe\.(com|me|dev)$/)}(e)||function(e){var t,n=l(e),r=n?n.host:"";return r===((null===(t=l("https://checkout.link.com/"))||void 0===t?void 0:t.host)||"checkout.link.com")||"link.com"===r||!!r.match(/\.link\.(com)$/)||"onelink.com"===r||!!r.match(/\.onelink\.(com)$/)}(e)},m=(new Set(["https://chatgpt.com","https://pay.openai.com","https://platform.openai.com"]),r(r({},{card:"card",cardNumber:"cardNumber",cardExpiry:"cardExpiry",cardCvc:"cardCvc",postalCode:"postalCode",iban:"iban",idealBank:"idealBank",p24Bank:"p24Bank",paymentRequestButton:"paymentRequestButton",auBankAccount:"auBankAccount",fpxBank:"fpxBank",netbankingBank:"netbankingBank",epsBank:"epsBank",affirmMessage:"affirmMessage",afterpayClearpayMessage:"afterpayClearpayMessage",unifiedMessage:"unifiedMessage",paymentMethodMessaging:"paymentMethodMessaging",linkAuthentication:"linkAuthentication",payment:"payment",issuingCardNumberDisplay:"issuingCardNumberDisplay",issuingCardCopyButton:"issuingCardCopyButton",issuingCardCvcDisplay:"issuingCardCvcDisplay",issuingCardExpiryDisplay:"issuingCardExpiryDisplay",issuingCardPinDisplay:"issuingCardPinDisplay",shippingAddress:"shippingAddress",address:"address",expressCheckout:"expressCheckout",payButton:"payButton",currencySelector:"currencySelector",taxId:"taxId",issuingAddToWalletButton:"issuingAddToWalletButton",paymentForm:"paymentForm",link:"link",contactDetails:"contactDetails",terms:"terms"}),{idealBankSecondary:"idealBankSecondary",p24BankSecondary:"p24BankSecondary",auBankAccountNumber:"auBankAccountNumber",auBsb:"auBsb",fpxBankSecondary:"fpxBankSecondary",netbankingBankSecondary:"netbankingBankSecondary",epsBankSecondary:"epsBankSecondary",affirmMessageModal:"affirmMessageModal",afterpayClearpayMessageModal:"afterpayClearpayMessageModal",paymentMethodMessagingLegacyModal:"paymentMethodMessagingLegacyModal",paymentMethodMessagingModal:"paymentMethodMessagingModal",autocompleteSuggestions:"autocompleteSuggestions",achBankSearchResults:"achBankSearchResults",linkInfoModal:"linkInfoModal",loaderUi:"loaderUi",linkPurchaseProtectionModal:"linkPurchaseProtectionModal",linkModal:"linkModal",easel:"easel"})),y=(m.linkAuthentication,m.payment,m.shippingAddress,m.address,m.expressCheckout,m.payButton,m.currencySelector,m.taxId,m.achBankSearchResults,m.autocompleteSuggestions,m.link,m.terms,l("https://js.stripe.com/v3/")),g=y?y.origin:"",h={family:"font-family",src:"src",unicodeRange:"unicode-range",style:"font-style",variant:"font-variant",stretch:"font-stretch",weight:"font-weight",display:"font-display"},v=(Object.keys(h).reduce((function(e,t){return e[h[t]]=t,e}),{}),m.issuingCardCopyButton,m.idealBank,m.p24Bank,m.netbankingBank,m.idealBankSecondary,m.p24BankSecondary,m.netbankingBankSecondary,m.fpxBank,m.fpxBankSecondary,m.epsBank,m.epsBankSecondary,Object.keys({visa:"visa",amex:"amex",discover:"discover",mastercard:"mastercard",jcb:"jcb",diners:"diners",unionpay:"unionpay",elo:"elo",unknown:"unknown"}),{VISA:"visa",MASTERCARD:"mastercard",AMEX:"amex",DISCOVER:"discover",JCB:"jcb",DINERS:"diners",UNIONPAY:"unionpay",ELO:"elo"}),_=(Object.keys(v).map((function(e){return v[e]})),r(r({},v),{},{MAESTRO:"maestro",CARTES_BANCAIRES:"cartes_bancaires",EFTPOS_AU:"eftpos_au",INTERAC:"interac",CONECS_SDX:"conecs_sdx",CONECS_UP:"conecs_up",CONECS_NIT:"conecs_nit"})),k=(Object.keys(_).map((function(e){return _[e]})),e(10474).K7,function(e){return e&&"object"==typeof e&&(e.constructor===Array||e.constructor===Object)}),b=function(e){return k(e)?Array.isArray(e)?e.slice(0,e.length):a({},e):e},w=function e(t){return function(){for(var n=arguments.length,r=new Array(n),a=0;a<n;a++)r[a]=arguments[a];if(Array.isArray(r[0])&&t)return b(r[0]);var o=Array.isArray(r[0])?[]:{};return r.forEach((function(n){n&&Object.keys(n).forEach((function(r){var a=o[r],i=n[r],s=k(a)&&!(t&&Array.isArray(a));"object"==typeof i&&s?o[r]=e(t)(a,b(i)):void 0!==i?o[r]=k(i)?e(t)(i):b(i):void 0!==a&&(o[r]=a)}))})),o}},A=(w(!1),w(!0),function(e,t){if(e<=0)return[];for(var n=new Array(e),r=0;r<e;r++)n[r]=t;return n}(21,!0).map((function(e,t,n){return t/(n.length-1)})),!1),S=function(e){var t,n=e.targetOrigin,a=e.type,o=n;switch(a){case"sibling":t=function(e){try{return window.parent.frames[e]}catch(e){return null}}(e.targetFrameId);break;case"child":if(!(t=window.frames[e.targetFrameId])){var i=document.querySelector('iframe[name="'.concat(e.targetFrameId,'"]'));i&&(t=i.contentWindow,s&&!A&&(A=!0,s("post_message.iframe_fallback_lookup.success")))}break;case"parent":o=o||"*",t=window.parent;break;default:!function(e){throw new Error("".concat(arguments.length>1&&void 0!==arguments[1]?arguments[1]:"absurd",': expected nothing but got "').concat(e,'"'))}(a)}if(o=o||g,t&&"function"==typeof t.postMessage){var c=e.message.delegate?{targetOrigin:o,delegate:e.message.delegate}:o;t.postMessage(JSON.stringify(r(r({},e),{},{__stripeJsV3:!0})),c)}},O=function(e){return"stripe-wrapped-accessory-message"===e.action},C=/https?:\/\/([^/]*)\/[^:]*/g,B=["Page already has an active payment session.","ResizeObserver loop limit exceeded","ResizeObserver loop completed with undelivered notifications."],j=function(e){var t,n,r,a,o;if(function(e){return e._isUserError||"string"==typeof e.message&&-1!==B.indexOf(e.message)||"string"==typeof e.message&&/Failed to execute\W*querySelectorAll\W*on\W*Document.*is not a valid selector/.test(e.message)}(e))return null;var i="string"==typeof e.fileName?e.fileName.split("?")[0].split("#")[0]:null,s="string"==typeof e.stack?function(e){var t=e,n=e.match(C);return n&&n.forEach((function(e){-1===e.indexOf("https://js.stripe.com")&&(t=t.replace(e,"<external url>"))})),t.substring(0,1e3)}(e.stack):null,c=!!i&&-1!==i.indexOf("https://js.stripe.com/v3/"),u=function(e){return function(e){return"Script error."===e.message||"string"==typeof e.fileName&&(0===e.fileName.indexOf("chrome://")||0===e.fileName.indexOf("chrome-extension://"))}(e)?"uncaught_third_party_error":"IntegrationError"===e.name?"integration_error":"fatal.uncaught_error"}(e);return{eventName:u,eventData:{name:"string"==typeof e.name?e.name:null,message:"string"==typeof e.message?e.message:null,fileName:i,lineNumber:"number"==typeof e.lineNumber?e.lineNumber:null,columnNumber:"number"==typeof e.columnNumber?e.columnNumber:null,stack:s,iframe:e.iframe,inPromise:null!==(t=e.inPromise)&&void 0!==t?t:null,element:null!==(n=e.element)&&void 0!==n?n:null,elementHasLoaded:null!==(r=e.elementHasLoaded)&&void 0!==r?r:null,apiMethodName:null!==(a=e.apiMethodName)&&void 0!==a?a:null,isStripeOrigin:c,selectedPaymentForm:null!==(o=e.selectedPaymentForm)&&void 0!==o?o:null}}},x=function(e,t,n){var a=function(e){try{var t="string"==typeof e?JSON.parse(e):e;return t.__stripeJsV3?t:null}catch(e){return null}}(e);if(a&&"sibling"===a.type&&a.targetFrameId===t.name){var o=a.message;S({type:"sibling",sourceFrameId:t.name,controllerAppFrameId:n,targetFrameId:n,message:O(o)?o:{action:"stripe-wrapped-accessory-message",payload:r(r({},a),{},{accessoryFrameId:t.name,message:o})}})}},M=function e(t){var n=t.win,r=t.cssUrl,a=t.onSuccess,o=t.onRetryAttempt,i=t.onFinalFailure,s=t.attempt,c=void 0===s?1:s,u=n.document.createElement("link");u.rel="stylesheet",u.href=r,u.addEventListener("load",(function(){return a(c)})),u.addEventListener("error",(function(){if(u.remove(),c<=5){o(c);var t=150*Math.pow(2,c-1);setTimeout((function(){e({win:n,cssUrl:r,onSuccess:a,onRetryAttempt:o,onFinalFailure:i,attempt:c+1})}),t)}else i()})),n.document.head.appendChild(u)};!function(e){var t,n,a=!1,o=(t=e.location.hash.substring(1).split("?")[0],n={},t.replace(/\+/g," ").split("&").forEach((function(e){var t,r=e.split("="),a=decodeURIComponent(r[0]),o=n,i=0,s=a.split("]["),u=s.length-1;if(/\[/.test(s[0])&&/\]$/.test(s[u])?(s[u]=s[u].replace(/\]$/,""),u=(s=s.shift().split("[").concat(s)).length-1):u=0,!(s.indexOf("__proto__")>=0))if(2===r.length)if(t=decodeURIComponent(r[1]),u)for(;i<=u;i++){if(a=""===s[i]?o.length:s[i],!c(o,a)&&o[a])return;o[a]=i<u?o[a]||(s[i+1]&&isNaN(s[i+1])?{}:[]):t,o=o[a]}else if(Array.isArray(n[a]))n[a].push(t);else if(void 0!==n[a]){if(!c(n,a))return;n[a]=[n[a],t]}else n[a]=t;else a&&(n[a]="")})),n),i=function(t,n,a){S({type:"parent",sourceFrameId:e.name,controllerAppFrameId:o.controllerId,message:{action:"stripe-frame-event",payload:{event:"accessory-target-report",data:r({event:t,message:n,timestamp:Date.now(),frame_width:e.innerWidth,element:o.componentName},a||{})}}})},s=function(){a||(a=!0,S({type:"parent",sourceFrameId:e.name,controllerAppFrameId:o.controllerId,message:{action:"stripe-frame-event",payload:{event:"accessory-target-load",data:{}}}}))};if(e.onerror=function(e,t,n,r,s){var c=j({name:null==s?void 0:s.name,message:e,fileName:t,lineNumber:n,columnNumber:r,stack:null==s?void 0:s.stack,iframe:!0,element:o.componentName,elementHasLoaded:a});return c&&i("accessory_frame.accessory_target_error","Uncaught error in accessory target frame",c.eventData),!1},o.accessoryCssUrl){var u=l(o.accessoryCssUrl);u&&d(u.origin)?(M({win:e,cssUrl:o.accessoryCssUrl,onSuccess:function(e){e>1&&i("accessory_frame.css_retry_success","CSS loaded after retry",{attempt:e,retries:e-1}),s()},onRetryAttempt:function(e){1===e&&(s(),i("accessory_frame.rendering_without_css","Element rendering unblocked, CSS retries continuing")),i("accessory_frame.css_retry_attempt","CSS load failed, retrying",{attempt:e,maxRetries:5})},onFinalFailure:function(){i("accessory_frame.css_retries_exhausted","Failed to attach CSS to accessory target frame after retries",{retries:5})}}),e.addEventListener("message",(function(t){var n=t.data,r=t.origin;p(g,r)&&(!function(e,t){if("string"==typeof e){var n;try{n=JSON.parse(e)}catch(e){return}if("stripe-forward-to-child-frame"===n.action){var r=n.payload,a=r.targetFrameName,o=r.message,i=r.targetOrigin;if(d(i)){var s=window.frames[a];s&&(t("accessory_frame.forward_message_to_child_frame","Forwarding message to child frame",{targetFrameName:a,targetOrigin:i}),s.postMessage(o,i))}else t("accessory_frame.forward_message_untrusted_origin","Rejecting forward-to-child-frame message with untrusted targetOrigin",{targetFrameName:a,targetOrigin:i})}}}(n,i),x(n,e,o.controllerId))}))):i("accessory_frame.accessory_target_security_error","Untrusted CSS URL origin detected: ".concat(o.accessoryCssUrl))}else i("accessory_frame.accessory_target_error","accessoryCssUrl is not provided when initializing accessory frame")}(window)}();</script><link rel="stylesheet" href="./elements-inner-payment-07ae99bd2829101907a2e0f7a79b26c7.css">
+<title>Secure payment input frame</title><style>@font-face {font-family: Inter;src: url("https://sage.kajabi-cdn.com/fonts/inter/Inter-Regular.woff2?v=1");font-weight: 400;}
+@font-face {font-family: Inter;src: url("https://sage.kajabi-cdn.com/fonts/inter/Inter-Medium.woff2?v=1");font-weight: 500;}
+@font-face {font-family: Inter;src: url("https://sage.kajabi-cdn.com/fonts/inter/Inter-SemiBold.woff2?v=1");font-weight: 600;}
+</style><style>
+:root {
+  --buttonColorBackground: #000;
+  --buttonColorText: #ffffff;
+  --p-buttonColorBackgroundHover: #2e2e2e;
+  --p-buttonColorBackgroundActive: #474747;
+  --accessibleColorOnColorPrimary: #ffffff;
+  --p-colorPrimaryHover: #1f1f1f;
+  --p-colorPrimaryActive: #333333;
+  --p-colorPrimaryAlpha20: hsla(0, 0%, 0%, 25%);
+  --p-colorPrimaryAlpha40: hsla(0, 0%, 0%, 40%);
+  --p-colorPrimaryAlpha50: hsla(0, 0%, 0%, 50%);
+  --p-colorPrimaryDisabled: #d9d9d9;
+  --p-colorPrimaryDisabledText: #8d8d8d;
+  --accessibleColorOnColorBackground: #343332;
+  --p-colorBackgroundDivider: #f2f2f2;
+  --p-colorBackgroundDisabled: #f2f2f2;
+  --p-colorBackgroundDisabledDeemphasize05: #e6e6e6;
+  --p-colorBackgroundDeemphasize03: #f7f7f7;
+  --p-colorBackgroundDeemphasize05: #f2f2f2;
+  --p-colorBackgroundDeemphasize10: #e6e6e6;
+  --p-colorBackgroundDeemphasize15: #d9d9d9;
+  --p-colorBackgroundDeemphasize20: #cccccc;
+  --p-colorBackgroundLightenAbsolute05: #ffffff;
+  --p-colorBackgroundContrastAlpha05: rgba(0, 0, 0, 0.05);
+  --p-colorBackgroundContrastAlpha08: rgba(0, 0, 0, 0.08);
+  --p-colorBackgroundContrastAlpha30: rgba(0, 0, 0, 0.3);
+  --colorTextSecondary: #71706f;
+  --colorTextPlaceholder: #717070;
+  --accessibleColorOnColorSuccess: #fff;
+  --accessibleColorOnColorDanger: #fff;
+  --accessibleColorOnColorWarning: #343332;
+  --p-colorPrimaryBannerBackground: #f2f2f2;
+  --p-colorSuccessBannerBackground: #ebfaeb;
+  --p-colorWarningBannerBackground: #fcf5e8;
+  --p-colorDangerBannerBackground: #fde8e8;
+  --p-colorPrimaryBannerIconColor: #000000;
+  --p-colorSuccessBannerIconColor: #30b130;
+  --p-colorDangerBannerIconColor: #ef4444;
+  --p-colorWarningBannerIconColor: #e69e2c;
+  --p-colorBackgroundBannerIconColor: #71706f;
+  --p-linkProtectionsBadgeBackground: #1d3944;
+  --p-linkProtectionsBadgeColor: #fff;
+  --fontFamily: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  --fontSmooth: always;
+  --fontVariantLigatures: normal;
+  --fontVariationSettings: normal;
+  --fontLineHeight: 1.45;
+  --fontSizeBase: 14px;
+  --fontSizeSm: 0.93rem;
+  --fontSizeXs: 0.875rem;
+  --fontSize2Xs: 0.8125rem;
+  --fontSize3Xs: 0.75rem;
+  --fontSizeLg: 1.0625rem;
+  --fontSizeXl: 1.125rem;
+  --fontSize2Xl: 1.25rem;
+  --fontWeightLight: 300;
+  --fontWeightNormal: 500;
+  --fontWeightMedium: 600;
+  --fontWeightBold: bold;
+  --colorPrimary: #000;
+  --colorBackground: #fff;
+  --colorText: #343332;
+  --colorSuccess: #30b130;
+  --colorDanger: #ef4444;
+  --colorWarning: #e69e2c;
+  --iconColor: var(--colorTextSecondary);
+  --iconHoverColor: var(--colorText);
+  --iconCheckmarkColor: var(--colorPrimaryText);
+  --iconCardErrorColor: var(--colorDanger);
+  --iconCardCvcColor: var(--iconColor);
+  --iconCardCvcErrorColor: var(--colorDanger);
+  --iconChevronDownColor: var(--iconColor);
+  --iconChevronDownHoverColor: var(--iconHoverColor);
+  --iconCloseColor: var(--iconColor);
+  --iconCloseHoverColor: var(--iconHoverColor);
+  --iconLoadingIndicatorColor: var(--p-colorBackgroundContrastAlpha30);
+  --iconMenuColor: var(--colorPrimary);
+  --iconMenuHoverColor: var(--iconMenuColor);
+  --iconMenuOpenColor: var(--iconMenuColor);
+  --iconPasscodeDeviceColor: var(--iconColor);
+  --iconPasscodeDeviceHoverColor: var(--iconHoverColor);
+  --iconPasscodeDeviceNotificationColor: var(--colorPrimary);
+  --iconRedirectColor: currentColor;
+  --tabIconColor: var(--iconColor);
+  --tabIconHoverColor: var(--colorText);
+  --tabIconSelectedColor: var(--colorPrimary);
+  --tabIconMoreColor: var(--iconColor);
+  --tabIconMoreHoverColor: var(--colorText);
+  --labelColorText: var(--colorText);
+  --labelFontSize: var(--fontSizeSm);
+  --labelFontWeight: var(--fontWeightNormal);
+  --labelSpacing: var(--p-spacing1);
+  --inputBoxShadow: 0px 1px 1px rgba(0, 0, 0, 0.03), 0px 3px 6px rgba(0, 0, 0, 0.02);
+  --inputColorBorder: var(--p-colorBackgroundDeemphasize10);
+  --inputFocusBoxShadow: 0px 1px 1px rgba(0, 0, 0, 0.03), 0px 3px 6px rgba(0, 0, 0, 0.02), var(--focusBoxShadow);
+  --inputFocusColorBorder: var(--colorPrimary);
+  --spacingUnit: 0.25rem;
+  --gridRowSpacing: 1rem;
+  --gridColumnSpacing: 1rem;
+  --tabSpacing: var(--p-spacing1);
+  --pickerItemSpacing: var(--p-spacing2);
+  --accordionItemSpacing: var(--p-spacing2);
+  --buttonFontSize: var(--fontSizeBase);
+  --buttonFontWeight: var(--fontWeightMedium);
+  --buttonPadding: var(--p-spacing3);
+  --borderRadius: var(--pop-modal-border-radius-base, 10px);
+  --buttonBorderRadius: var(--borderRadius);
+  --buttonExpressCheckoutBorderRadius: var(--buttonBorderRadius);
+  --focusBoxShadow: 0 0 0 3px var(--p-colorPrimaryAlpha20), 0 1px 1px 0 var(--p-colorBackgroundContrastAlpha08);
+  --focusOutline: 0px;
+  --p-spacedAccordionItemBoxShadow: 0px 1px 1px rgba(0, 0, 0, 0.03), 0px 3px 6px rgba(0, 0, 0, 0.02);
+  --spacingGridRow: var(--gridRowSpacing);
+  --spacingGridColumn: var(--gridColumnSpacing);
+  --spacingTab: var(--tabSpacing);
+  --spacingPickerItem: var(--pickerItemSpacing);
+  --spacingAccordionItem: var(--accordionItemSpacing);
+  --colorPrimaryText: var(--accessibleColorOnColorPrimary);
+  --colorBackgroundText: var(--accessibleColorOnColorBackground);
+  --colorSuccessText: var(--accessibleColorOnColorSuccess);
+  --colorDangerText: var(--accessibleColorOnColorDanger);
+  --colorWarningText: var(--accessibleColorOnColorWarning);
+  --colorIcon: var(--iconColor);
+  --colorIconHover: var(--iconHoverColor);
+  --colorIconCardError: var(--iconCardErrorColor);
+  --colorIconCardCvc: var(--iconCardCvcColor);
+  --colorIconCardCvcError: var(--iconCardCvcErrorColor);
+  --colorIconCheckmark: var(--iconCheckmarkColor);
+  --colorIconChevronDown: var(--iconChevronDownColor);
+  --colorIconChevronDownHover: var(--iconChevronDownHoverColor);
+  --colorIconClose: var(--iconCloseColor);
+  --colorIconCloseHover: var(--iconCloseHoverColor);
+  --colorIconLoadingIndicator: var(--iconLoadingIndicatorColor);
+  --colorIconMenu: var(--iconMenuColor);
+  --colorIconMenuHover: var(--iconMenuHoverColor);
+  --colorIconMenuOpen: var(--iconMenuOpenColor);
+  --colorIconPasscodeDevice: var(--iconPasscodeDeviceColor);
+  --colorIconPasscodeDeviceHover: var(--iconPasscodeDeviceHoverColor);
+  --colorIconPasscodeDeviceNotification: var(--iconPasscodeDeviceNotificationColor);
+  --colorIconRedirect: var(--iconRedirectColor);
+  --colorIconTab: var(--tabIconColor);
+  --colorIconTabHover: var(--tabIconHoverColor);
+  --colorIconTabSelected: var(--tabIconSelectedColor);
+  --colorIconTabMore: var(--tabIconMoreColor);
+  --colorIconTabMoreHover: var(--tabIconMoreHoverColor);
+  --colorLogo: var(--logoColor);
+  --colorLogoTab: var(--tabLogoColor);
+  --colorLogoTabSelected: var(--tabLogoSelectedColor);
+  --colorLogoBlock: var(--blockLogoColor);
+  --p-spacingXs: 1px;
+  --p-spacingSm: 2px;
+  --p-spacing1: 0.25rem;
+  --p-spacing2: 0.5rem;
+  --p-spacing3: 0.75rem;
+  --p-spacing4: 1rem;
+  --p-spacing5: 1.25rem;
+  --p-spacing6: 1.5rem;
+  --p-spacing7: 1.75rem;
+  --p-spacing8: 2rem;
+  --p-spacing9: 2.25rem;
+  --p-spacing10: 2.5rem;
+  --p-inputSpacingX: var(--p-spacing3);
+  --p-inputSpacingY: var(--p-spacing3);
+  --logoColor: light;
+  --p-logoLightDisplay: block;
+  --p-logoDarkDisplay: none;
+  --tabLogoColor: light;
+  --p-logoTabLightDisplay: block;
+  --p-logoTabDarkDisplay: none;
+  --tabLogoSelectedColor: light;
+  --p-logoTabSelectedLightDisplay: block;
+  --p-logoTabSelectedDarkDisplay: none;
+  --blockLogoColor: light;
+  --p-logoBlockLightDisplay: block;
+  --p-logoBlockDarkDisplay: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+  
+
+.Action {
+  padding: var(--p-spacing1) calc(var(--p-spacing1) + var(--p-spacingSm));
+  background-color: transparent;
+  font-size: var(--fontSizeXs);
+  font-weight: var(--fontWeightMedium);
+  color: var(--colorPrimary);
+  border-radius: min(5px, var(--borderRadius), var(--buttonBorderRadius));
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.Action:hover {
+  background-color: var(--p-colorBackgroundContrastAlpha05);
+}
+
+.Action--tertiary {
+  color: var(--colorText);
+}
+
+.Action--danger {
+  color: var(--colorDanger);
+}
+
+.Action:disabled {
+  color: var(--p-colorPrimaryDisabledText);
+}
+
+.Block {
+  padding: var(--p-spacing3);
+  border-radius: var(--borderRadius);
+  background-color: var(--colorBackground);
+  border: 1px solid var(--p-colorBackgroundDeemphasize10);
+  box-shadow: 0px 1px 1px rgba(0, 0, 0, 0.03), 0px 3px 6px rgba(0, 0, 0, 0.02);
+}
+
+.Button {
+  padding: var(--buttonPadding);
+  background-color: var(--buttonColorBackground);
+  font-size: var(--buttonFontSize);
+  font-weight: var(--buttonFontWeight);
+  color: var(--buttonColorText);
+  border-radius: var(--buttonBorderRadius);
+  transition: background 0.15s ease, color 0.15s ease, border 0.15s ease, box-shadow .15s ease;
+}
+
+.Button:hover {
+  background-color: var(--p-buttonColorBackgroundHover);
+}
+
+.Button:active {
+  background-color: var(--p-buttonColorBackgroundActive);
+}
+
+.Button:disabled {
+  background-color: var(--p-colorPrimaryDisabled);
+  color: var(--p-colorPrimaryDisabledText);
+}
+
+.CheckboxInput {
+  background-color: var(--colorBackground);
+  border-radius: min(5px, var(--borderRadius));
+  transition: background 0.15s ease, border 0.15s ease, box-shadow 0.15s ease;
+  border: 1px solid var(--p-colorBackgroundDeemphasize10);
+  box-shadow: 0px 1px 1px rgba(0, 0, 0, 0.03), 0px 3px 6px rgba(0, 0, 0, 0.02);
+}
+
+.CheckboxInput--checked {
+  background-color: var(--colorPrimary);
+  border-color: var(--colorPrimary);
+}
+
+.Dropdown {
+  border-radius: var(--borderRadius);
+  border: 1px solid var(--p-colorBackgroundDeemphasize10);
+  box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.04), 0px 10px 24px rgba(0, 0, 0, 0.02);
+}
+
+.DropdownItem {
+  background-color: var(--colorBackground);
+  padding: var(--p-spacing2) var(--p-spacing3);
+}
+
+.Error {
+  margin-top: var(--p-spacing2);
+  color: var(--colorDanger);
+  font-size: var(--pine-font-size-body-sm);
+  font-family: "Inter",  -apple-system, "BlinkMacSystemFont", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "Noto Sans", sans-serif;
+  font-weight: 500;
+}
+
+.Icon {
+  transition: fill 0.1s ease;
+}
+
+.Input, .p-FauxInput {
+  padding: var(--p-inputSpacingY) var(--p-inputSpacingX);
+  background-color: var(--colorBackground);
+  border-radius: var(--borderRadius);
+  transition: background 0.15s ease, border 0.15s ease, box-shadow 0.15s ease, color 0.15s ease;
+  border: var(--pop-modal-border-dark, 1px solid #d2d1d1);
+  box-shadow: none;
+  letter-spacing: -0.15px;
+}
+
+.Input--invalid {
+  color: var(--colorDanger);
+  border-color: var(--colorDanger);
+  box-shadow: none;
+}
+
+.Input::placeholder, .p-Input--placeholder {
+  color: #6c6a69;
+}
+
+.Input:disabled, .p-Input--disabled {
+  background-color: var(--p-colorBackgroundDisabled);
+  color: var(--colorTextPlaceholder);
+  border-color: var(--p-colorBackgroundDisabledDeemphasize05);
+  box-shadow: none;
+}
+
+.InputCloseIcon {
+  border-radius: min(5px, var(--borderRadius));
+  transition: box-shadow .15s ease;
+}
+
+.CodeInput {
+  border-radius: min(5px, var(--borderRadius));
+}
+
+.Label {
+  color: var(--labelColorText);
+  margin-bottom: var(--labelSpacing);
+  font-size: unset;
+  font-weight: 600;
+  transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+  font-family: "Inter",  -apple-system, "BlinkMacSystemFont", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "Noto Sans", sans-serif;
+  letter-spacing: -0.15px;
+}
+
+.Label--resting {
+  font-size: var(--fontSizeBase);
+}
+
+.Label--floating {
+  font-size: var(--fontSizeXs);
+  padding-bottom: max(var(--p-spacingSm), var(--p-spacing1));
+  opacity: 0.8;
+}
+
+.Menu {
+  padding: 0.375rem;
+}
+
+.MenuAction {
+  background-color: var(--p-colorBackgroundContrastAlpha05);
+  font-size: var(--fontSizeXs);
+  font-weight: var(--fontWeightMedium);
+  color: var(--colorPrimary);
+  border-radius: min(8px, var(--borderRadius), var(--buttonBorderRadius));
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.MenuAction--danger {
+  color: var(--colorDanger);
+}
+
+.MenuAction:hover {
+  background-color: var(--p-colorBackgroundContrastAlpha08);
+}
+
+.MenuIcon {
+  border-radius: min(8px, var(--borderRadius));
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.MenuIcon:hover {
+  background-color: var(--p-colorBackgroundContrastAlpha05);
+}
+
+.PasscodeShowIcon {
+  outline-offset: -2px;
+  border-radius: min(5px, var(--borderRadius));
+  transition: box-shadow .15s ease;
+}
+
+.PasscodeCloseIcon {
+  outline-offset: -2px;
+  border-radius: min(5px, var(--borderRadius));
+  transition: box-shadow .15s ease;
+}
+
+.PickerItem {
+  padding: var(--p-spacing3);
+  background-color: var(--colorBackground);
+  border-radius: var(--borderRadius);
+  transition: background 0.15s ease, box-shadow 0.15s ease, border 0.15s ease, color 0.15s ease;
+  border: 1px solid var(--p-colorBackgroundDeemphasize10);
+  box-shadow: 0px 1px 1px rgba(0, 0, 0, 0.03), 0px 3px 6px rgba(0, 0, 0, 0.02);
+}
+
+.PickerItem--new {
+  font-size: var(--fontSizeBase);
+  font-weight: var(--fontWeightMedium);
+  color: var(--colorPrimary);
+}
+
+.RedirectText {
+  color: var(--colorTextSecondary);
+}
+
+.Link {
+  color: var(--colorPrimary);
+  border-radius: min(5px, var(--borderRadius));
+  transition: box-shadow .15s ease;
+}
+
+.Link:focus-visible {
+  outline: var(--focusOutline);
+  box-shadow: var(--focusBoxShadow);
+}
+
+.Link:hover {
+  text-decoration: underline;
+}
+
+.RadioIcon {
+  width: 1.2em;
+}
+
+.RadioIconOuter {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 9.375;
+}
+
+.RadioIconInner {
+  r: 21.875px;
+  fill-opacity: 0;
+}
+
+.RadioIconInner--checked {
+  fill-opacity: 1;
+}
+
+.SecondaryLink {
+  color: var(--colorTextSecondary);
+  border-radius: min(5px, var(--borderRadius));
+  transition: box-shadow .15s ease;
+}
+
+.SecondaryLink:hover {
+  text-decoration: underline;
+}
+
+.Switch {
+  background-color: var(--p-colorBackgroundDeemphasize10);
+  border: 1px solid var(--p-colorBackgroundDeemphasize10);
+  transition: border 0.3s ease, background 0.2s ease, box-shadow 0.3s ease;
+}
+
+.Switch--checked {
+  background-color: var(--colorSuccess);
+  border-color: var(--colorSuccess);
+}
+
+.SwitchControl {
+  fill: #fff;
+  box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.12), 0px 1px 1px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease;
+}
+
+.Tab {
+  padding: var(--p-spacing3);
+  background-color: var(--colorBackground);
+  border-radius: var(--borderRadius);
+  font-size: var(--fontSizeXs);
+  font-weight: var(--fontWeightMedium);
+  color: var(--colorTextSecondary);
+  transition: background .15s ease, border .15s ease, box-shadow .15s ease;
+  border: 1px solid var(--p-colorBackgroundDeemphasize10);
+  box-shadow: 0px 1px 1px rgba(0, 0, 0, 0.03), 0px 3px 6px rgba(0, 0, 0, 0.02);
+}
+
+.Tab--selected {
+  border-color: var(--p-colorPrimary);
+  color: var(--colorPrimary);
+  box-shadow: 0px 1px 1px rgba(0, 0, 0, 0.03), 0px 3px 6px rgba(0, 0, 0, 0.02), 0 0 0 1px var(--colorPrimary);
+}
+
+.TabLabel {
+  padding-top: var(--p-spacing1);
+  transition: color .1s ease;
+  font-weight: 600;
+  font-family: "Inter",  -apple-system, "BlinkMacSystemFont", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "Noto Sans", sans-serif;
+  letter-spacing: -0.15px;
+}
+
+.TermsText {
+  color: var(--colorTextSecondary);
+}
+
+.TermsLink {
+  color: var(--colorTextSecondary);
+  text-decoration: underline;
+  border-radius: min(5px, var(--borderRadius));
+  transition: box-shadow .15s ease;
+}
+
+.AccordionItem {
+  background-color: var(--colorBackground);
+  border: 1px solid var(--p-colorBackgroundDeemphasize10);
+  border-radius: var(--borderRadius);
+  color: var(--colorTextSecondary);
+  font-size: var(--fontSizeXs);
+  font-weight: var(--fontWeightMedium);
+  padding: var(--p-spacing4);
+  font-family: "Inter",  -apple-system, "BlinkMacSystemFont", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "Noto Sans", sans-serif;
+  box-shadow: none;
+  border-color: #d2d1d1;
+}
+
+.AccordionItem--selected {
+  color: var(--colorPrimary);
+}
+
+.ToggleItem {
+  background-color: var(--colorBackground);
+  border: 1px solid var(--p-colorBackgroundDeemphasize10);
+  border-radius: var(--borderRadius);
+  padding: var(--p-spacing3);
+  transition: background .15s ease, border .15s ease, box-shadow .15s ease;
+  box-shadow: 0px 1px 1px rgba(0, 0, 0, 0.03), 0px 3px 6px rgba(0, 0, 0, 0.02);
+}
+
+.Action:focus-visible {
+  outline: var(--focusOutline);
+  box-shadow: var(--focusBoxShadow), 0 0 0 1px var(--colorPrimary);
+}
+
+.Button:focus-visible {
+  outline: var(--focusOutline);
+  box-shadow: var(--focusBoxShadow);
+}
+
+.CheckboxInput:focus, .p-CheckboxInput--focused {
+  outline: var(--focusOutline);
+  border-color: var(--colorPrimary);
+  box-shadow: 0px 1px 1px rgba(0, 0, 0, 0.03), 0px 3px 6px rgba(0, 0, 0, 0.02), var(--focusBoxShadow);
+}
+
+.DropdownItem--highlight {
+  background-color: var(--p-colorBackgroundDeemphasize03);
+}
+
+.Input:focus, .p-Input--focused {
+  outline: var(--focusOutline);
+  border-color: var(--inputFocusColorBorder);
+  box-shadow: var(--inputFocusBoxShadow);
+}
+
+.InputCloseIcon:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--p-colorPrimaryAlpha40);
+}
+
+.MenuAction:focus-visible {
+  outline: var(--focusOutline);
+  box-shadow: var(--focusBoxShadow);
+}
+
+.MenuIcon:focus-visible {
+  outline: var(--focusOutline);
+  box-shadow: var(--focusBoxShadow), 0 0 0 1px var(--colorPrimary);
+}
+
+.PasscodeShowIcon:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--p-colorPrimaryAlpha40);
+}
+
+.PasscodeCloseIcon:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--p-colorPrimaryAlpha40);
+}
+
+.PickerItem:focus-visible {
+  outline: var(--focusOutline);
+  border-color: var(--colorPrimary);
+  box-shadow: 0px 1px 1px rgba(0, 0, 0, 0.03), 0px 3px 6px rgba(0, 0, 0, 0.02), var(--focusBoxShadow);
+}
+
+.PickerItem:hover, .p-PickerItem--hovered {
+  background-color: var(--p-colorBackgroundDeemphasize03);
+  border-color: var(--p-colorBackgroundDeemphasize15);
+}
+
+.PickerItem:hover:focus-visible {
+  outline: var(--focusOutline);
+  background-color: var(--p-colorBackgroundDeemphasize03);
+  border-color: var(--p-colorPrimaryAlpha50);
+  box-shadow: 0px 1px 1px rgba(0, 0, 0, 0.03), 0px 3px 6px rgba(0, 0, 0, 0.02), var(--focusBoxShadow);
+}
+
+.PickerItem--selected {
+  background-color: var(--colorBackground);
+  border-color: var(--p-colorBackgroundDeemphasize10);
+  box-shadow: 0px 1px 1px rgba(0, 0, 0, 0.03), 0px 3px 6px rgba(0, 0, 0, 0.02);
+}
+
+.PickerItem--selected:focus-visible {
+  background-color: var(--colorBackground);
+  border-color: var(--p-colorBackgroundDeemphasize10);
+  box-shadow: 0px 1px 1px rgba(0, 0, 0, 0.03), 0px 3px 6px rgba(0, 0, 0, 0.02);
+}
+
+.PickerItem--selected:hover, .p-PickerItem--selectedHovered {
+  background-color: var(--colorBackground);
+  border-color: var(--p-colorBackgroundDeemphasize10);
+  box-shadow: 0px 1px 1px rgba(0, 0, 0, 0.03), 0px 3px 6px rgba(0, 0, 0, 0.02);
+}
+
+.PickerItem--highlight {
+  box-shadow: 0 0 0 1px var(--colorPrimary);
+  border-color: var(--colorPrimary);
+}
+
+.PickerItem--highlight:hover, .p-PickerItem--highlightHovered {
+  box-shadow: 0 0 0 1px var(--colorPrimary);
+  border-color: var(--colorPrimary);
+}
+
+.PickerItem--highlight:focus-visible {
+  outline: var(--focusOutline);
+  border-color: var(--colorPrimary);
+  box-shadow: var(--focusBoxShadow), 0 0 0 1px var(--colorPrimary);
+}
+
+.PickerItem--highlight:hover:focus-visible {
+  outline: var(--focusOutline);
+  background-color: var(--p-colorBackgroundDeemphasize03);
+  border-color: var(--colorPrimary);
+  box-shadow: var(--focusBoxShadow), 0 0 0 1px var(--colorPrimary);
+}
+
+.PickerItem--disabled {
+  background-color: var(--p-colorBackgroundDisabled);
+  border-color: var(--p-colorBackgroundDisabledDeemphasize05);
+  color: var(--colorTextSecondary);
+}
+
+.PickerItem--disabled:hover, .p-PickerItem--disabledHovered {
+  background-color: var(--p-colorBackgroundDisabled);
+  border-color: var(--p-colorBackgroundDisabledDeemphasize05);
+  color: var(--colorTextSecondary);
+}
+
+.SecondaryLink:focus-visible {
+  outline: var(--focusOutline);
+  box-shadow: var(--focusBoxShadow);
+}
+
+.Switch:focus-visible {
+  outline: var(--focusOutline);
+  box-shadow: var(--focusBoxShadow);
+}
+
+.Tab:hover {
+  color: var(--colorText);
+}
+
+.Tab:focus {
+  outline: var(--focusOutline);
+  box-shadow: 0px 1px 1px rgba(0, 0, 0, 0.03), 0px 3px 6px rgba(0, 0, 0, 0.02), var(--focusBoxShadow);
+  border-color: var(--colorPrimary);
+}
+
+.Tab--selected:focus {
+  border-color: var(--p-colorPrimary);
+  box-shadow: var(--focusBoxShadow), 0 0 0 1px var(--colorPrimary);
+}
+
+.Tab--selected:hover {
+  color: var(--colorPrimary);
+}
+
+.TermsLink:focus-visible {
+  outline: var(--focusOutline);
+  box-shadow: var(--focusBoxShadow);
+}
+
+.AccordionItem:hover, .p-AccordionItem--hovered {
+  color: var(--colorText);
+}
+
+.AccordionItem:focus-visible, .p-AccordionItem--focused {
+  outline: var(--focusOutline);
+  border-color: var(--colorPrimary);
+  box-shadow: var(--focusBoxShadow);
+}
+
+.AccordionItem--selected:focus-visible {
+  box-shadow: var(--focusBoxShadow), 0 0 0 1px var(--colorPrimary);
+}
+
+.AccordionItem--selected:hover, .p-AccordionItem--selectedHovered {
+  color: var(--colorPrimary);
+}
+
+.ToggleItem:focus, .p-ToggleItem--focused {
+  outline: var(--focusOutline);
+  box-shadow: 0px 1px 1px rgba(0, 0, 0, 0.03), 0px 3px 6px rgba(0, 0, 0, 0.02), var(--focusBoxShadow);
+  border-color: var(--colorPrimary);
+}
+
+.ToggleItem:hover {
+  background-color: var(--p-colorBackgroundDeemphasize03);
+  border-color: var(--p-colorBackgroundDeemphasize15);
+}
+
+.ToggleItem:hover:focus, .p-ToggleItem--focused:hover {
+  border-color: var(--p-colorPrimaryAlpha50);
+}
+
+.ToggleItem--selected {
+  border-color: var(--colorPrimary);
+  box-shadow: 0 0 0 1px var(--colorPrimary);
+}
+
+.ToggleItem--selected:focus, .p-ToggleItem--selectedFocused {
+  box-shadow: var(--focusBoxShadow), 0 0 0 1px var(--colorPrimary);
+}
+
+.ToggleItem--selected:hover {
+  background-color: var(--colorBackground);
+  border-color: var(--colorPrimary);
+}</style><style>
+:root {
+  --c-inputPaddingTop: 10.5px;
+  --c-inputPaddingRight: 10.5px;
+  --c-inputPaddingBottom: 10.5px;
+  --c-inputPaddingLeft: 10.5px;
+  --c-inputBorderTopWidth: 1.33333px;
+  --c-inputBorderRightWidth: 1.33333px;
+  --c-inputBorderBottomWidth: 1.33333px;
+  --c-inputBorderLeftWidth: 1.33333px;
+  --c-inputColorScheme: light;
+  --c-inputDividerWidth: 1px;
+  --c-inputDividerBackgroundColor: rgb(210, 209, 209);
+  --c-inputBorderTopLeftRadius: 10px;
+  --c-inputBorderTopRightRadius: 10px;
+  --c-inputBorderBottomRightRadius: 10px;
+  --c-inputBorderBottomLeftRadius: 10px;
+  --c-inputFontSize: 14px;
+  --c-inputFontColor: rgb(52, 51, 50);
+  --c-inputHeight: 39.75px;
+  --c-inputSelectOptionBackgroundColor: rgb(255, 255, 255);
+  --c-inputSelectOptionTextColor: rgb(52, 51, 50);
+  --c-inputBoxShadow: none;
+  --c-blockPaddingTop: 10.5px;
+  --c-blockPaddingRight: 10.5px;
+  --c-blockPaddingBottom: 10.5px;
+  --c-blockPaddingLeft: 10.5px;
+  --c-blockBackgroundColor: rgb(255, 255, 255);
+  --c-blockDividerWidth: 1px;
+  --c-blockDividerBackgroundColor: rgb(230, 230, 230);
+  --c-dropdownDividerWidth: 1px;
+  --c-dropdownDividerBackgroundColor: rgb(230, 230, 230);
+  --c-dropdownItemBackgroundColor: rgb(255, 255, 255);
+  --c-pickerItemPaddingTop: 10.5px;
+  --c-pickerItemPaddingRight: 10.5px;
+  --c-pickerItemPaddingBottom: 10.5px;
+  --c-pickerItemPaddingLeft: 10.5px;
+  --c-pickerItemBorderBottomWidth: 1.33333px;
+  --c-pickerItemBackgroundColor: rgb(255, 255, 255);
+  --c-pickerItemHoveredBackgroundColor: rgb(247, 247, 247);
+  --c-pickerItemFocusedBackgroundColor: rgb(255, 255, 255);
+  --c-pickerItemSelectedBackgroundColor: rgb(255, 255, 255);
+  --c-pickerItemSelectedHoveredBackgroundColor: rgb(255, 255, 255);
+  --c-pickerItemHighlightBackgroundColor: rgb(255, 255, 255);
+  --c-pickerItemHighlightHoveredBackgroundColor: rgb(247, 247, 247);
+  --c-pickerItemHighlightFocusedBackgroundColor: rgb(255, 255, 255);
+  --c-pickerItemDisabledBackgroundColor: rgb(242, 242, 242);
+  --c-pickerItemDisabledHoveredBackgroundColor: rgb(242, 242, 242);
+  --c-pickerItemDisabledFocusedBackgroundColor: rgb(242, 242, 242);
+  --c-pickerItemTransitionDelay: 0s, 0s, 0s, 0s;
+  --c-pickerItemTransitionDuration: 0.15s, 0.15s, 0.15s, 0.15s;
+  --c-pickerItemTransitionProperty: background, box-shadow, border, color;
+  --c-pickerItemTransitionTimingFunction: ease, ease, ease, ease;
+  --c-actionPaddingTop: 3.5px;
+  --c-actionPaddingRight: 5.5px;
+  --c-actionPaddingBottom: 3.5px;
+  --c-actionPaddingLeft: 5.5px;
+  --c-labelRestingFontSize: 14px;
+  --c-labelFloatingHeight: 17.5833px;
+  --c-labelFloatingTransform: translateY(11px) scale(0.875);
+  --c-labelRestingTransform: translateY(20px) scale(1);
+  --c-inputFloatingPaddingTop: 27px;
+  --c-inputFloatingMarginLeft: 11px;
+  --c-inputFloatingMarginRight: 11px;
+  --c-acItemPaddingTop: 14px;
+  --c-acItemPaddingRight: 14px;
+  --c-acItemPaddingBottom: 14px;
+  --c-acItemPaddingLeft: 14px;
+  --c-acItemBorderTopWidth: 1.33333px;
+  --c-acItemBorderRightWidth: 1.33333px;
+  --c-acItemBorderBottomWidth: 1.33333px;
+  --c-acItemBorderLeftWidth: 1.33333px;
+  --c-acItemBorderWidth: 1.33333px;
+  --c-acItemBorderColor: rgb(210, 209, 209);
+  --c-acItemBorderStyle: solid;
+  --c-acItemBorderRadius: 10px;
+  --c-acItemBorderTopLeftRadius: 10px;
+  --c-acItemBorderTopRightRadius: 10px;
+  --c-acItemBorderBottomRightRadius: 10px;
+  --c-acItemBorderBottomLeftRadius: 10px;
+  --c-acItemBackgroundColor: rgb(255, 255, 255);
+  --c-acItemColor: rgb(113, 112, 111);
+  --c-acBoxShadow: none;
+  --c-acOutline: rgb(113, 112, 111) none 4px;
+  --c-acItemFont: 600 12.25px / 14.0875px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --c-acItemHoveredBackgroundColor: rgb(255, 255, 255);
+  --c-acItemHoveredColor: rgb(52, 51, 50);
+  --c-acItemHoveredOutline: rgb(52, 51, 50) none 4px;
+  --c-acItemHoveredBorderColor: rgb(210, 209, 209);
+  --c-acItemFocusedBackgroundColor: rgb(255, 255, 255);
+  --c-acItemFocusedColor: rgb(113, 112, 111);
+  --c-acItemFocusedOutline: rgb(113, 112, 111) none 0px;
+  --c-acItemFocusedBoxShadow: rgba(0, 0, 0, 0.25) 0px 0px 0px 3px, rgba(0, 0, 0, 0.08) 0px 1px 1px 0px;
+  --c-acItemFocusedBorderColor: rgb(0, 0, 0);
+  --c-acItemSelectedBackgroundColor: rgb(255, 255, 255);
+  --c-acItemSelectedColor: rgb(0, 0, 0);
+  --c-acItemSelectedBorderColor: rgb(210, 209, 209);
+  --c-acItemSelectedHoveredBackgroundColor: rgb(255, 255, 255);
+  --c-acItemSelectedHoveredBorderColor: rgb(210, 209, 209);
+  --c-acItemSelectedHoveredColor: rgb(0, 0, 0);
+  --c-acItemSelectedBorderTopLeftRadius: 10px;
+  --c-acItemSelectedBorderTopRightRadius: 10px;
+  --c-acItemSelectedBorderBottomRightRadius: 10px;
+  --c-acItemSelectedBorderBottomLeftRadius: 10px;
+  --c-acSelectedZIndex: auto;
+  --c-acHoveredZIndex: auto;
+  --c-acSelectedHoveredZIndex: auto;
+  --c-acGroupedBoxShadow: none;
+  --c-radioIconOuterStrokeWidth: 18.75;
+  --c-radioIconOuterCheckedStrokeWidth: 18.75;
+  --c-toggleItemFontSize: 14px;
+  --p-pickerItemBackgroundColorDeemphasize03: rgb(247, 247, 247);
+  --p-pickerItemBackgroundColorDeemphasize05: rgb(242, 242, 242);
+}
+  
+
+.Input:-webkit-autofill:not(.p-Input--delayAutofillStyles) {
+  -webkit-text-fill-color: rgb(52, 51, 50);
+  box-shadow: 0 0 0 100px rgb(255, 255, 255) inset !important;
+  transition: none !important;
+}
+
+.Input:-webkit-autofill:hover:not(.p-Input--delayAutofillStyles) {
+  -webkit-text-fill-color: rgb(52, 51, 50);
+  box-shadow: 0 0 0 100px rgb(255, 255, 255) inset !important;
+}
+
+.Input:-webkit-autofill:focus:not(.p-Input--delayAutofillStyles) {
+  -webkit-text-fill-color: rgb(52, 51, 50);
+  box-shadow: rgba(0, 0, 0, 0.03) 0px 1px 1px 0px, rgba(0, 0, 0, 0.02) 0px 3px 6px 0px, rgba(0, 0, 0, 0.25) 0px 0px 0px 3px, rgba(0, 0, 0, 0.08) 0px 1px 1px 0px,0 0 0 100px rgb(255, 255, 255) inset !important;
+}
+
+.Input[data-com-onepassword-filled]:not(.p-Input--delayAutofillStyles) {
+  box-shadow: 0 0 0 100px rgb(255, 255, 255) inset !important;
+  transition: none !important;
+}
+
+.Input[data-com-onepassword-filled]:hover:not(.p-Input--delayAutofillStyles) {
+  box-shadow: 0 0 0 100px rgb(255, 255, 255) inset !important;
+}
+
+.Input[data-com-onepassword-filled]:focus:not(.p-Input--delayAutofillStyles) {
+  box-shadow: rgba(0, 0, 0, 0.03) 0px 1px 1px 0px, rgba(0, 0, 0, 0.02) 0px 3px 6px 0px, rgba(0, 0, 0, 0.25) 0px 0px 0px 3px, rgba(0, 0, 0, 0.08) 0px 1px 1px 0px,0 0 0 100px rgb(255, 255, 255) inset !important;
+}</style></head><body><div id="root"><div class="p-HeightObserverProvider"><div class="p-HeightObserverProvider-container"><div class="p-PaymentElement de7zKgf4__p-Root p-Locale-en p-Animatable p-LTR"><div class="FadeWrapper"><div class="Fade"><div class="Fade-item"><div class="p-Tabs-container"><div class="p-Tabs-panel" aria-hidden="false" data-selected-payment-form="card"><div class="p-Tabs-group"><div><form><div><div><div class="p-Grid p-CardForm"><div class="p-GridCell p-GridCell--12 p-GridCell--xs12 p-GridCell--md6 p-GridCell--lg6 p-FieldsetCell"><div data-field="number" class="p-Field"><label class="p-FieldLabel Label Label--empty" for="payment-numberInput">Card number<span class="FadeWrapper"></span></label><div><div class="p-CardNumberInput"><div class="p-Input"><input dir="ltr" type="text" inputmode="numeric" name="number" id="payment-numberInput" placeholder="1234 1234 1234 1234" autocomplete="cc-number" aria-invalid="false" aria-describedby="Field-numberError knownCardBrandDesc cardBrandIconsDesc progressiveCursorAnnouncement" aria-required="true" class="p-Input-input p-Fieldset-input Input p-CardNumberInput-input Input--empty p-Input-input--textRight p-Input-input--numeric" value="" style="padding-right: 103.8px;"><div data-lastpass-icon-root="" style="position: relative !important; height: 0px !important; width: 0px !important; display: initial !important; float: left !important;"><template shadowrootmode="closed"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" data-lastpass-icon="true" data-testid="infield-icon" style="position: absolute; cursor: pointer; height: 22px; max-height: 22px; width: 22px; max-width: 22px; top: -30.875px; left: 311.867px; z-index: auto; color: rgb(215, 64, 58);"><rect x="0.680176" y="0.763062" width="22.6392" height="22.4737" rx="4" fill="currentColor"></rect><path fill-rule="evenodd" clip-rule="evenodd" d="M19.7935 7.9516C19.7935 7.64414 20.0427 7.3949 20.3502 7.3949C20.6576 7.3949 20.9069 7.64414 20.9069 7.9516V16.0487C20.9069 16.3562 20.6576 16.6054 20.3502 16.6054C20.0427 16.6054 19.7935 16.3562 19.7935 16.0487V7.9516Z" fill="white"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M4.76288 13.6577C5.68525 13.6577 6.43298 12.9154 6.43298 11.9998C6.43298 11.0842 5.68525 10.3419 4.76288 10.3419C3.8405 10.3419 3.09277 11.0842 3.09277 11.9998C3.09277 12.9154 3.8405 13.6577 4.76288 13.6577Z" fill="white"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M10.3298 13.6577C11.2521 13.6577 11.9999 12.9154 11.9999 11.9998C11.9999 11.0842 11.2521 10.3419 10.3298 10.3419C9.4074 10.3419 8.65967 11.0842 8.65967 11.9998C8.65967 12.9154 9.4074 13.6577 10.3298 13.6577Z" fill="white"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M15.8964 13.6577C16.8188 13.6577 17.5665 12.9154 17.5665 11.9998C17.5665 11.0842 16.8188 10.3419 15.8964 10.3419C14.974 10.3419 14.2263 11.0842 14.2263 11.9998C14.2263 12.9154 14.974 13.6577 15.8964 13.6577Z" fill="white"></path></svg></template></div></div><div class="p-CardBrandChoice Input p-CardBrandChoice--disabled"><div class="p-CardBrandChoice-iconWrapper"><svg class="p-Icon p-Icon--unknownCardIcon Icon p-Icon--md p-CardBrandIcon" width="30" height="20" viewBox="0 0 30 20" fill="var(--colorIcon)" role="presentation" xmlns="http://www.w3.org/2000/svg"><g opacity=".74"><path d="M26 18.5V20H4v-1.5h22Zm2.5-2.5V4A2.5 2.5 0 0 0 26 1.5H4A2.5 2.5 0 0 0 1.5 4v12A2.5 2.5 0 0 0 4 18.5V20l-.206-.005a4 4 0 0 1-3.79-3.789L0 16V4A4 4 0 0 1 3.794.005L4 0h22l.206.005A4 4 0 0 1 30 4v12l-.005.206a4 4 0 0 1-3.789 3.79L26 20v-1.5a2.5 2.5 0 0 0 2.5-2.5Z"></path><path d="M4 7a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7Zm0 8a1 1 0 0 1 1-1h6a1 1 0 1 1 0 2H5a1 1 0 0 1-1-1Z"></path></g></svg><svg class="p-Icon p-Icon--chevronDown Icon p-Icon--md p-CardBrandChoice-chevron" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="var(--colorIconChevronDown)" role="presentation" focusable="false"><path d="M13.591 5.293a1 1 0 0 1 1.416 1.416l-6.3 6.3a1 1 0 0 1-1.414 0l-6.3-6.3A1 1 0 0 1 2.41 5.293L8 10.884z"></path></svg></div><select name="network" id="payment-networkInput" placeholder="" aria-invalid="false" class="p-CardBrandChoice-select Input" aria-label="Card network"><option disabled="" value="unknown">Select card brand (optional)</option></select></div><div class="p-CardIcons Input"><div style="position: relative;"><div class="p-CardBrandIcons p-CardBrandIcons--multiple p-CardBrandIcons--noMore" aria-describedby="cardBrandIconsDesc"><p id="cardBrandIconsDesc" class="u-visually-hidden">Supported cards include Mastercard, Visa, and Discover.</p><div class="p-CardBrandIcons-item" data-testid="mastercard"><svg viewBox="0 0 24 16" fill="none" xmlns="http://www.w3.org/2000/svg" role="presentation" focusable="false" class="p-Logo p-Logo--md p-CardBrandIcon"><rect fill="#252525" height="16" rx="2" width="24"></rect><circle cx="9" cy="8" fill="#eb001b" r="5"></circle><circle cx="15" cy="8" fill="#f79e1b" r="5"></circle><path d="M12 4c1.214.912 2 2.364 2 4s-.786 3.088-2 4c-1.214-.912-2-2.364-2-4s.786-3.088 2-4z" fill="#ff5f00"></path></svg></div><div class="p-CardBrandIcons-item" data-testid="visa"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="16" fill="none" viewBox="0 0 24 16" class="p-Logo p-Logo--md p-CardBrandIcon"><g clip-path="url(#clip0_4934_35103)"><path fill="#00579f" d="M22 0H2a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h20a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2"></path><path fill="#fff" d="M10.367 10.91H8.85l.949-5.802h1.517zm5.501-5.66a3.8 3.8 0 0 0-1.36-.247c-1.5 0-2.555.79-2.561 1.92-.013.833.755 1.296 1.33 1.574.587.284.786.469.786.722-.006.389-.474.568-.91.568-.607 0-.931-.092-1.425-.309l-.2-.092-.212 1.302c.356.16 1.012.303 1.692.309 1.593 0 2.63-.778 2.642-1.982.006-.66-.4-1.166-1.274-1.58-.53-.265-.856-.444-.856-.716.006-.247.275-.5.874-.5.493-.012.856.105 1.13.222l.138.062z"></path><path fill="#fff" fill-rule="evenodd" d="M18.584 5.108h1.174l1.224 5.802h-1.405l-.18-.87h-1.95c-.055.154-.318.87-.318.87h-1.592l2.254-5.32c.156-.377.431-.482.793-.482m-.093 2.124-.606 1.623h1.261c-.062-.29-.35-1.679-.35-1.679l-.106-.5a31 31 0 0 1-.2.556" clip-rule="evenodd"></path><path fill="#fff" d="M7.582 5.108 6.096 9.065l-.162-.803c-.275-.926-1.136-1.931-2.098-2.432l1.361 5.074h1.605l2.385-5.796z"></path><path fill="#fff" d="M4.716 5.108H2.275l-.025.118c1.904.481 3.166 1.641 3.684 3.036l-.53-2.666c-.088-.37-.357-.475-.688-.488"></path></g><defs><clippath id="clip0_4934_35103"><path fill="#fff" d="M0 0h24v16H0z"></path></clippath></defs></svg></div><div class="p-CardBrandIcons-item" data-testid="discover"><svg viewBox="0 0 24 16" fill="none" xmlns="http://www.w3.org/2000/svg" role="presentation" focusable="false" class="p-Logo p-Logo--md p-CardBrandIcon"><path d="M21.997 15.75H22c.955.008 1.74-.773 1.751-1.746V2.006a1.789 1.789 0 0 0-.52-1.25A1.72 1.72 0 0 0 21.997.25H2.001A1.718 1.718 0 0 0 .77.757c-.33.33-.517.779-.521 1.247v11.99c.004.47.191.92.52 1.25.329.328.771.51 1.233.506h19.994Zm0 .5h-.002.002Z" stroke="#ddd" fill="#fff"></path><path d="M12.612 16h9.385A1.986 1.986 0 0 0 24 14.03v-2.358A38.74 38.74 0 0 1 12.612 16Z" fill="#F27712"></path><path d="M23.172 9.296h-.852l-.96-1.266h-.091v1.266h-.695V6.152H21.6c.803 0 1.266.33 1.266.927 0 .488-.29.802-.81.902l1.116 1.315Zm-1.026-2.193c0-.306-.232-.463-.662-.463h-.215v.952h.199c.446 0 .678-.166.678-.489Zm-4.005-.951h1.97v.53h-1.275v.703h1.225v.538h-1.225v.852h1.274v.53h-1.97V6.152Zm-2.235 3.227L14.4 6.143h.761l.952 2.119.96-2.119h.745L16.295 9.38h-.389Zm-6.298-.008c-1.059 0-1.887-.72-1.887-1.655 0-.91.845-1.647 1.904-1.647.298 0 .546.058.852.19v.729a1.241 1.241 0 0 0-.869-.356c-.662 0-1.167.48-1.167 1.084 0 .637.497 1.092 1.2 1.092.315 0 .555-.1.836-.347v.728a2.13 2.13 0 0 1-.869.182ZM7.506 8.336c0 .613-.505 1.035-1.233 1.035-.53 0-.91-.182-1.233-.596l.455-.389c.157.282.422.422.753.422.315 0 .538-.19.538-.438 0-.141-.066-.249-.207-.331a2.88 2.88 0 0 0-.48-.183c-.653-.206-.877-.43-.877-.868 0-.514.48-.903 1.109-.903.397 0 .753.125 1.051.356l-.364.414a.761.761 0 0 0-.563-.248c-.298 0-.513.149-.513.347 0 .166.124.257.538.398.794.248 1.026.48 1.026.993v-.009ZM4.088 6.152h.695v3.153h-.695V6.152ZM1.854 9.305H.828V6.152h1.026c1.125 0 1.903.645 1.903 1.572 0 .472-.231.919-.637 1.217-.348.248-.737.364-1.274.364h.008Zm.81-2.367c-.23-.182-.496-.248-.95-.248h-.191v2.085h.19c.447 0 .728-.083.952-.248.24-.199.38-.497.38-.803 0-.306-.14-.596-.38-.786Z" fill="#000"></path><path d="M12.414 6.069c-.91 0-1.655.728-1.655 1.63 0 .96.711 1.68 1.655 1.68a1.64 1.64 0 0 0 1.655-1.655c0-.927-.72-1.655-1.655-1.655Z" fill="#F27712"></path></svg></div></div><div class="p-CardKnownIcon"><div class="u-visually-hidden" id="knownCardBrandDesc"></div></div><div class="p-CardErrorIcon"><svg width="30" height="20" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg" fill="var(--colorIconCardError)" role="presentation"><g clip-path="url(#clip0_184_11820)"><path opacity="0.74" d="M26.2061 0.00488281C28.3194 0.112115 30 1.85996 30 4V13.335L28.5 10.623V8H27.0488L25.9736 6.05664C25.744 5.64161 25.4595 5.2894 25.1367 5H28.5V4C28.5 2.61929 27.3807 1.5 26 1.5H4C2.61929 1.5 1.5 2.61929 1.5 4V5H19.8643C19.608 5.22972 19.3755 5.49872 19.1758 5.80762L19.0264 6.05664L17.9512 8H1.5V16C1.5 17.3807 2.61929 18.5 4 18.5H13.0371C13.1062 19.0302 13.2775 19.5408 13.5391 20H4L3.79395 19.9951C1.7488 19.8913 0.108652 18.2512 0.00488281 16.2061L0 16V4C0 1.85996 1.68056 0.112115 3.79395 0.00488281L4 0H26L26.2061 0.00488281Z"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M20.7762 7.0252C21.5325 5.65827 23.4673 5.65826 24.2235 7.0252L29.743 17.0027C30.4843 18.3434 29.5319 19.9995 28.0194 19.9998H16.9803C15.4679 19.9995 14.5155 18.3434 15.2567 17.0027L20.7762 7.0252ZM22.4999 15.4998C21.8095 15.4998 21.2499 16.0595 21.2499 16.7498C21.2499 17.4402 21.8095 17.9998 22.4999 17.9998C23.1902 17.9998 23.7499 17.4402 23.7499 16.7498C23.7499 16.0595 23.1902 15.4998 22.4999 15.4998ZM22.4999 8.99981C21.9476 8.99981 21.4999 9.44753 21.4999 9.99981V12.9998C21.4999 13.5521 21.9476 13.9998 22.4999 13.9998C23.0522 13.9998 23.4999 13.5521 23.4999 12.9998V9.99981C23.4999 9.44753 23.0522 8.99981 22.4999 8.99981Z"></path></g><defs><clippath id="clip0_184_11820"><rect width="30" height="20"></rect></clippath></defs></svg></div></div></div></div></div><div class="AnimateSinglePresence"></div></div></div><div class="p-GridCell p-GridCell--12 p-GridCell--xs6 p-GridCell--md3 p-GridCell--lg3 p-FieldsetCell"><div data-field="expiry" class="p-Field"><label class="p-FieldLabel Label Label--empty" for="payment-expiryInput">Expiration date<span class="FadeWrapper"></span><span class="u-visually-hidden"> MM / YY</span></label><div><div><div class="p-Input"><input dir="ltr" type="text" inputmode="numeric" name="expiry" id="payment-expiryInput" placeholder="MM / YY" autocomplete="cc-exp" aria-invalid="false" aria-describedby="Field-expiryError" aria-required="true" class="p-Input-input p-Fieldset-input Input Input--empty p-Input-input--textRight p-Input-input--numeric" value=""></div></div></div><div class="AnimateSinglePresence"></div></div></div><div class="p-GridCell p-GridCell--12 p-GridCell--xs6 p-GridCell--md3 p-GridCell--lg3 p-FieldsetCell"><div data-field="cvc" class="p-Field"><label class="p-FieldLabel Label Label--empty" for="payment-cvcInput">Security code<span class="FadeWrapper"></span></label><div><div class="p-CardCvcInput"><div class="p-Input"><input dir="ltr" type="text" inputmode="numeric" name="cvc" id="payment-cvcInput" placeholder="CVC" autocomplete="cc-csc" aria-invalid="false" aria-describedby="Field-cvcError cvcDesc" aria-required="true" class="p-Input-input p-Fieldset-input Input Input--empty p-Input-input--textRight p-Input-input--numeric" value="" style="padding-inline-end: 44.3px;"></div><div class="p-CardCvcIcons Input"><span id="cvcDesc" class="u-visually-hidden">3-digit code on back of card</span><div aria-hidden="true"><div class="p-CardCvcIcons-group c-InputPadding"><svg class="p-CardCvcIcons-svg" width="30" height="20" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg" fill="var(--colorIconCardCvc)" role="img" aria-labelledby="cvcIconTitle"><title id="cvcIconTitle">Credit or debit card CVC</title><g opacity="0.74"><path fill-rule="evenodd" clip-rule="evenodd" d="M25.2061 0.00488281C27.3194 0.112115 29 1.85996 29 4V11.3291C28.5428 11.0304 28.0336 10.8304 27.5 10.7188V8H1.5V16C1.5 17.3807 2.61929 18.5 4 18.5H10.1104V20H4L3.79395 19.9951C1.7488 19.8913 0.108652 18.2512 0.00488281 16.2061L0 16V4C0 1.85996 1.68056 0.112115 3.79395 0.00488281L4 0H25L25.2061 0.00488281ZM4 1.5C2.61929 1.5 1.5 2.61929 1.5 4V5H27.5V4C27.5 2.61929 26.3807 1.5 25 1.5H4Z"></path><path d="M27.5 12.7988C28.3058 13.1128 28.7725 13.7946 28.7725 14.6406C28.7722 15.4002 28.2721 15.9399 27.6523 16.1699C28.1601 16.3319 28.6072 16.6732 28.8086 17.2207C28.3597 18.6222 27.1605 19.6862 25.6826 19.9404C24.8389 19.7707 24.1662 19.2842 23.834 18.5H25C25.0914 18.5 25.1816 18.4939 25.2705 18.4844C25.5434 18.7862 25.9284 18.9501 26.3623 18.9502C27.142 18.9501 27.6922 18.5297 27.6924 17.79C27.6923 17.4212 27.5473 17.1544 27.2998 16.9795C27.4281 16.6786 27.5 16.3478 27.5 16V15.0527C27.5397 14.9481 27.5625 14.8309 27.5625 14.7002C27.5625 14.5657 27.5399 14.4422 27.5 14.3311V12.7988Z"></path><path d="M15.2207 18.5V18.8301H16.8799V19.9004H12.1104V18.8301H13.9902V18.5H15.2207Z"></path><path d="M19.9307 18.5L19.5762 18.7803H22.8369V19.9004H17.8164V18.8604L18.2549 18.5H19.9307Z"></path></g><path d="M26.3822 20.01C24.9722 20.01 23.8522 19.25 23.6422 17.81L24.8722 17.58C24.9922 18.45 25.6022 18.95 26.3622 18.95C27.1422 18.95 27.6922 18.53 27.6922 17.79C27.6922 17.05 27.1122 16.72 26.2822 16.72H25.5722V15.67H26.3022C27.0622 15.67 27.5622 15.34 27.5622 14.7C27.5622 14.07 27.1022 13.68 26.3922 13.68C25.6422 13.68 25.1322 14.18 24.9822 14.92L23.8122 14.76C24.0022 13.55 24.9822 12.61 26.4322 12.61C27.8822 12.61 28.7722 13.47 28.7722 14.64C28.7722 15.4 28.2722 15.94 27.6522 16.17C28.3422 16.39 28.9222 16.94 28.9222 17.89C28.9222 19.04 27.9522 20.01 26.3822 20.01Z"></path><path d="M17.8161 18.86L19.6161 17.38C20.5961 16.58 21.4761 15.87 21.4761 14.97C21.4761 14.23 21.0161 13.7 20.2561 13.7C19.5061 13.7 19.0161 14.29 19.0161 15C19.0161 15.23 19.0561 15.46 19.1361 15.68H17.9461C17.8461 15.39 17.8161 15.2 17.8161 14.93C17.8161 13.58 18.9261 12.61 20.2861 12.61C21.7861 12.61 22.7461 13.54 22.7461 14.89C22.7461 16.16 21.7861 17.03 20.7761 17.83L19.5761 18.78H22.8361V19.9H17.8161V18.86Z"></path><path d="M14.25 12.67H15.22V18.83H16.88V19.9H12.11V18.83H13.99V14.92H12.15V13.99L12.88 13.93C13.78 13.86 14.18 13.58 14.25 12.67Z"></path></svg></div></div></div></div></div><div class="AnimateSinglePresence"></div></div></div></div><div class="p-Grid p-BillingAddressForm u-mt-grid"><div class="p-GridCell p-GridCell--12"><div class="p-Grid"><div class="p-GridCell p-GridCell--12 p-GridCell--sm12 p-FieldsetCell"><div data-field="country" class="p-Field"><label class="p-FieldLabel Label" for="payment-countryInput">Country<span class="FadeWrapper"></span></label><div><div class="p-Select"><select name="country" id="payment-countryInput" autocomplete="billing country" inputmode="text" aria-invalid="false" aria-describedby="Field-countryError" aria-required="true" class="Input p-Select-select p-Fieldset-input"><option disabled="" value="">Select</option><option value="AF">Afghanistan</option><option value="AX">Åland Islands</option><option value="AL">Albania</option><option value="DZ">Algeria</option><option value="AD">Andorra</option><option value="AO">Angola</option><option value="AI">Anguilla</option><option value="AQ">Antarctica</option><option value="AG">Antigua &amp; Barbuda</option><option value="AR">Argentina</option><option value="AM">Armenia</option><option value="AW">Aruba</option><option value="AC">Ascension Island</option><option value="AU">Australia</option><option value="AT">Austria</option><option value="AZ">Azerbaijan</option><option value="BS">Bahamas</option><option value="BH">Bahrain</option><option value="BD">Bangladesh</option><option value="BB">Barbados</option><option value="BY">Belarus</option><option value="BE">Belgium</option><option value="BZ">Belize</option><option value="BJ">Benin</option><option value="BM">Bermuda</option><option value="BT">Bhutan</option><option value="BO">Bolivia</option><option value="BA">Bosnia &amp; Herzegovina</option><option value="BW">Botswana</option><option value="BV">Bouvet Island</option><option value="BR">Brazil</option><option value="IO">British Indian Ocean Territory</option><option value="VG">British Virgin Islands</option><option value="BN">Brunei</option><option value="BG">Bulgaria</option><option value="BF">Burkina Faso</option><option value="BI">Burundi</option><option value="KH">Cambodia</option><option value="CM">Cameroon</option><option value="CA">Canada</option><option value="CV">Cape Verde</option><option value="BQ">Caribbean Netherlands</option><option value="KY">Cayman Islands</option><option value="CF">Central African Republic</option><option value="TD">Chad</option><option value="CL">Chile</option><option value="CN">China</option><option value="CO">Colombia</option><option value="KM">Comoros</option><option value="CG">Congo - Brazzaville</option><option value="CD">Congo - Kinshasa</option><option value="CK">Cook Islands</option><option value="CR">Costa Rica</option><option value="CI">Côte d’Ivoire</option><option value="HR">Croatia</option><option value="CW">Curaçao</option><option value="CY">Cyprus</option><option value="CZ">Czechia</option><option value="DK">Denmark</option><option value="DJ">Djibouti</option><option value="DM">Dominica</option><option value="DO">Dominican Republic</option><option value="EC">Ecuador</option><option value="EG">Egypt</option><option value="SV">El Salvador</option><option value="GQ">Equatorial Guinea</option><option value="ER">Eritrea</option><option value="EE">Estonia</option><option value="SZ">Eswatini</option><option value="ET">Ethiopia</option><option value="FK">Falkland Islands</option><option value="FO">Faroe Islands</option><option value="FJ">Fiji</option><option value="FI">Finland</option><option value="FR">France</option><option value="GF">French Guiana</option><option value="PF">French Polynesia</option><option value="TF">French Southern Territories</option><option value="GA">Gabon</option><option value="GM">Gambia</option><option value="GE">Georgia</option><option value="DE">Germany</option><option value="GH">Ghana</option><option value="GI">Gibraltar</option><option value="GR">Greece</option><option value="GL">Greenland</option><option value="GD">Grenada</option><option value="GP">Guadeloupe</option><option value="GU">Guam</option><option value="GT">Guatemala</option><option value="GG">Guernsey</option><option value="GN">Guinea</option><option value="GW">Guinea-Bissau</option><option value="GY">Guyana</option><option value="HT">Haiti</option><option value="HN">Honduras</option><option value="HK">Hong Kong SAR China</option><option value="HU">Hungary</option><option value="IS">Iceland</option><option value="IN">India</option><option value="ID">Indonesia</option><option value="IQ">Iraq</option><option value="IE">Ireland</option><option value="IM">Isle of Man</option><option value="IL">Israel</option><option value="IT">Italy</option><option value="JM">Jamaica</option><option value="JP">Japan</option><option value="JE">Jersey</option><option value="JO">Jordan</option><option value="KZ">Kazakhstan</option><option value="KE">Kenya</option><option value="KI">Kiribati</option><option value="XK">Kosovo</option><option value="KW">Kuwait</option><option value="KG">Kyrgyzstan</option><option value="LA">Laos</option><option value="LV">Latvia</option><option value="LB">Lebanon</option><option value="LS">Lesotho</option><option value="LR">Liberia</option><option value="LY">Libya</option><option value="LI">Liechtenstein</option><option value="LT">Lithuania</option><option value="LU">Luxembourg</option><option value="MO">Macao SAR China</option><option value="MG">Madagascar</option><option value="MW">Malawi</option><option value="MY">Malaysia</option><option value="MV">Maldives</option><option value="ML">Mali</option><option value="MT">Malta</option><option value="MQ">Martinique</option><option value="MR">Mauritania</option><option value="MU">Mauritius</option><option value="YT">Mayotte</option><option value="MX">Mexico</option><option value="MD">Moldova</option><option value="MC">Monaco</option><option value="MN">Mongolia</option><option value="ME">Montenegro</option><option value="MS">Montserrat</option><option value="MA">Morocco</option><option value="MZ">Mozambique</option><option value="MM">Myanmar (Burma)</option><option value="NA">Namibia</option><option value="NR">Nauru</option><option value="NP">Nepal</option><option value="NL">Netherlands</option><option value="NC">New Caledonia</option><option value="NZ">New Zealand</option><option value="NI">Nicaragua</option><option value="NE">Niger</option><option value="NG">Nigeria</option><option value="NU">Niue</option><option value="MK">North Macedonia</option><option value="NO">Norway</option><option value="OM">Oman</option><option value="PK">Pakistan</option><option value="PS">Palestinian Territories</option><option value="PA">Panama</option><option value="PG">Papua New Guinea</option><option value="PY">Paraguay</option><option value="PE">Peru</option><option value="PH">Philippines</option><option value="PN">Pitcairn Islands</option><option value="PL">Poland</option><option value="PT">Portugal</option><option value="PR">Puerto Rico</option><option value="QA">Qatar</option><option value="RE">Réunion</option><option value="RO">Romania</option><option value="RU">Russia</option><option value="RW">Rwanda</option><option value="WS">Samoa</option><option value="SM">San Marino</option><option value="ST">São Tomé &amp; Príncipe</option><option value="SA">Saudi Arabia</option><option value="SN">Senegal</option><option value="RS">Serbia</option><option value="SC">Seychelles</option><option value="SL">Sierra Leone</option><option value="SG">Singapore</option><option value="SX">Sint Maarten</option><option value="SK">Slovakia</option><option value="SI">Slovenia</option><option value="SB">Solomon Islands</option><option value="SO">Somalia</option><option value="ZA">South Africa</option><option value="GS">South Georgia &amp; South Sandwich Islands</option><option value="KR">South Korea</option><option value="SS">South Sudan</option><option value="ES">Spain</option><option value="LK">Sri Lanka</option><option value="BL">St. Barthélemy</option><option value="SH">St. Helena</option><option value="KN">St. Kitts &amp; Nevis</option><option value="LC">St. Lucia</option><option value="MF">St. Martin</option><option value="PM">St. Pierre &amp; Miquelon</option><option value="VC">St. Vincent &amp; Grenadines</option><option value="SD">Sudan</option><option value="SR">Suriname</option><option value="SJ">Svalbard &amp; Jan Mayen</option><option value="SE">Sweden</option><option value="CH">Switzerland</option><option value="TW">Taiwan</option><option value="TJ">Tajikistan</option><option value="TZ">Tanzania</option><option value="TH">Thailand</option><option value="TL">Timor-Leste</option><option value="TG">Togo</option><option value="TK">Tokelau</option><option value="TO">Tonga</option><option value="TT">Trinidad &amp; Tobago</option><option value="TA">Tristan da Cunha</option><option value="TN">Tunisia</option><option value="TR">Türkiye</option><option value="TM">Turkmenistan</option><option value="TC">Turks &amp; Caicos Islands</option><option value="TV">Tuvalu</option><option value="UG">Uganda</option><option value="UA">Ukraine</option><option value="AE">United Arab Emirates</option><option value="GB">United Kingdom</option><option value="US">United States</option><option value="UY">Uruguay</option><option value="UZ">Uzbekistan</option><option value="VU">Vanuatu</option><option value="VA">Vatican City</option><option value="VE">Venezuela</option><option value="VN">Vietnam</option><option value="WF">Wallis &amp; Futuna</option><option value="EH">Western Sahara</option><option value="YE">Yemen</option><option value="ZM">Zambia</option><option value="ZW">Zimbabwe</option></select><div class="p-InputIcon c-InputPadding c-InputFontSize c-InputFontColor c-InputTransparentBorder"><svg viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" focusable="false" role="presentation" style="width: 0.8em; height: 0.8em;"><path d="M10.193 3.97a.75.75 0 0 1 1.062 1.062L6.53 9.756a.75.75 0 0 1-1.06 0L.745 5.032A.75.75 0 0 1 1.807 3.97L6 8.163l4.193-4.193z" fill="var(--colorIconChevronDown)" fill-rule="evenodd"></path></svg></div></div></div><div class="AnimateSinglePresence"></div></div></div></div></div></div></div></div><span tabindex="-1" aria-hidden="true" style="opacity: 0; height: 2px; width: 2px; position: absolute; top: -2px; pointer-events: none; user-select: none; font-family: Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Helvetica Neue&quot;, Arial, &quot;Noto Sans&quot;, sans-serif;">0123456789０１２３４５６７８９</span><button tabindex="-1" aria-hidden="true" name="hidden" type="submit" style="opacity: 0; pointer-events: none; height: 2px; width: 2px; position: absolute; top: -2px;"></button></form><div class="FadeWrapper"></div><div class="FadeWrapper"></div></div></div></div></div></div></div></div></div></div><div class="p-HeightObserverProvider-clone" aria-hidden="true"></div></div></div><div class="de7zKgf4__p-Root" tabindex="-1" aria-hidden="true" style="position: fixed; top: -999px; left: -999px; opacity: 0; visibility: hidden; pointer-events: none;"><input class="p-Input-input Input p-CardNumberInput-input" tabindex="-1" aria-hidden="true" style="visibility: hidden; pointer-events: none;"></div><div class="de7zKgf4__p-Root" tabindex="-1" aria-hidden="true" style="position: fixed; top: -999px; left: -999px; opacity: 0; visibility: hidden; pointer-events: none;"><input class="p-Input-input Input" tabindex="-1" aria-hidden="true" style="visibility: hidden; pointer-events: none;"></div><div class="de7zKgf4__p-Root" tabindex="-1" aria-hidden="true" style="position: fixed; top: -999px; left: -999px; opacity: 0; visibility: hidden; pointer-events: none;"><input class="p-Input-input Input" tabindex="-1" aria-hidden="true" style="visibility: hidden; pointer-events: none;"></div><div class="de7zKgf4__p-Root" tabindex="-1" aria-hidden="true" style="position: fixed; top: -999px; left: -999px; opacity: 0; visibility: hidden; pointer-events: none;"><input class="Input p-Select-select" tabindex="-1" aria-hidden="true" style="visibility: hidden; pointer-events: none;"></div></body></html>

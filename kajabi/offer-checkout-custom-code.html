@@ -1,0 +1,717 @@
+<!--
+  ================================================================
+  SCHAFER METHOD — Kajabi Offer Checkout Custom Code
+  ================================================================
+
+  Purpose:
+  - Use this on an EXISTING Kajabi Offer checkout page.
+  - Keep Kajabi's native checkout/payment/account logic.
+  - Apply Schafer Method visual direction on top of Kajabi checkout.
+
+  Kajabi setup:
+  1. Upload these assets to Kajabi Files:
+     - GERMAN SCHAFER_logo horizontal 2-26 white.png
+     - hero-court.png or checkout background image
+     - coach-german.jpg or product image
+
+  2. Replace the CSS variables below:
+     --sm-logo-url
+     --sm-bg-url
+     --sm-product-url
+
+  3. Paste the <style> block into the Offer checkout page custom CSS
+     or Site Details -> Custom Code -> Head.
+
+  4. Paste the JavaScript block into Site Details -> Custom Code -> End of Body
+     or the checkout page footer code area.
+
+  Notes:
+  - This intentionally does NOT recreate card fields. Kajabi/Stripe owns them.
+  - Selectors are broad and defensive because Kajabi themes vary.
+  ================================================================
+-->
+
+<style>
+:root {
+  --sm-navy: rgb(19, 29, 42);
+  --sm-navy-deep: rgb(15, 23, 34);
+  --sm-ball: rgb(223, 255, 41);
+  --sm-white-16: rgba(255,255,255,.16);
+  --sm-white-40: rgba(255,255,255,.4);
+  --sm-font: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* KAJABI: replace with uploaded Kajabi File URLs */
+  --sm-logo-url: url("https://YOUR-KAJABI-FILE-URL/GERMAN-SCHAFER-logo-white.png");
+  --sm-bg-url: url("https://YOUR-KAJABI-FILE-URL/hero-court.png");
+  --sm-product-url: url("https://YOUR-KAJABI-FILE-URL/coach-german.jpg");
+}
+
+body.sm-kajabi-checkout,
+body.sm-kajabi-checkout-force,
+body.sm-kajabi-checkout #encore-theme,
+body.sm-kajabi-checkout-force #encore-theme,
+body.sm-kajabi-checkout main,
+body.sm-kajabi-checkout-force main,
+body.sm-kajabi-checkout .main-content {
+  background: var(--sm-navy) !important;
+  color: #fff !important;
+  font-family: var(--sm-font) !important;
+}
+
+body.sm-kajabi-checkout *,
+body.sm-kajabi-checkout-force * {
+  font-family: var(--sm-font) !important;
+  box-sizing: border-box !important;
+}
+
+/* Header */
+body.sm-kajabi-checkout .header,
+body.sm-kajabi-checkout-force .header,
+body.sm-kajabi-checkout header,
+body.sm-kajabi-checkout-force header,
+body.sm-kajabi-checkout .checkout-header {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 50 !important;
+  background: rgba(19,29,42,.78) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border-bottom: 1px solid var(--sm-white-16) !important;
+  box-shadow: none !important;
+}
+
+body.sm-kajabi-checkout .logo,
+body.sm-kajabi-checkout-force .logo,
+body.sm-kajabi-checkout .header .logo,
+body.sm-kajabi-checkout-force .header .logo,
+body.sm-kajabi-checkout .checkout-logo {
+  display: inline-flex !important;
+  width: 210px !important;
+  height: 39px !important;
+  background: var(--sm-logo-url) center / contain no-repeat !important;
+}
+
+body.sm-kajabi-checkout .logo img,
+body.sm-kajabi-checkout-force .logo img,
+body.sm-kajabi-checkout .logo__image,
+body.sm-kajabi-checkout-force .logo__image,
+body.sm-kajabi-checkout .checkout-logo img {
+  opacity: 0 !important;
+  width: 210px !important;
+  height: 39px !important;
+}
+
+/* Page shell */
+body.sm-kajabi-checkout .sm-checkout-hero {
+  position: relative !important;
+  padding: 52px 0 72px !important;
+  background:
+    linear-gradient(110deg, rgba(15,23,34,.98), rgba(15,23,34,.86) 48%, rgba(15,23,34,.96)),
+    var(--sm-bg-url) center / cover no-repeat !important;
+}
+
+/* Force mode: Kajabi checkout widget embedded in a page-builder column */
+body.sm-kajabi-checkout-force {
+  background: var(--sm-navy) !important;
+}
+
+body.sm-kajabi-checkout-force main,
+body.sm-kajabi-checkout-force .main-content,
+body.sm-kajabi-checkout-force .section,
+body.sm-kajabi-checkout-force [class*="section"],
+body.sm-kajabi-checkout-force [class*="Section"] {
+  background: transparent !important;
+}
+
+body.sm-kajabi-checkout-force .sm-left-offer {
+  max-width: 560px !important;
+  padding: 36px 12px !important;
+  color: #fff !important;
+}
+
+body.sm-kajabi-checkout-force .sm-left-offer .sm-checkout-eyebrow {
+  margin-bottom: 18px !important;
+}
+
+body.sm-kajabi-checkout-force .sm-left-offer h1 {
+  margin: 0 0 18px !important;
+  color: #fff !important;
+  font-size: clamp(34px, 4.8vw, 58px) !important;
+  line-height: .94 !important;
+  font-weight: 900 !important;
+  font-style: italic !important;
+}
+
+body.sm-kajabi-checkout-force .sm-left-offer p {
+  max-width: 520px !important;
+  color: rgba(255,255,255,.78) !important;
+  font-size: 15px !important;
+  line-height: 1.55 !important;
+  margin: 0 0 22px !important;
+}
+
+body.sm-kajabi-checkout-force .sm-left-offer-badges {
+  display: flex !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+}
+
+body.sm-kajabi-checkout-force .sm-left-offer-badges span {
+  display: inline-flex !important;
+  align-items: center !important;
+  height: 28px !important;
+  padding: 0 12px !important;
+  border-radius: 100px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: .04em !important;
+}
+
+body.sm-kajabi-checkout-force .sm-left-offer-badges span:first-child {
+  background: var(--sm-ball) !important;
+  color: var(--sm-navy) !important;
+}
+
+body.sm-kajabi-checkout-force .sm-left-offer-badges span:last-child {
+  border: 1px solid var(--sm-white-40) !important;
+  color: #fff !important;
+}
+
+body.sm-kajabi-checkout-force .sm-kajabi-checkout-card {
+  border-radius: 6px !important;
+  overflow: hidden !important;
+  border: 1px solid var(--sm-white-40) !important;
+  background: rgba(255,255,255,.94) !important;
+  box-shadow: 0 24px 58px rgba(0,0,0,.28) !important;
+}
+
+body.sm-kajabi-checkout-force .sm-kajabi-checkout-card > * {
+  font-family: var(--sm-font) !important;
+}
+
+body.sm-kajabi-checkout-force .sm-kajabi-checkout-card img {
+  max-width: 100% !important;
+}
+
+body.sm-kajabi-checkout-force .sm-kajabi-checkout-card h1,
+body.sm-kajabi-checkout-force .sm-kajabi-checkout-card h2,
+body.sm-kajabi-checkout-force .sm-kajabi-checkout-card h3,
+body.sm-kajabi-checkout-force .sm-kajabi-checkout-card strong {
+  color: var(--sm-navy) !important;
+}
+
+body.sm-kajabi-checkout-force .sm-kajabi-checkout-card button,
+body.sm-kajabi-checkout-force .sm-kajabi-checkout-card input[type="submit"] {
+  min-height: 44px !important;
+  border-radius: 100px !important;
+  border: 0 !important;
+  background: var(--sm-ball) !important;
+  color: var(--sm-navy) !important;
+  font-size: 12px !important;
+  font-weight: 900 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+}
+
+body.sm-kajabi-checkout-force .sm-kajabi-checkout-card input,
+body.sm-kajabi-checkout-force .sm-kajabi-checkout-card select {
+  min-height: 42px !important;
+  border-radius: 5px !important;
+  border: 1px solid rgba(19,29,42,.18) !important;
+  background: #fff !important;
+  color: var(--sm-navy) !important;
+  box-shadow: none !important;
+}
+
+/* Exact selectors for Kajabi embedded checkout export */
+body.sm-kajabi-checkout-force .checkout-column {
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+body.sm-kajabi-checkout-force .kjb-embedded-checkout {
+  max-width: 420px !important;
+  margin: 0 auto !important;
+}
+
+body.sm-kajabi-checkout-force .embedded-checkout {
+  overflow: hidden !important;
+  border-radius: 5px !important;
+  border: 1px solid rgba(255,255,255,.18) !important;
+  background: #fff !important;
+  box-shadow: 0 18px 42px rgba(0,0,0,.26) !important;
+}
+
+body.sm-kajabi-checkout-force .embedded-checkout__body {
+  background: transparent !important;
+}
+
+body.sm-kajabi-checkout-force .embedded-checkout__section,
+body.sm-kajabi-checkout-force .embedded-checkout__fieldset,
+body.sm-kajabi-checkout-force .embedded-checkout__summary,
+body.sm-kajabi-checkout-force .embedded-checkout__footer {
+  background: rgba(255,255,255,.94) !important;
+  border-color: rgba(19,29,42,.12) !important;
+}
+
+body.sm-kajabi-checkout-force .embedded-checkout-price-display {
+  background: #fff !important;
+  padding: 22px 22px 18px !important;
+  border-bottom: 1px solid rgba(19,29,42,.12) !important;
+}
+
+body.sm-kajabi-checkout-force .embedded-checkout-price-display__title-wrapper h4,
+body.sm-kajabi-checkout-force #offer-title {
+  color: var(--sm-navy) !important;
+  font-size: 18px !important;
+  line-height: 1.2 !important;
+  font-weight: 900 !important;
+  font-style: normal !important;
+  margin: 0 0 16px !important;
+  white-space: normal !important;
+  overflow: visible !important;
+}
+
+body.sm-kajabi-checkout-force .embedded-checkout-price-display__image-container,
+body.sm-kajabi-checkout-force .embedded-checkout-price-display__image {
+  border-radius: 5px !important;
+}
+
+body.sm-kajabi-checkout-force .embedded-checkout-price-display__image-container {
+  width: 128px !important;
+  max-width: 128px !important;
+  min-width: 128px !important;
+  padding: 10px !important;
+  background: rgba(19,29,42,.04) !important;
+  border: 1px solid rgba(19,29,42,.08) !important;
+}
+
+body.sm-kajabi-checkout-force .embedded-checkout-price-display__image {
+  object-fit: contain !important;
+  background: transparent !important;
+  padding: 0 !important;
+  width: 100% !important;
+  height: auto !important;
+}
+
+body.sm-kajabi-checkout-force .embedded-checkout-price-display__offer-price,
+body.sm-kajabi-checkout-force #offer-price {
+  color: var(--sm-navy) !important;
+  font-size: 26px !important;
+  font-weight: 900 !important;
+  font-style: italic !important;
+}
+
+body.sm-kajabi-checkout-force .embedded-checkout-price-display__section {
+  align-items: center !important;
+}
+
+body.sm-kajabi-checkout-force .embedded-checkout-price-display__offer {
+  align-items: flex-end !important;
+}
+
+body.sm-kajabi-checkout-force .embedded-checkout__legend {
+  color: var(--sm-navy) !important;
+  font-size: 14px !important;
+  font-weight: 900 !important;
+  letter-spacing: .02em !important;
+}
+
+body.sm-kajabi-checkout-force pds-input,
+body.sm-kajabi-checkout-force pds-select,
+body.sm-kajabi-checkout-force .sage-checkbox__label,
+body.sm-kajabi-checkout-force .secure-checkout {
+  color: var(--sm-navy) !important;
+}
+
+body.sm-kajabi-checkout-force .sage-btn.sage-btn--primary,
+body.sm-kajabi-checkout-force [data-testid="popup-submit-button"] {
+  min-height: 44px !important;
+  border-radius: 100px !important;
+  background: var(--sm-ball) !important;
+  color: var(--sm-navy) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+body.sm-kajabi-checkout-force .sage-btn__truncate-text {
+  color: var(--sm-navy) !important;
+  font-size: 12px !important;
+  font-weight: 900 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+}
+
+body.sm-kajabi-checkout-force .embedded-checkout-price-summary__divider {
+  background: rgba(19,29,42,.12) !important;
+}
+
+body.sm-kajabi-checkout-force [data-testid="due-now"] h4,
+body.sm-kajabi-checkout-force [data-testid="due-now"] span {
+  color: var(--sm-navy) !important;
+}
+
+body.sm-kajabi-checkout-force .sage-badge.sage-badge--draft {
+  border-radius: 100px !important;
+  background: rgba(19,29,42,.08) !important;
+  color: var(--sm-navy) !important;
+}
+
+body.sm-kajabi-checkout .sm-checkout-hero::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  height: 32% !important;
+  background: linear-gradient(180deg, rgba(19,29,42,0), var(--sm-navy)) !important;
+  pointer-events: none !important;
+}
+
+body.sm-kajabi-checkout .sm-checkout-copy {
+  position: relative !important;
+  z-index: 1 !important;
+  max-width: 1180px !important;
+  margin: 0 auto 28px !important;
+  padding: 0 28px !important;
+}
+
+body.sm-kajabi-checkout .sm-checkout-eyebrow {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  color: var(--sm-ball) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: .4em !important;
+  margin-bottom: 18px !important;
+}
+
+body.sm-kajabi-checkout .sm-checkout-eyebrow::before {
+  content: "" !important;
+  width: 7px !important;
+  height: 7px !important;
+  border-radius: 50% !important;
+  background: var(--sm-ball) !important;
+}
+
+body.sm-kajabi-checkout .sm-checkout-copy h1 {
+  max-width: 720px !important;
+  margin: 0 0 16px !important;
+  color: #fff !important;
+  font-size: clamp(40px, 6vw, 72px) !important;
+  line-height: .94 !important;
+  font-weight: 900 !important;
+  font-style: italic !important;
+  letter-spacing: .01em !important;
+}
+
+body.sm-kajabi-checkout .sm-checkout-copy p {
+  max-width: 600px !important;
+  margin: 0 !important;
+  color: rgba(255,255,255,.78) !important;
+  font-size: 15px !important;
+  line-height: 1.55 !important;
+}
+
+/* Main Kajabi checkout layout */
+body.sm-kajabi-checkout .checkout,
+body.sm-kajabi-checkout .checkout-content,
+body.sm-kajabi-checkout .checkout__content,
+body.sm-kajabi-checkout .checkout-container,
+body.sm-kajabi-checkout .container {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+body.sm-kajabi-checkout .checkout-container,
+body.sm-kajabi-checkout .checkout__content,
+body.sm-kajabi-checkout .checkout-content {
+  max-width: 1180px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* Kajabi panels/forms */
+body.sm-kajabi-checkout form,
+body.sm-kajabi-checkout-force form,
+body.sm-kajabi-checkout .checkout-form,
+body.sm-kajabi-checkout-force .checkout-form,
+body.sm-kajabi-checkout .checkout__form,
+body.sm-kajabi-checkout-force .checkout__form,
+body.sm-kajabi-checkout .form,
+body.sm-kajabi-checkout-force .form,
+body.sm-kajabi-checkout .panel,
+body.sm-kajabi-checkout-force .panel,
+body.sm-kajabi-checkout .card,
+body.sm-kajabi-checkout-force .card,
+body.sm-kajabi-checkout .checkout-panel,
+body.sm-kajabi-checkout-force .checkout-panel,
+body.sm-kajabi-checkout .checkout-section {
+  border-radius: 6px !important;
+  border: 1px solid rgba(255,255,255,.35) !important;
+  background: rgba(255,255,255,.94) !important;
+  color: var(--sm-navy) !important;
+  box-shadow: 0 24px 58px rgba(0,0,0,.18) !important;
+}
+
+body.sm-kajabi-checkout .panel,
+body.sm-kajabi-checkout-force .panel,
+body.sm-kajabi-checkout .card,
+body.sm-kajabi-checkout-force .card,
+body.sm-kajabi-checkout .checkout-panel,
+body.sm-kajabi-checkout-force .checkout-panel,
+body.sm-kajabi-checkout .checkout-section {
+  padding: 24px !important;
+  margin-bottom: 18px !important;
+}
+
+body.sm-kajabi-checkout h1,
+body.sm-kajabi-checkout-force h1,
+body.sm-kajabi-checkout h2,
+body.sm-kajabi-checkout-force h2,
+body.sm-kajabi-checkout h3,
+body.sm-kajabi-checkout-force h3,
+body.sm-kajabi-checkout .checkout-title,
+body.sm-kajabi-checkout .section-title {
+  color: var(--sm-navy) !important;
+  font-weight: 900 !important;
+  font-style: italic !important;
+  letter-spacing: .01em !important;
+}
+
+body.sm-kajabi-checkout label,
+body.sm-kajabi-checkout-force label,
+body.sm-kajabi-checkout .form-label {
+  color: rgba(19,29,42,.74) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: .06em !important;
+  text-transform: none !important;
+}
+
+body.sm-kajabi-checkout input,
+body.sm-kajabi-checkout-force input,
+body.sm-kajabi-checkout select,
+body.sm-kajabi-checkout-force select,
+body.sm-kajabi-checkout textarea,
+body.sm-kajabi-checkout-force textarea,
+body.sm-kajabi-checkout .form-control {
+  min-height: 48px !important;
+  border-radius: 5px !important;
+  border: 1px solid rgba(19,29,42,.18) !important;
+  background: #fff !important;
+  color: var(--sm-navy) !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+body.sm-kajabi-checkout input:focus,
+body.sm-kajabi-checkout-force input:focus,
+body.sm-kajabi-checkout select:focus,
+body.sm-kajabi-checkout-force select:focus,
+body.sm-kajabi-checkout textarea:focus,
+body.sm-kajabi-checkout-force textarea:focus,
+body.sm-kajabi-checkout .form-control:focus {
+  border-color: var(--sm-navy) !important;
+  box-shadow: 0 0 0 3px rgba(19,29,42,.1) !important;
+}
+
+/* Buttons */
+body.sm-kajabi-checkout .btn,
+body.sm-kajabi-checkout-force .btn,
+body.sm-kajabi-checkout button[type="submit"],
+body.sm-kajabi-checkout-force button[type="submit"],
+body.sm-kajabi-checkout input[type="submit"],
+body.sm-kajabi-checkout-force input[type="submit"],
+body.sm-kajabi-checkout .checkout-button,
+body.sm-kajabi-checkout .payment-button {
+  min-height: 44px !important;
+  border-radius: 100px !important;
+  border: 0 !important;
+  background: var(--sm-ball) !important;
+  color: var(--sm-navy) !important;
+  font-size: 12px !important;
+  font-weight: 900 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+  box-shadow: none !important;
+}
+
+body.sm-kajabi-checkout .btn:hover,
+body.sm-kajabi-checkout-force .btn:hover,
+body.sm-kajabi-checkout button[type="submit"]:hover,
+body.sm-kajabi-checkout-force button[type="submit"]:hover,
+body.sm-kajabi-checkout input[type="submit"]:hover {
+  filter: brightness(1.06) !important;
+  background: var(--sm-ball) !important;
+  color: var(--sm-navy) !important;
+}
+
+/* Order summary / sidebar */
+body.sm-kajabi-checkout .order-summary,
+body.sm-kajabi-checkout .checkout-sidebar,
+body.sm-kajabi-checkout .checkout__sidebar,
+body.sm-kajabi-checkout .summary,
+body.sm-kajabi-checkout aside {
+  border-radius: 6px !important;
+  border: 1px solid var(--sm-white-40) !important;
+  background: var(--sm-white-16) !important;
+  color: #fff !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  box-shadow: 0 24px 58px rgba(0,0,0,.24) !important;
+}
+
+body.sm-kajabi-checkout .order-summary *,
+body.sm-kajabi-checkout .checkout-sidebar *,
+body.sm-kajabi-checkout .checkout__sidebar *,
+body.sm-kajabi-checkout .summary *,
+body.sm-kajabi-checkout aside * {
+  color: inherit;
+}
+
+body.sm-kajabi-checkout .order-summary h1,
+body.sm-kajabi-checkout .order-summary h2,
+body.sm-kajabi-checkout .order-summary h3,
+body.sm-kajabi-checkout .checkout-sidebar h1,
+body.sm-kajabi-checkout .checkout-sidebar h2,
+body.sm-kajabi-checkout .checkout-sidebar h3,
+body.sm-kajabi-checkout .summary h1,
+body.sm-kajabi-checkout .summary h2,
+body.sm-kajabi-checkout .summary h3,
+body.sm-kajabi-checkout aside h1,
+body.sm-kajabi-checkout aside h2,
+body.sm-kajabi-checkout aside h3 {
+  color: #fff !important;
+}
+
+body.sm-kajabi-checkout .sm-order-art {
+  height: 180px !important;
+  border-radius: 5px !important;
+  overflow: hidden !important;
+  margin-bottom: 18px !important;
+  background:
+    linear-gradient(110deg, rgba(223,255,41,.26), rgba(15,23,34,.1) 52%, rgba(15,23,34,.76)),
+    var(--sm-product-url) center / cover no-repeat !important;
+}
+
+body.sm-kajabi-checkout .coupon,
+body.sm-kajabi-checkout .coupon-code,
+body.sm-kajabi-checkout .order-bump,
+body.sm-kajabi-checkout .bump,
+body.sm-kajabi-checkout .checkout-bump {
+  border-radius: 5px !important;
+  border: 1px solid rgba(223,255,41,.42) !important;
+  background: rgba(223,255,41,.12) !important;
+  color: #fff !important;
+}
+
+body.sm-kajabi-checkout .total,
+body.sm-kajabi-checkout .order-total,
+body.sm-kajabi-checkout .checkout-total {
+  color: #fff !important;
+  font-weight: 900 !important;
+  font-style: italic !important;
+}
+
+/* Helper badges injected by JS */
+body.sm-kajabi-checkout .sm-checkout-badges {
+  display: flex !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+  margin-top: 12px !important;
+}
+
+body.sm-kajabi-checkout .sm-checkout-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  height: 28px !important;
+  padding: 0 12px !important;
+  border-radius: 100px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: .04em !important;
+}
+
+body.sm-kajabi-checkout .sm-checkout-badge.accent {
+  background: var(--sm-ball) !important;
+  color: var(--sm-navy) !important;
+}
+
+body.sm-kajabi-checkout .sm-checkout-badge.outline {
+  border: 1px solid var(--sm-white-40) !important;
+  color: #fff !important;
+}
+
+@media (max-width: 768px) {
+  body.sm-kajabi-checkout .sm-checkout-hero {
+    padding: 42px 0 56px !important;
+  }
+
+  body.sm-kajabi-checkout .sm-checkout-copy {
+    padding: 0 20px !important;
+  }
+
+  body.sm-kajabi-checkout .logo,
+  body.sm-kajabi-checkout .header .logo,
+  body.sm-kajabi-checkout .checkout-logo {
+    width: 178px !important;
+    height: 33px !important;
+  }
+}
+</style>
+
+<script>
+(function () {
+  function injectOfferCopy(checkoutColumn) {
+    if (!checkoutColumn || document.querySelector('.sm-left-offer')) return;
+
+    var row = checkoutColumn.parentElement;
+    if (!row) return;
+
+    var rowRect = row.getBoundingClientRect ? row.getBoundingClientRect() : { width: 0 };
+    if (rowRect.width && rowRect.width < 760) return;
+
+    var existingLeft = row.querySelector('.block-type--text, .text-left, [class*="col-8"]');
+    var target = existingLeft || document.createElement('div');
+    target.classList.add('sm-left-offer');
+    target.innerHTML =
+      '<div class="sm-checkout-eyebrow">CHECKOUT</div>' +
+      '<h1>Complete Your Access.</h1>' +
+      '<p>Enter your details, confirm the order, and unlock The Schafer Method inside your Kajabi member library.</p>' +
+      '<div class="sm-left-offer-badges"><span>SECURE PAYMENT</span><span>INSTANT ACCESS</span></div>';
+
+    if (!existingLeft) row.insertBefore(target, checkoutColumn);
+  }
+
+  function skinEmbeddedCheckout() {
+    var mount = document.querySelector('[data-pages-embedded-checkout], .kjb-embedded-checkout, .embedded-checkout');
+    var embedded = document.querySelector('.embedded-checkout');
+    if (!mount && !embedded) return;
+
+    document.body.classList.add('sm-kajabi-checkout-force');
+
+    var checkoutColumn = document.querySelector('.checkout-column') || (embedded && embedded.closest('[class*="col-"]'));
+    if (checkoutColumn) injectOfferCopy(checkoutColumn);
+
+    if (embedded) embedded.classList.add('sm-kajabi-checkout-card');
+
+    var button = document.querySelector('[data-testid="popup-submit-button"], .sage-btn--primary, button[type="submit"]');
+    if (button) {
+      var textNode = button.querySelector('.sage-btn__truncate-text');
+      if (textNode) textNode.textContent = 'Complete Purchase';
+      else button.textContent = 'Complete Purchase';
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', skinEmbeddedCheckout);
+  } else {
+    skinEmbeddedCheckout();
+  }
+
+  setTimeout(skinEmbeddedCheckout, 600);
+  setTimeout(skinEmbeddedCheckout, 1600);
+})();
+</script>

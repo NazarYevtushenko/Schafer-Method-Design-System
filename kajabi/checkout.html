@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Checkout — The Schafer Method</title>
+
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet" />
+
+<style>
+:root {
+  --navy: rgb(19, 29, 42);
+  --navy-deep: rgb(15, 23, 34);
+  --ball: rgb(223, 255, 41);
+  --white: rgb(255, 255, 255);
+  --white-40: rgba(255, 255, 255, .4);
+  --white-16: rgba(255, 255, 255, .16);
+  --ink: rgb(3, 3, 4);
+  --font: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { min-height: 100%; background: var(--navy); color: #fff; font-family: var(--font); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button, input, select { font-family: var(--font); }
+img { display: block; }
+
+.sm { max-width: 1440px; min-height: 100vh; margin: 0 auto; background: var(--navy); overflow: hidden; }
+.sm-logo { display: inline-flex; align-items: center; color: #fff; }
+.sm-logo-img { display: block; width: 210px; height: auto; }
+
+.sm-nav {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 22px 60px;
+  background: rgba(19,29,42,.78);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--white-16);
+}
+.sm-secure {
+  display: inline-flex; align-items: center; gap: 10px;
+  height: 40px; padding: 0 16px; border-radius: 100px;
+  background: var(--white-16); border: 1px solid var(--white-40);
+  font-size: 12px; font-weight: 700; letter-spacing: .08em; color: #fff;
+}
+
+.sm-page {
+  position: relative; padding: 56px 60px 78px;
+  background:
+    linear-gradient(110deg, rgba(15,23,34,.98), rgba(15,23,34,.86) 48%, rgba(15,23,34,.96)),
+    url("../assets/images/hero-court.png") center / cover no-repeat;
+}
+.sm-page::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 34%;
+  background: linear-gradient(180deg, rgba(19,29,42,0), var(--navy));
+  pointer-events: none;
+}
+.sm-checkout { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 44px; align-items: start; }
+
+.sm-main { display: flex; flex-direction: column; gap: 28px; }
+.sm-head { display: flex; flex-direction: column; gap: 18px; max-width: 720px; }
+.sm-eyebrow { display: inline-flex; align-items: center; gap: 12px; font-size: 11px; font-weight: 700; letter-spacing: .4em; color: var(--ball); }
+.sm-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ball); flex: none; }
+.sm-head h1 { font-size: 64px; line-height: .94; font-weight: 900; font-style: italic; letter-spacing: .01em; }
+.sm-head p { max-width: 580px; font-size: 15px; line-height: 1.55; color: rgba(255,255,255,.78); }
+
+.sm-progress {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 760px;
+}
+.sm-step {
+  min-height: 52px; padding: 12px; border-radius: 5px;
+  display: flex; align-items: center; gap: 10px;
+  background: var(--white-16); border: 1px solid var(--white-16);
+}
+.sm-step.active { border-color: var(--ball); }
+.sm-step-num {
+  width: 26px; height: 26px; border-radius: 50%; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--ball); color: var(--navy); font-size: 12px; font-weight: 900;
+}
+.sm-step span:last-child { font-size: 12px; font-weight: 700; letter-spacing: .06em; color: #fff; }
+
+.sm-form {
+  max-width: 760px; display: flex; flex-direction: column; gap: 18px;
+}
+.sm-section {
+  background: rgba(255,255,255,.94); color: var(--navy);
+  border-radius: 6px; padding: 24px; border: 1px solid rgba(255,255,255,.35);
+  box-shadow: 0 24px 58px rgba(0,0,0,.18);
+}
+.sm-section-hd { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.sm-section-hd h2 { font-size: 22px; font-weight: 900; font-style: italic; color: var(--navy); }
+.sm-section-hd span { font-size: 12px; color: rgba(19,29,42,.58); font-weight: 700; letter-spacing: .06em; }
+.sm-section-hd a { font-size: 12px; color: var(--navy); font-weight: 900; text-decoration: underline; text-underline-offset: 3px; }
+.sm-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.sm-field { display: flex; flex-direction: column; gap: 7px; }
+.sm-field.full { grid-column: 1 / -1; }
+.sm-field label { font-size: 12px; font-weight: 700; letter-spacing: .06em; color: rgba(19,29,42,.74); }
+.sm-field input,
+.sm-field select {
+  width: 100%; height: 48px; border-radius: 5px;
+  border: 1px solid rgba(19,29,42,.18); background: #fff;
+  padding: 0 14px; color: var(--navy); font-size: 14px; outline: none;
+}
+.sm-field input:focus,
+.sm-field select:focus { border-color: var(--navy); box-shadow: 0 0 0 3px rgba(19,29,42,.1); }
+
+.sm-pay-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.sm-pay-method {
+  min-height: 54px; border-radius: 5px; border: 1px solid rgba(19,29,42,.18);
+  background: #fff; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 14px; color: var(--navy); font-weight: 700; font-size: 13px;
+}
+.sm-pay-method.active { border-color: var(--navy); box-shadow: inset 0 0 0 1px var(--navy); }
+.sm-radio { width: 18px; height: 18px; border-radius: 50%; border: 5px solid var(--ball); background: var(--navy); }
+.sm-card-row { display: grid; grid-template-columns: 1fr 120px 120px; gap: 14px; }
+.sm-express {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;
+}
+.sm-express-btn {
+  min-height: 46px; border-radius: 5px; border: 1px solid rgba(19,29,42,.18);
+  background: var(--navy); color: #fff; font-weight: 900; font-size: 13px;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.sm-divider {
+  display: flex; align-items: center; gap: 12px; margin: 16px 0;
+  color: rgba(19,29,42,.46); font-size: 11px; font-weight: 900; letter-spacing: .18em;
+}
+.sm-divider::before,
+.sm-divider::after { content: ""; height: 1px; flex: 1; background: rgba(19,29,42,.12); }
+
+.sm-legal {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 12px; line-height: 1.45; color: rgba(19,29,42,.66);
+}
+.sm-legal input { margin-top: 2px; accent-color: var(--navy); }
+
+.sm-order {
+  position: sticky; top: 112px;
+  display: flex; flex-direction: column; gap: 18px;
+  padding: 22px; border-radius: 6px;
+  background: var(--white-16); border: 1px solid var(--white-40);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 24px 58px rgba(0,0,0,.24);
+}
+.sm-order-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.sm-order-head h2 { font-size: 22px; font-weight: 900; font-style: italic; color: #fff; }
+.sm-order-head a { font-size: 12px; color: var(--ball); font-weight: 700; }
+.sm-product-img { height: 180px; border-radius: 5px; overflow: hidden; position: relative; background: var(--navy-deep); }
+.sm-product-img img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.9) contrast(1.05); }
+.sm-product-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, rgba(223,255,41,.26), rgba(15,23,34,.1) 52%, rgba(15,23,34,.76)); }
+.sm-order-title { display: flex; flex-direction: column; gap: 8px; }
+.sm-order-title small { font-size: 11px; font-weight: 700; letter-spacing: .24em; color: var(--ball); }
+.sm-order-title h2 { font-size: 28px; line-height: 1.08; font-weight: 900; font-style: italic; }
+.sm-lines { display: flex; flex-direction: column; gap: 12px; padding: 14px 0; border-top: 1px solid var(--white-16); border-bottom: 1px solid var(--white-16); }
+.sm-line { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; color: rgba(255,255,255,.76); }
+.sm-line strong { color: #fff; font-weight: 700; }
+.sm-coupon {
+  display: grid; grid-template-columns: 1fr auto; gap: 8px;
+  padding-bottom: 14px; border-bottom: 1px solid var(--white-16);
+}
+.sm-coupon input {
+  min-width: 0; height: 40px; border-radius: 5px; border: 1px solid var(--white-16);
+  background: rgba(255,255,255,.08); color: #fff; padding: 0 12px; outline: none;
+}
+.sm-coupon button {
+  height: 40px; border: 0; border-radius: 100px; padding: 0 14px;
+  background: #fff; color: var(--navy); font-size: 12px; font-weight: 900; letter-spacing: .04em;
+}
+.sm-bump {
+  display: grid; grid-template-columns: auto 1fr; gap: 12px;
+  padding: 14px; border-radius: 5px;
+  background: rgba(223,255,41,.12); border: 1px solid rgba(223,255,41,.42);
+}
+.sm-bump input { margin-top: 3px; accent-color: var(--ball); }
+.sm-bump strong { display: block; font-size: 14px; color: #fff; margin-bottom: 4px; }
+.sm-bump span { display: block; font-size: 12px; line-height: 1.4; color: rgba(255,255,255,.7); }
+.sm-total { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; }
+.sm-total span { font-size: 13px; color: rgba(255,255,255,.66); letter-spacing: .04em; }
+.sm-total strong { font-size: 38px; font-weight: 900; font-style: italic; white-space: nowrap; }
+
+.sm-btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  width: 100%; background: none; border: 0; padding: 0; cursor: pointer;
+}
+.sm-btn-pill {
+  flex: 1; display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0 18px; border-radius: 100px;
+  background: var(--ball); color: var(--navy);
+  font-weight: 700; font-size: 12px; letter-spacing: .04em; white-space: nowrap;
+}
+.sm-btn-circle {
+  width: 44px; height: 44px; border-radius: 50%; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--ball); color: var(--navy);
+}
+.sm-note {
+  font-size: 12px; line-height: 1.45; color: rgba(255,255,255,.62);
+  padding: 13px 14px; border-radius: 5px; background: rgba(15,23,34,.5);
+}
+.sm-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+.sm-tag {
+  display: inline-flex; align-items: center; height: 28px; padding: 0 12px;
+  border-radius: 100px; font-size: 12px; font-weight: 700; letter-spacing: .04em;
+}
+.sm-tag-accent { background: var(--ball); color: var(--navy); }
+.sm-tag-outline { background: transparent; color: #fff; border: 1px solid var(--white-40); }
+
+.sm-footer { background: var(--navy); padding: 36px 60px; border-top: 1px solid var(--white-16); }
+.sm-footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.sm-footer-copy { font-size: 12px; color: rgba(255,255,255,.5); letter-spacing: .04em; }
+.sm-back { font-size: 13px; color: rgba(255,255,255,.72); }
+
+@media (max-width: 1040px) {
+  .sm-checkout { grid-template-columns: 1fr; }
+  .sm-order { position: static; max-width: 760px; }
+}
+@media (max-width: 760px) {
+  .sm-nav, .sm-page, .sm-footer { padding-left: 20px; padding-right: 20px; }
+  .sm-secure { display: none; }
+  .sm-logo-img { width: 178px; }
+  .sm-head h1 { font-size: 40px; }
+  .sm-progress, .sm-fields, .sm-pay-methods, .sm-card-row { grid-template-columns: 1fr; }
+  .sm-section { padding: 18px; }
+}
+</style>
+</head>
+
+<body>
+<div class="sm">
+  <nav class="sm-nav">
+    <a href="store.html" class="sm-logo"><img class="sm-logo-img" src="../assets/logo/GERMAN SCHAFER_logo horizontal 2-26 white.png" alt="Schafer Method" /></a>
+    <div class="sm-secure">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5Zm-1 14-4-4 1.4-1.4 2.6 2.6 5.6-5.6L18 9Z"/></svg>
+      SECURE CHECKOUT
+    </div>
+  </nav>
+
+  <main class="sm-page">
+    <div class="sm-checkout">
+      <section class="sm-main">
+        <div class="sm-head">
+          <div class="sm-eyebrow"><span class="sm-dot"></span>CHECKOUT</div>
+          <h1>Complete Your Access.</h1>
+          <p>Enter your details, confirm the order, and unlock The Schafer Method inside your Kajabi member library.</p>
+        </div>
+
+        <div class="sm-progress">
+          <div class="sm-step active"><span class="sm-step-num">1</span><span>Account</span></div>
+          <div class="sm-step active"><span class="sm-step-num">2</span><span>Payment</span></div>
+          <div class="sm-step"><span class="sm-step-num">3</span><span>Access</span></div>
+        </div>
+
+        <form class="sm-form">
+          <section class="sm-section">
+            <div class="sm-section-hd">
+              <h2>Contact Information</h2>
+              <a href="#">Already have an account? Sign in</a>
+            </div>
+            <div class="sm-fields">
+              <div class="sm-field full">
+                <label>Email address</label>
+                <input type="email" value="student@example.com" />
+              </div>
+              <div class="sm-field">
+                <label>First name</label>
+                <input type="text" value="Nazar" />
+              </div>
+              <div class="sm-field">
+                <label>Last name</label>
+                <input type="text" value="Yevtushenko" />
+              </div>
+              <div class="sm-field">
+                <label>Create password</label>
+                <input type="password" value="schafermethod" />
+              </div>
+              <div class="sm-field">
+                <label>Confirm password</label>
+                <input type="password" value="schafermethod" />
+              </div>
+            </div>
+          </section>
+
+          <section class="sm-section">
+            <div class="sm-section-hd">
+              <h2>Payment Method</h2>
+              <span>Secure payment</span>
+            </div>
+            <div class="sm-express">
+              <button class="sm-express-btn" type="button">PayPal</button>
+              <button class="sm-express-btn" type="button">Apple Pay</button>
+            </div>
+            <div class="sm-divider">OR PAY BY CARD</div>
+            <div class="sm-pay-methods">
+              <div class="sm-pay-method active"><span>Credit card</span><span class="sm-radio"></span></div>
+              <div class="sm-pay-method"><span>PayPal</span><span>+</span></div>
+            </div>
+            <div class="sm-fields">
+              <div class="sm-field full">
+                <label>Card number</label>
+                <input type="text" value="4242 4242 4242 4242" />
+              </div>
+              <div class="sm-field">
+                <label>Name on card</label>
+                <input type="text" value="Nazar Yevtushenko" />
+              </div>
+              <div class="sm-card-row full">
+                <div class="sm-field">
+                  <label>Expiration</label>
+                  <input type="text" value="12 / 29" />
+                </div>
+                <div class="sm-field">
+                  <label>CVC</label>
+                  <input type="text" value="123" />
+                </div>
+                <div class="sm-field">
+                  <label>ZIP</label>
+                  <input type="text" value="10111" />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="sm-section">
+            <div class="sm-section-hd">
+              <h2>Billing Details</h2>
+              <span>Receipt details</span>
+            </div>
+            <div class="sm-fields">
+              <div class="sm-field">
+                <label>Country</label>
+                <select><option>Estonia</option><option>Spain</option><option>Germany</option></select>
+              </div>
+              <div class="sm-field">
+                <label>VAT / Company</label>
+                <input type="text" placeholder="Optional" />
+              </div>
+              <label class="sm-legal full">
+                <input type="checkbox" checked />
+                <span>I agree to the terms and understand that access will be delivered through my member account.</span>
+              </label>
+            </div>
+          </section>
+        </form>
+      </section>
+
+      <aside class="sm-order">
+        <div class="sm-order-head">
+          <h2>Order Summary</h2>
+          <a href="store.html">Edit order</a>
+        </div>
+        <div class="sm-product-img"><img id="smOfferImg" src="../assets/images/coach-german.jpg" alt="" /></div>
+        <div class="sm-order-title">
+          <small id="smOfferType">FULL COURSE</small>
+          <h2 id="smOfferName">The Full Schafer Method</h2>
+        </div>
+        <div class="sm-badges">
+          <span class="sm-tag sm-tag-accent">1 YEAR ACCESS</span>
+          <span class="sm-tag sm-tag-outline">15 MODULES</span>
+        </div>
+        <div class="sm-lines">
+          <div class="sm-line"><span>Subtotal</span><strong id="smSubtotal">€289</strong></div>
+          <div class="sm-line"><span>Discount</span><strong id="smDiscount">€0</strong></div>
+          <div class="sm-line"><span>Tax</span><strong>Included</strong></div>
+        </div>
+        <div class="sm-coupon">
+          <input type="text" placeholder="Coupon code" />
+          <button type="button">Apply</button>
+        </div>
+        <label class="sm-bump">
+          <input type="checkbox" />
+          <span><strong>Add private video review · €49</strong><span>Upload one point and receive a short technical review from the coaching team.</span></span>
+        </label>
+        <div class="sm-total"><span>Total due today</span><strong id="smTotal">€289</strong></div>
+        <button class="sm-btn" type="button">
+          <span class="sm-btn-pill">Complete Purchase</span>
+          <span class="sm-btn-circle"><svg width="12" height="12" viewBox="0 0 12.394 12.394" fill="currentColor"><path d="M 1.044 12.394 L 0 11.35 L 9.84 1.5 L 0.894 1.5 L 0.894 0 L 12.394 0 L 12.394 11.5 L 10.894 11.5 L 10.894 2.554 L 1.044 12.394 Z"/></svg></span>
+        </button>
+        <div class="sm-note">After purchase, your member account is created and the course is unlocked in your library.</div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="sm-footer">
+    <div class="sm-footer-bottom">
+      <span class="sm-footer-copy">© 2026 The Schafer Method. All rights reserved.</span>
+      <a href="store.html" class="sm-back">Back to Store</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+const offers = {
+  "full-method": { type: "FULL COURSE", name: "The Full Schafer Method", subtotal: "€289", total: "€289", img: "../assets/images/coach-german.jpg" },
+  "annual-rewards": { type: "SUBSCRIPTION", name: "Annual with rewards", subtotal: "€159", total: "€159", img: "../assets/images/coach-action.jpg" },
+  "monthly-rewards": { type: "SUBSCRIPTION", name: "Monthly with rewards", subtotal: "€25", total: "€25", img: "../assets/images/coach-action.jpg" },
+  "annual-lessons": { type: "SUBSCRIPTION", name: "Annual without rewards", subtotal: "€99", total: "€99", img: "../assets/images/coach-german.jpg" },
+  "monthly-lessons": { type: "SUBSCRIPTION", name: "Monthly without rewards", subtotal: "€12", total: "€12", img: "../assets/images/coach-action.jpg" },
+  "modules": { type: "MODULE BUNDLE", name: "Selected Modules", subtotal: "Calculated", total: "Calculated", img: "../assets/images/module.png" },
+  "free-module": { type: "FREE PREVIEW", name: "Free Training Module", subtotal: "€0", total: "€0", img: "../assets/images/review-player.png" },
+};
+
+const params = new URLSearchParams(window.location.search);
+const offer = offers[params.get("offer")] || offers["full-method"];
+document.getElementById("smOfferType").textContent = offer.type;
+document.getElementById("smOfferName").textContent = offer.name;
+document.getElementById("smSubtotal").textContent = offer.subtotal;
+document.getElementById("smTotal").textContent = offer.total;
+document.getElementById("smOfferImg").src = offer.img;
+</script>
+</body>
+</html>
