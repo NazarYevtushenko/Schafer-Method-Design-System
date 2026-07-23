@@ -1,0 +1,671 @@
+{
+  "current": {
+    "sections": {
+      "1744906803654": {
+        "name": "Checkout",
+        "type": "offer_embedded_checkout",
+        "blocks": {
+          "1746107473790": {
+            "id": "1746107473790",
+            "name": "Text",
+            "type": "text",
+            "hidden": "false",
+            "hideable": true,
+            "settings": {
+              "text": "<h2>Lesson 1</h2>",
+              "delay": "0",
+              "width": "8",
+              "new_tab": "",
+              "use_btn": false,
+              "btn_size": "",
+              "btn_text": "Call To Action",
+              "drop_cap": false,
+              "duration": "0",
+              "btn_style": "",
+              "btn_width": "",
+              "cap_color": "",
+              "box_shadow": "",
+              "btn_action": "",
+              "make_block": false,
+              "make_flush": false,
+              "text_align": "left",
+              "border_type": "",
+              "border_color": "",
+              "border_width": "4",
+              "reveal_event": "",
+              "reveal_units": "seconds",
+              "border_radius": "4",
+              "margin_mobile": {
+                "top": "0",
+                "left": "0",
+                "right": "0",
+                "bottom": "0"
+              },
+              "reveal_offset": "",
+              "animation_type": "none",
+              "btn_text_color": "",
+              "cta_popup_edit": "",
+              "cta_popup_text": "Enter your text here.",
+              "hide_on_mobile": false,
+              "margin_desktop": {
+                "top": "0",
+                "left": "0",
+                "right": "0",
+                "bottom": "0"
+              },
+              "padding_mobile": {
+                "top": "0",
+                "left": "0",
+                "right": "0",
+                "bottom": "0"
+              },
+              "hide_on_desktop": false,
+              "padding_desktop": {
+                "top": "0",
+                "left": "0",
+                "right": "0",
+                "bottom": "0"
+              },
+              "background_color": "",
+              "btn_border_radius": "",
+              "mobile_text_align": "left",
+              "animation_direction": "none",
+              "btn_background_color": "",
+              "cta_popup_text_align": "left",
+              "cta_popup_text_color": "",
+              "cta_popup_background_color": ""
+            },
+            "deletable": true,
+            "sectionId": "1744906803654",
+            "schemaName": "Text",
+            "sectionType": "offer_embedded_checkout",
+            "duplicatable": true
+          },
+          "1783766477712": {
+            "type": "video",
+            "name": "Video",
+            "hidden": "false",
+            "deletable": true,
+            "duplicatable": true,
+            "hideable": true,
+            "sectionId": "1744906803654",
+            "settings": {
+              "width": "10",
+              "video": "",
+              "image": "",
+              "video_color": "",
+              "controls_on_load": false,
+              "auto_play": false,
+              "loop": false,
+              "play_button": true,
+              "full_screen": false,
+              "small_play_button": true,
+              "playbar": false,
+              "video_settings": false,
+              "background_color": "",
+              "border_type": "",
+              "border_width": "4",
+              "border_color": "",
+              "border_radius": "4",
+              "box_shadow": "",
+              "hide_on_desktop": false,
+              "padding_desktop": {
+                "top": "0",
+                "right": "0",
+                "bottom": "0",
+                "left": "0"
+              },
+              "margin_desktop": {
+                "top": "0",
+                "right": "0",
+                "bottom": "0",
+                "left": "0"
+              },
+              "make_flush": false,
+              "make_block": false,
+              "hide_on_mobile": false,
+              "padding_mobile": {
+                "top": "0",
+                "right": "0",
+                "bottom": "0",
+                "left": "0"
+              },
+              "margin_mobile": {
+                "top": "0",
+                "right": "0",
+                "bottom": "0",
+                "left": "0"
+              },
+              "animation_type": "none",
+              "animation_direction": "none",
+              "delay": "0",
+              "duration": "0",
+              "reveal_event": "",
+              "reveal_offset": "",
+              "reveal_units": "seconds"
+            },
+            "id": "1783766477712"
+          }
+        },
+        "hidden": "false",
+        "hideable": false,
+        "settings": {
+          "bg_type": "none",
+          "bg_position": "center",
+          "background_fixed": false,
+          "checkout_block_btn_color": "#dfff29",
+          "checkout_block_box_shadow": "none",
+          "checkout_block_border_type": "none",
+          "checkout_block_border_color": "#dfff29",
+          "checkout_block_border_width": "0",
+          "checkout_block_column_width": "5",
+          "inject_footer_tracking_code": true,
+          "inject_header_tracking_code": true,
+          "checkout_block_border_radius": "0",
+          "sync_checkout_block_to_offer": true,
+          "checkout_block_standalone_width": "8",
+          "checkout_block_btn_border_radius": "50",
+          "show_checkout_block_first_on_mobile": true,
+          "show_checkout_block_right_on_desktop": false,
+          "show_checkout_block_btn_text_override": false,
+          "show_checkout_block_price_text_override": false,
+          "background_color": "#13141a"
+        },
+        "block_order": [
+          "1783766477712",
+          "1746107473790"
+        ],
+        "saveable": false,
+        "blank": null
+      },
+      "1782748744016": {
+        "name": "Course Outline",
+        "type": "section",
+        "hidden": "false",
+        "hideable": true,
+        "saveable": true,
+        "settings": {
+          "bg_type": "none",
+          "bg_position": "center",
+          "background_fixed": false,
+          "hide_on_desktop": false,
+          "vertical": "center",
+          "horizontal": "center",
+          "equal_height": false,
+          "hide_on_mobile": false,
+          "reveal_units": "seconds"
+        },
+        "blocks": {},
+        "block_order": [],
+        "blank": null
+      },
+      "footer": {
+        "name": "Footer",
+        "type": "footer",
+        "blocks": {
+          "1602193175296": {
+            "id": "1602193175296",
+            "name": "Link List",
+            "type": "link_list",
+            "hidden": "false",
+            "hideable": true,
+            "settings": {
+              "menu": "main-menu",
+              "new_tab": true,
+              "vertical": "row",
+              "text_align": "left",
+              "mobile_text_align": "left"
+            },
+            "deletable": true,
+            "sectionId": "footer",
+            "schemaName": "Link List",
+            "sectionType": "footer",
+            "duplicatable": true
+          }
+        },
+        "hidden": "false",
+        "hideable": true,
+        "settings": {
+          "text_color": "",
+          "hide_on_mobile": true,
+          "hide_on_desktop": true,
+          "vertical_layout": false,
+          "background_color": "#fff",
+          "font_size_mobile": "16px",
+          "font_size_desktop": "18px",
+          "copyright_text_color": "",
+          "powered_by_text_color": ""
+        },
+        "block_order": [
+          "1602193175296"
+        ]
+      },
+      "header": {
+        "name": "Header",
+        "type": "header",
+        "blocks": {
+          "1555988487706": {
+            "id": "1555988487706",
+            "name": "User Menu",
+            "type": "user",
+            "hidden": "false",
+            "hideable": true,
+            "settings": {
+              "stretch": false,
+              "alignment": "left",
+              "text_color": "#595959",
+              "language_login": "Log In",
+              "language_logout": "Log Out",
+              "background_color": "#FFFFFF",
+              "language_library": "My Library",
+              "language_settings": "Settings",
+              "user_dropdown_menu_alignment": "left"
+            },
+            "deletable": true,
+            "sectionId": "header",
+            "schemaName": "User Menu",
+            "sectionType": "header",
+            "duplicatable": true
+          },
+          "1555988491313": {
+            "id": "1555988491313",
+            "name": "Menu",
+            "type": "menu",
+            "hidden": "false",
+            "hideable": true,
+            "settings": {
+              "menu": "main-menu",
+              "new_tab": false,
+              "stretch": true,
+              "alignment": "right"
+            },
+            "deletable": true,
+            "sectionId": "header",
+            "schemaName": "Menu",
+            "sectionType": "header",
+            "duplicatable": true
+          },
+          "1555988494486": {
+            "id": "1555988494486",
+            "name": "Logo",
+            "type": "logo",
+            "hidden": "false",
+            "hideable": true,
+            "settings": {
+              "logo": "",
+              "stretch": false,
+              "alignment": "left",
+              "image_alt": "Header Logo",
+              "logo_text": "Encore",
+              "logo_type": "image",
+              "logo_width": "50",
+              "logo_text_color": ""
+            },
+            "deletable": true,
+            "sectionId": "header",
+            "schemaName": "Logo",
+            "sectionType": "header",
+            "duplicatable": true
+          },
+          "1602256221872": {
+            "id": "1602256221872",
+            "name": "Menu",
+            "type": "menu",
+            "hidden": "false",
+            "hideable": true,
+            "settings": {
+              "menu": "about-menu",
+              "new_tab": false,
+              "stretch": false,
+              "alignment": "right"
+            },
+            "deletable": true,
+            "sectionId": "header",
+            "schemaName": "Menu",
+            "sectionType": "header",
+            "duplicatable": true
+          }
+        },
+        "hidden": "false",
+        "hideable": true,
+        "settings": {
+          "cart": false,
+          "sticky": false,
+          "position": "static",
+          "horizontal": "left",
+          "text_color": "",
+          "hide_on_mobile": true,
+          "close_on_scroll": true,
+          "hamburger_color": "",
+          "hide_on_desktop": true,
+          "background_color": "",
+          "font_size_mobile": "16px",
+          "font_size_desktop": "18px",
+          "sticky_text_color": "",
+          "sticky_hamburger_color": "",
+          "sticky_background_color": "",
+          "mobile_menu_text_alignment": "left"
+        },
+        "block_order": [
+          "1555988494486",
+          "1555988491313",
+          "1602256221872",
+          "1555988487706"
+        ]
+      },
+      "exit_pop": {
+        "name": "Exit Popup",
+        "type": "exit_pop",
+        "blocks": {
+          "1585757552293": {
+            "type": "image",
+            "settings": {
+              "image": "",
+              "width": "12",
+              "new_tab": "false",
+              "image_alt": "",
+              "box_shadow": "none",
+              "img_action": "",
+              "make_block": "false",
+              "make_flush": "false",
+              "border_type": "none",
+              "image_first": "false",
+              "image_width": "",
+              "border_color": "",
+              "border_width": "4",
+              "overlay_text": "Click Here for More Details",
+              "border_radius": "4",
+              "margin_mobile": {
+                "top": "",
+                "left": "",
+                "right": "",
+                "bottom": ""
+              },
+              "enable_overlay": "false",
+              "hide_on_mobile": "false",
+              "margin_desktop": {
+                "top": "",
+                "left": "",
+                "right": "",
+                "bottom": ""
+              },
+              "padding_mobile": {
+                "top": "",
+                "left": "",
+                "right": "",
+                "bottom": ""
+              },
+              "hide_on_desktop": "false",
+              "padding_desktop": {
+                "top": "",
+                "left": "",
+                "right": "",
+                "bottom": ""
+              },
+              "background_color": "",
+              "image_align_mobile": "flex-start",
+              "overlay_text_color": "",
+              "image_align_desktop": "flex-start",
+              "always_show_on_mobile": "false",
+              "overlay_background_color": "#fff"
+            }
+          },
+          "1585757555485": {
+            "type": "form",
+            "settings": {
+              "form": "",
+              "text": "<h4>Join Our Free Trial</h4>\r\n<p>Get started today before this once in a lifetime opportunity expires.</p>",
+              "width": "12",
+              "inline": "false",
+              "btn_text": "Submit",
+              "thank_you": "",
+              "box_shadow": "none",
+              "make_block": "false",
+              "make_flush": "false",
+              "text_align": "center",
+              "border_type": "none",
+              "input_label": "placeholder",
+              "border_color": "",
+              "border_width": "4",
+              "border_radius": "4",
+              "margin_mobile": {
+                "top": "",
+                "left": "",
+                "right": "",
+                "bottom": ""
+              },
+              "btn_text_color": "",
+              "hide_on_mobile": "false",
+              "margin_desktop": {
+                "top": "",
+                "left": "",
+                "right": "",
+                "bottom": ""
+              },
+              "padding_mobile": {
+                "top": "",
+                "left": "",
+                "right": "",
+                "bottom": ""
+              },
+              "disclaimer_text": "",
+              "hide_on_desktop": "false",
+              "padding_desktop": {
+                "top": "",
+                "left": "",
+                "right": "",
+                "bottom": ""
+              },
+              "background_color": "",
+              "btn_border_radius": "",
+              "mobile_text_align": "center",
+              "btn_background_color": "",
+              "disclaimer_text_color": "#888"
+            }
+          }
+        },
+        "hidden": "false",
+        "settings": {
+          "vertical": "start",
+          "frequency": "0",
+          "horizontal": "left",
+          "make_flush": "false",
+          "modal_edit": "false",
+          "enable_modal": "false",
+          "popup_reveal": "0",
+          "background_color": ""
+        },
+        "block_order": [
+          "1585757552293",
+          "1585757555485"
+        ]
+      },
+      "two_step": {
+        "name": "Two Step Optin",
+        "type": "two_step",
+        "blocks": {
+          "1585757540189": {
+            "type": "image",
+            "settings": {
+              "image": "",
+              "width": "12",
+              "new_tab": "false",
+              "image_alt": "",
+              "box_shadow": "none",
+              "img_action": "",
+              "make_block": "false",
+              "make_flush": "false",
+              "border_type": "none",
+              "image_first": "false",
+              "image_width": "",
+              "border_color": "",
+              "border_width": "4",
+              "overlay_text": "Click Here for More Details",
+              "border_radius": "4",
+              "margin_mobile": {
+                "top": "",
+                "left": "",
+                "right": "",
+                "bottom": ""
+              },
+              "enable_overlay": "false",
+              "hide_on_mobile": "false",
+              "margin_desktop": {
+                "top": "",
+                "left": "",
+                "right": "",
+                "bottom": ""
+              },
+              "padding_mobile": {
+                "top": "",
+                "left": "",
+                "right": "",
+                "bottom": ""
+              },
+              "hide_on_desktop": "false",
+              "padding_desktop": {
+                "top": "",
+                "left": "",
+                "right": "",
+                "bottom": ""
+              },
+              "background_color": "",
+              "image_align_mobile": "flex-start",
+              "overlay_text_color": "",
+              "image_align_desktop": "flex-start",
+              "always_show_on_mobile": "false",
+              "overlay_background_color": "#fff"
+            }
+          },
+          "1585757543890": {
+            "type": "form",
+            "settings": {
+              "form": "",
+              "text": "<h4>Join Our Free Trial</h4>\r\n<p>Get started today before this once in a lifetime opportunity expires.</p>",
+              "width": "12",
+              "inline": "false",
+              "btn_text": "Submit",
+              "thank_you": "",
+              "box_shadow": "none",
+              "make_block": "false",
+              "make_flush": "false",
+              "text_align": "center",
+              "border_type": "none",
+              "input_label": "placeholder",
+              "border_color": "",
+              "border_width": "4",
+              "border_radius": "4",
+              "margin_mobile": {
+                "top": "",
+                "left": "",
+                "right": "",
+                "bottom": ""
+              },
+              "btn_text_color": "",
+              "hide_on_mobile": "false",
+              "margin_desktop": {
+                "top": "",
+                "left": "",
+                "right": "",
+                "bottom": ""
+              },
+              "padding_mobile": {
+                "top": "",
+                "left": "",
+                "right": "",
+                "bottom": ""
+              },
+              "disclaimer_text": "",
+              "hide_on_desktop": "false",
+              "padding_desktop": {
+                "top": "",
+                "left": "",
+                "right": "",
+                "bottom": ""
+              },
+              "background_color": "",
+              "btn_border_radius": "",
+              "mobile_text_align": "center",
+              "btn_background_color": "",
+              "disclaimer_text_color": "#888"
+            }
+          }
+        },
+        "hidden": "false",
+        "settings": {
+          "vertical": "start",
+          "horizontal": "left",
+          "make_flush": "false",
+          "two_step_edit": "false",
+          "background_color": ""
+        },
+        "block_order": [
+          "1585757540189",
+          "1585757543890"
+        ]
+      }
+    },
+    "content_for_index": [
+      "",
+      "1744906803654",
+      "1782748744016"
+    ],
+    "favicon": "",
+    "color_primary": "",
+    "font_family_body": "",
+    "font_weight_body": "400",
+    "line_height_body": "1.6",
+    "font_family_heading": "",
+    "font_weight_heading": "700",
+    "line_height_heading": "1.2",
+    "color_body": "#ffffff",
+    "color_heading": "#ffffff",
+    "font_size_h1_desktop": "48px",
+    "font_size_h2_desktop": "36px",
+    "font_size_h3_desktop": "30px",
+    "font_size_h4_desktop": "24px",
+    "font_size_h5_desktop": "20px",
+    "font_size_h6_desktop": "16px",
+    "font_size_body_desktop": "18px",
+    "font_size_h1_mobile": "36px",
+    "font_size_h2_mobile": "30px",
+    "font_size_h3_mobile": "24px",
+    "font_size_h4_mobile": "20px",
+    "font_size_h5_mobile": "18px",
+    "font_size_h6_mobile": "16px",
+    "font_size_body_mobile": "16px",
+    "error_message_text_color": "#ffffff",
+    "error_message_background_color": "#ff0000",
+    "show_guides": true,
+    "show_grid": false,
+    "css": "",
+    "js": "",
+    "btn_background_color": "#dfff29",
+    "btn_text_color": "#13141a",
+    "btn_width": "auto",
+    "btn_style": "solid",
+    "btn_size": "large",
+    "btn_border_radius": "50",
+    "color_body_secondary": "rgba(255,255,255,0.55)",
+    "color_placeholder": "rgba(255,255,255,0.3)",
+    "background_color": "#13141a",
+    "use_background_image": false,
+    "background_image": "",
+    "brand": {
+      "primary_color": "#dfff29",
+      "accent_color": "#dfff29",
+      "logo": "https://kajabi-storefronts-production.kajabi-cdn.com/kajabi-storefronts-production/file-uploads/sites/2148861288/images/0e1087-8844-3fe3-c640-b585cbcc6da3_GERMAN_SCHAFER_logo_horizontal_2-26.png",
+      "favicon": "https://kajabi-storefronts-production.kajabi-cdn.com/kajabi-storefronts-production/file-uploads/sites/2148861288/images/2b0d7e3-1f0-e416-b2ca-228a5e7238_0e1087-8844-3fe3-c640-b585cbcc6da3_GERMAN_SCHAFER_logo_horizontal_2-26.png",
+      "font_family_heading": "Fira Sans",
+      "font_family_body": "Open Sans",
+      "social": {
+        "facebook": null,
+        "instagram": "https://www.instagram.com/schafer.method/",
+        "x": null,
+        "youtube": null,
+        "linkedin": null,
+        "tiktok": null
+      }
+    }
+  }
+}

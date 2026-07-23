@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -354,9 +354,9 @@ img { display: block; }
           <small id="smOfferType">FULL COURSE</small>
           <h2 id="smOfferName">The Full Schafer Method</h2>
         </div>
-        <div class="sm-badges">
-          <span class="sm-tag sm-tag-accent">1 YEAR ACCESS</span>
-          <span class="sm-tag sm-tag-outline">15 MODULES</span>
+        <div class="sm-badges" id="smBadges">
+          <span class="sm-tag sm-tag-accent" id="smBadgeAccess">1 YEAR ACCESS</span>
+          <span class="sm-tag sm-tag-outline" id="smBadgeModules">15 MODULES</span>
         </div>
         <div class="sm-lines">
           <div class="sm-line"><span>Subtotal</span><strong id="smSubtotal">€289</strong></div>
@@ -367,9 +367,12 @@ img { display: block; }
           <input type="text" placeholder="Coupon code" />
           <button type="button">Apply</button>
         </div>
-        <label class="sm-bump">
-          <input type="checkbox" />
-          <span><strong>Add private video review · €49</strong><span>Upload one point and receive a short technical review from the coaching team.</span></span>
+        <label class="sm-bump" id="smBumpBox" style="display:none">
+          <input type="checkbox" id="smBumpCheck" />
+          <span>
+            <strong id="smBumpTitle"></strong>
+            <span id="smBumpDesc"></span>
+          </span>
         </label>
         <div class="sm-total"><span>Total due today</span><strong id="smTotal">€289</strong></div>
         <button class="sm-btn" type="button">
@@ -390,23 +393,86 @@ img { display: block; }
 </div>
 
 <script>
-const offers = {
-  "full-method": { type: "FULL COURSE", name: "The Full Schafer Method", subtotal: "€289", total: "€289", img: "../assets/images/coach-german.jpg" },
-  "annual-rewards": { type: "SUBSCRIPTION", name: "Annual with rewards", subtotal: "€159", total: "€159", img: "../assets/images/coach-action.jpg" },
-  "monthly-rewards": { type: "SUBSCRIPTION", name: "Monthly with rewards", subtotal: "€25", total: "€25", img: "../assets/images/coach-action.jpg" },
-  "annual-lessons": { type: "SUBSCRIPTION", name: "Annual without rewards", subtotal: "€99", total: "€99", img: "../assets/images/coach-german.jpg" },
-  "monthly-lessons": { type: "SUBSCRIPTION", name: "Monthly without rewards", subtotal: "€12", total: "€12", img: "../assets/images/coach-action.jpg" },
-  "modules": { type: "MODULE BUNDLE", name: "Selected Modules", subtotal: "Calculated", total: "Calculated", img: "../assets/images/module.png" },
-  "free-module": { type: "FREE PREVIEW", name: "Free Training Module", subtotal: "€0", total: "€0", img: "../assets/images/review-player.png" },
+const SM_MODULES = [
+  { id: 1,  name: 'Game Day Ready',                            price: 29, tier: 't1' },
+  { id: 2,  name: 'Grip: The Foundation of Every Shot',       price: 29, tier: 't1' },
+  { id: 3,  name: 'Flat Forehand: Built to Last',             price: 29, tier: 't1' },
+  { id: 4,  name: 'Flat Backhand: Solid Under Pressure',      price: 29, tier: 't1' },
+  { id: 5,  name: 'Serve & Return: Start Every Point Strong', price: 29, tier: 't1' },
+  { id: 6,  name: 'Back Wall: Turn Defence Into Attack',      price: 29, tier: 't1' },
+  { id: 7,  name: 'Lob: The Shot That Resets Everything',     price: 29, tier: 't1' },
+  { id: 8,  name: 'Volley: Own the Net',                      price: 39, tier: 't2' },
+  { id: 9,  name: 'Slice: Your Secret Weapon',                price: 39, tier: 't2' },
+  { id: 10, name: 'Side Wall: Read It, Use It',               price: 39, tier: 't2' },
+  { id: 11, name: 'Bandeja: Stay in Every Point',             price: 39, tier: 't2' },
+  { id: 12, name: 'Smash: Finish With Authority',             price: 39, tier: 't2' },
+  { id: 13, name: 'Attack Tactics: Play Smarter, Win More',   price: 39, tier: 't2' },
+  { id: 14, name: "Vibora: The Shot Your Opponent Can't Read",price: 49, tier: 't3' },
+  { id: 15, name: 'Kick Smash: Smash Out of Reach',           price: 49, tier: 't3' },
+  { id: 16, name: 'Bajada: Attack From the Back',             price: 49, tier: 't3' },
+  { id: 17, name: 'Rulo: The Overhead That Deceives',         price: 49, tier: 't3' },
+  { id: 18, name: 'Gancho: Recovery Into Attack',             price: 49, tier: 't3' },
+  { id: 19, name: 'Chiquita: Low, Fast, Lethal',              price: 49, tier: 't3' },
+];
+const SM_PACKAGES = {
+  t1: { name: 'Starter Package', price: 99,  variantC: 70,  modules: 8,  img: 'https://dev.schafermethod.online/wp-content/uploads/2026/06/module1.webp' },
+  t2: { name: 'Classic Package', price: 199, variantC: 160, modules: 14, img: 'https://dev.schafermethod.online/wp-content/uploads/2026/06/module2.webp' },
+  t3: { name: 'Elite Package',   price: 299, variantC: 250, modules: 20, img: 'https://dev.schafermethod.online/wp-content/uploads/2026/06/module3.webp' },
+};
+const DIRECT_OFFERS = {
+  'starter':         { type: 'STARTER PACKAGE', name: 'Schafer Method: Starter', price: 99,  modules: '8 MODULES',  img: 'https://dev.schafermethod.online/wp-content/uploads/2026/06/module1.webp' },
+  'classic':         { type: 'CLASSIC PACKAGE', name: 'Schafer Method: Classic', price: 199, modules: '14 MODULES', img: 'https://dev.schafermethod.online/wp-content/uploads/2026/06/module2.webp' },
+  'elite':           { type: 'ELITE PACKAGE',   name: 'Schafer Method: Elite',   price: 299, modules: '20 MODULES', img: 'https://dev.schafermethod.online/wp-content/uploads/2026/06/module3.webp' },
+  'starter-upgrade': { type: 'PACKAGE UPGRADE', name: 'Upgrade to Starter',      price: 70,  modules: '8 MODULES',  img: 'https://dev.schafermethod.online/wp-content/uploads/2026/06/module1.webp' },
+  'classic-upgrade': { type: 'PACKAGE UPGRADE', name: 'Upgrade to Classic',      price: 160, modules: '14 MODULES', img: 'https://dev.schafermethod.online/wp-content/uploads/2026/06/module2.webp' },
+  'elite-upgrade':   { type: 'PACKAGE UPGRADE', name: 'Upgrade to Elite',        price: 250, modules: '20 MODULES', img: 'https://dev.schafermethod.online/wp-content/uploads/2026/06/module3.webp' },
+  'modules':         { type: 'MODULE BUNDLE',   name: 'Selected Modules',        price: null, modules: null,        img: 'https://dev.schafermethod.online/wp-content/uploads/2026/06/module1.webp' },
 };
 
-const params = new URLSearchParams(window.location.search);
-const offer = offers[params.get("offer")] || offers["full-method"];
-document.getElementById("smOfferType").textContent = offer.type;
-document.getElementById("smOfferName").textContent = offer.name;
-document.getElementById("smSubtotal").textContent = offer.subtotal;
-document.getElementById("smTotal").textContent = offer.total;
-document.getElementById("smOfferImg").src = offer.img;
+const params   = new URLSearchParams(window.location.search);
+const moduleId = parseInt(params.get('module'));
+const tierKey  = params.get('tier');
+const offerKey = params.get('offer');
+var basePrice  = 0;
+var bumpPrice  = 0;
+
+function setOrder(type, name, price, modulesLabel, img) {
+  document.getElementById('smOfferType').textContent = type;
+  document.getElementById('smOfferName').textContent = name;
+  document.getElementById('smSubtotal').textContent  = price != null ? '€' + price : '—';
+  document.getElementById('smDiscount').textContent  = '€0';
+  document.getElementById('smTotal').textContent     = price != null ? '€' + price : '—';
+  document.getElementById('smOfferImg').src          = img;
+  if (modulesLabel) document.getElementById('smBadgeModules').textContent = modulesLabel;
+}
+
+if (moduleId && tierKey && SM_PACKAGES[tierKey]) {
+  var mod = SM_MODULES.find(function(m) { return m.id === moduleId; });
+  var pkg = SM_PACKAGES[tierKey];
+  if (mod) {
+    basePrice = mod.price;
+    bumpPrice = pkg.variantC - mod.price;
+    setOrder('INDIVIDUAL MODULE', mod.name, basePrice, tierKey.toUpperCase() + ' MODULE', pkg.img);
+    document.getElementById('smBadgeAccess').textContent = '1 YEAR ACCESS';
+    document.getElementById('smBumpTitle').textContent =
+      '⚡ Upgrade to ' + pkg.name + ' — add €' + bumpPrice + ' and get all ' + pkg.modules + ' modules';
+    document.getElementById('smBumpDesc').textContent =
+      'Your €' + basePrice + ' is credited. Pay only the difference — €' + bumpPrice + ' more for ' + pkg.modules + ' modules total instead of just one.';
+    document.getElementById('smBumpBox').style.display = '';
+    document.getElementById('smBumpCheck').addEventListener('change', function() {
+      var total = this.checked ? basePrice + bumpPrice : basePrice;
+      document.getElementById('smTotal').textContent = '€' + total;
+    });
+  }
+} else if (offerKey && DIRECT_OFFERS[offerKey]) {
+  var o = DIRECT_OFFERS[offerKey];
+  setOrder(o.type, o.name, o.price, o.modules, o.img);
+  document.getElementById('smBadgeAccess').textContent = '1 YEAR ACCESS';
+  document.getElementById('smBumpBox').style.display = 'none';
+} else {
+  setOrder('ELITE PACKAGE', 'Schafer Method: Elite', 299, '20 MODULES', 'https://dev.schafermethod.online/wp-content/uploads/2026/06/module3.webp');
+  document.getElementById('smBumpBox').style.display = 'none';
+}
 </script>
 </body>
 </html>

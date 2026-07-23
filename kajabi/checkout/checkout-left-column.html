@@ -1,0 +1,357 @@
+<!--
+  ================================================================
+  SCHAFER METHOD — Checkout Left Column Block
+  ================================================================
+  Вставить в Kajabi Page Builder:
+  Checkout Page → Edit → Section "Checkout" → Add Block → Custom Code
+  Ширину блока выставить: 12 (займёт всю левую колонку)
+  ================================================================
+-->
+
+<style>
+.sm-co {
+  --navy:     rgb(19, 29, 42);
+  --navy-d:   rgb(15, 23, 34);
+  --ball:     rgb(223, 255, 41);
+  --w16:      rgba(255,255,255,.16);
+  --w40:      rgba(255,255,255,.4);
+  --font:     "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 8px 0 40px;
+}
+
+/* ── Eyebrow ── */
+.sm-co-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 11px; font-weight: 700; letter-spacing: .36em;
+  color: var(--ball); text-transform: uppercase;
+}
+.sm-co-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--ball); flex-shrink: 0;
+}
+
+/* ── Headline ── */
+.sm-co-headline {
+  font-size: 52px; font-weight: 900; font-style: italic;
+  line-height: .94; letter-spacing: .01em; color: #fff;
+  margin: 0;
+}
+.sm-co-headline span { color: var(--ball); }
+
+/* ── Sub ── */
+.sm-co-sub {
+  font-size: 15px; line-height: 1.55; color: rgba(255,255,255,.72);
+  max-width: 480px; margin: 0;
+}
+
+/* ── What you get ── */
+.sm-co-section-lbl {
+  font-size: 10px; font-weight: 700; letter-spacing: .3em;
+  color: rgba(255,255,255,.4); text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.sm-co-feats {
+  display: flex; flex-direction: column; gap: 10px;
+  list-style: none; margin: 0; padding: 0;
+}
+.sm-co-feat {
+  display: flex; align-items: flex-start; gap: 12px;
+  font-size: 15px; color: rgba(255,255,255,.9); line-height: 1.35;
+}
+.sm-co-feat-icon {
+  width: 20px; height: 20px; border-radius: 50%;
+  background: var(--ball); color: var(--navy);
+  display: inline-flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 1px;
+}
+.sm-co-feat-icon svg { display: block; }
+.sm-co-feat strong { color: #fff; font-weight: 700; }
+.sm-co-feat span   { color: rgba(255,255,255,.65); font-size: 13px; display: block; }
+
+/* ── Divider ── */
+.sm-co-div {
+  height: 1px; background: var(--w16); border: none;
+  margin: 0;
+}
+
+/* ── Coach card ── */
+.sm-co-coach {
+  display: flex; align-items: center; gap: 18px;
+  padding: 18px 20px; border-radius: 14px;
+  background: rgba(255,255,255,.05);
+  border: 1px solid var(--w16);
+}
+.sm-co-coach-img {
+  width: 64px; height: 64px; border-radius: 50%;
+  object-fit: cover; flex-shrink: 0;
+  border: 2px solid rgba(255,255,255,.2);
+}
+.sm-co-coach-body { display: flex; flex-direction: column; gap: 4px; }
+.sm-co-coach-quote {
+  font-size: 14px; line-height: 1.45; color: rgba(255,255,255,.82);
+  font-style: italic;
+}
+.sm-co-coach-name {
+  font-size: 12px; font-weight: 700; letter-spacing: .06em;
+  color: var(--ball);
+}
+
+/* ── Guarantee ── */
+.sm-co-guarantee {
+  display: flex; align-items: center; gap: 16px;
+  padding: 16px 20px; border-radius: 14px;
+  background: rgba(223,255,41,.07);
+  border: 1px solid rgba(223,255,41,.22);
+}
+.sm-co-guarantee-icon {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--ball); color: var(--navy);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.sm-co-guarantee-title {
+  font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 3px;
+}
+.sm-co-guarantee-sub {
+  font-size: 13px; line-height: 1.4; color: rgba(255,255,255,.6);
+}
+
+/* ── FAQ ── */
+.sm-co-faq { display: flex; flex-direction: column; gap: 0; }
+.sm-co-faq-item {
+  border-bottom: 1px solid var(--w16);
+}
+.sm-co-faq-item:first-child { border-top: 1px solid var(--w16); }
+.sm-co-faq-btn {
+  width: 100%; display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; padding: 16px 0; background: none; border: none; cursor: pointer;
+  font-family: var(--font); font-size: 14px; font-weight: 600;
+  color: rgba(255,255,255,.9); text-align: left;
+}
+.sm-co-faq-btn:hover { color: #fff; }
+.sm-co-faq-chevron {
+  flex-shrink: 0; transition: transform .22s ease;
+  color: rgba(255,255,255,.4);
+}
+.sm-co-faq-item.open .sm-co-faq-chevron { transform: rotate(180deg); color: var(--ball); }
+.sm-co-faq-answer {
+  font-size: 13px; line-height: 1.55; color: rgba(255,255,255,.62);
+  max-height: 0; overflow: hidden;
+  transition: max-height .28s ease, padding .22s ease;
+  padding: 0 0 0;
+}
+.sm-co-faq-item.open .sm-co-faq-answer {
+  max-height: 200px;
+  padding: 0 0 16px;
+}
+
+/* ── Trust row ── */
+.sm-co-trust {
+  display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+}
+.sm-co-trust-item {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 12px; color: rgba(255,255,255,.48); font-weight: 600;
+  letter-spacing: .03em;
+}
+.sm-co-trust-item svg { color: rgba(255,255,255,.3); flex-shrink: 0; }
+
+@media (max-width: 680px) {
+  .sm-co-headline { font-size: 36px; }
+}
+</style>
+
+<div class="sm-co">
+
+  <!-- Eyebrow + Headline -->
+  <div>
+    <div class="sm-co-eyebrow">
+      <span class="sm-co-dot"></span>
+      You're one step away
+    </div>
+    <h2 class="sm-co-headline" style="margin-top:14px;">
+      Complete access to<br><span>The Schafer Method</span>
+    </h2>
+    <p class="sm-co-sub" style="margin-top:14px;">
+      20 shot-specific modules taught by German Schäfer. One payment, one year of access — starting today.
+    </p>
+  </div>
+
+  <hr class="sm-co-div" />
+
+  <!-- What you get -->
+  <div>
+    <div class="sm-co-section-lbl">What's included</div>
+    <ul class="sm-co-feats">
+      <li class="sm-co-feat">
+        <span class="sm-co-feat-icon">
+          <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
+            <path d="M1 4l2.5 2.5L9 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <div>
+          <strong>20 modules across all 3 tiers</strong>
+          <span>Foundation → Mastery → Higher Mastery shots</span>
+        </div>
+      </li>
+      <li class="sm-co-feat">
+        <span class="sm-co-feat-icon">
+          <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
+            <path d="M1 4l2.5 2.5L9 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <div>
+          <strong>1 year full access</strong>
+          <span>All modules unlocked in your Kajabi library immediately</span>
+        </div>
+      </li>
+      <li class="sm-co-feat">
+        <span class="sm-co-feat-icon">
+          <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
+            <path d="M1 4l2.5 2.5L9 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <div>
+          <strong>Module credit fully applied</strong>
+          <span>Already bought individual modules? The price counts toward this package</span>
+        </div>
+      </li>
+      <li class="sm-co-feat">
+        <span class="sm-co-feat-icon">
+          <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
+            <path d="M1 4l2.5 2.5L9 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <div>
+          <strong>Instant access</strong>
+          <span>Your account is created and the course is live the moment you pay</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <hr class="sm-co-div" />
+
+  <!-- Coach -->
+  <div class="sm-co-coach">
+    <img
+      class="sm-co-coach-img"
+      src="https://dev.schafermethod.online/wp-content/uploads/2026/06/module1.webp"
+      alt="German Schäfer"
+    />
+    <div class="sm-co-coach-body">
+      <p class="sm-co-coach-quote">
+        "Every shot I teach has a reason. Learn it once, own it for life."
+      </p>
+      <span class="sm-co-coach-name">— German Schäfer, Head Coach</span>
+    </div>
+  </div>
+
+  <!-- Guarantee -->
+  <div class="sm-co-guarantee">
+    <div class="sm-co-guarantee-icon">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5Zm-1 14-4-4 1.4-1.4 2.6 2.6 5.6-5.6L18 9Z"/>
+      </svg>
+    </div>
+    <div>
+      <div class="sm-co-guarantee-title">14-day money-back guarantee</div>
+      <div class="sm-co-guarantee-sub">Not happy? Email us within 14 days — full refund, no questions asked.</div>
+    </div>
+  </div>
+
+  <hr class="sm-co-div" />
+
+  <!-- FAQ -->
+  <div>
+    <div class="sm-co-section-lbl">Frequently asked</div>
+    <div class="sm-co-faq" id="smCoFaq">
+
+      <div class="sm-co-faq-item">
+        <button class="sm-co-faq-btn" onclick="smCoToggle(this)">
+          Can I upgrade from a lower package later?
+          <svg class="sm-co-chevron sm-co-faq-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="sm-co-faq-answer">
+          Yes — any module or package purchase is credited toward an upgrade. You only pay the difference. Contact us after purchasing and we'll apply your credit.
+        </div>
+      </div>
+
+      <div class="sm-co-faq-item">
+        <button class="sm-co-faq-btn" onclick="smCoToggle(this)">
+          How do I access the content?
+          <svg class="sm-co-chevron sm-co-faq-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="sm-co-faq-answer">
+          Immediately after payment, your Kajabi member account is created and all purchased modules are unlocked. You'll receive a confirmation email with a login link.
+        </div>
+      </div>
+
+      <div class="sm-co-faq-item">
+        <button class="sm-co-faq-btn" onclick="smCoToggle(this)">
+          What level do I need to be to start?
+          <svg class="sm-co-chevron sm-co-faq-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="sm-co-faq-answer">
+          The Starter tier starts from the very basics — grip, serve, fundamental shots. If you already play regularly, the Classic and Elite tiers build directly on that foundation.
+        </div>
+      </div>
+
+      <div class="sm-co-faq-item">
+        <button class="sm-co-faq-btn" onclick="smCoToggle(this)">
+          Is there a subscription or recurring charge?
+          <svg class="sm-co-chevron sm-co-faq-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="sm-co-faq-answer">
+          No. This is a one-time payment that gives you 1 year of access. No recurring charges, no hidden fees.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Trust row -->
+  <div class="sm-co-trust">
+    <div class="sm-co-trust-item">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5Z"/></svg>
+      SSL Secured
+    </div>
+    <div class="sm-co-trust-item">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+      Stripe Payments
+    </div>
+    <div class="sm-co-trust-item">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 6v6l4 2"/></svg>
+      Instant Access
+    </div>
+    <div class="sm-co-trust-item">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      14-day Guarantee
+    </div>
+  </div>
+
+</div>
+
+<script>
+function smCoToggle(btn) {
+  var item = btn.closest('.sm-co-faq-item');
+  var isOpen = item.classList.contains('open');
+  document.querySelectorAll('.sm-co-faq-item.open').forEach(function(el) {
+    el.classList.remove('open');
+  });
+  if (!isOpen) item.classList.add('open');
+}
+</script>

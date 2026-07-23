@@ -1,0 +1,24 @@
+@import "store-custom";
+@import "modules-custom";
+
+#section-header .header__block--menu .link-list__link::after {
+  transform: scaleX(0);
+}
+
+#section-header .header__block--menu .link-list__link:hover::after {
+  transform: scaleX(1);
+}
+
+body:has(#section-1784729052659)
+  #section-header
+  .header__block--menu
+  .link-list__link:first-child::after {
+  transform: scaleX(1);
+}
+
+body:has(#section-1784820844031)
+  #section-header
+  .header__block--menu
+  .link-list__link:last-child::after {
+  transform: scaleX(1);
+}

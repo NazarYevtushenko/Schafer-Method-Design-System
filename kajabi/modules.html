@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -481,6 +481,107 @@ img { display: block; }
   .sm-upsell-credit { display: none; }
 }
 
+/* ── Tier group premium treatments ──────────────────── */
+.sm-tier-group-hd {
+  position: relative; overflow: hidden;
+}
+.sm-tier-group-hd::before {
+  content: ''; position: absolute;
+  right: 0; top: 0; bottom: 0; width: 50%;
+  background-size: cover; background-position: center;
+  opacity: 0;
+  -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,.18) 0%, transparent 100%);
+  mask-image: linear-gradient(to left, rgba(0,0,0,.18) 0%, transparent 100%);
+  transition: opacity .3s;
+}
+.t1 .sm-tier-group-hd::before { background-image: url('https://dev.schafermethod.online/wp-content/uploads/2026/06/cta_bg1.webp'); opacity: 1; }
+.t2 .sm-tier-group-hd::before { background-image: url('https://dev.schafermethod.online/wp-content/uploads/2026/06/premium_bg.webp'); opacity: 1; }
+.t3 .sm-tier-group-hd::before { background-image: url('https://dev.schafermethod.online/wp-content/uploads/2026/06/faq_bg.webp'); opacity: 1; }
+
+
+/* T3 Elite: full brightness + premium border glow */
+@keyframes eliteHdGlow {
+  0%,100% { box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.45), 0 20px 56px rgba(0,0,0,.5), 0 0 40px rgba(255,255,255,.04); }
+  50%      { box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.75), 0 24px 64px rgba(0,0,0,.6), 0 0 60px rgba(255,255,255,.08); }
+}
+.t3 .sm-tier-group-hd {
+  background: radial-gradient(ellipse 80% 60% at 80% 50%, rgba(255,255,255,.06) 0%, transparent 70%), var(--navy-deep);
+  animation: eliteHdGlow 3.8s ease-in-out infinite;
+  box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.45);
+}
+.t3 .sm-tier-group-hd::after {
+  content: ''; position: absolute; top: 0; left: 10%; right: 10%; height: 1.5px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.85) 50%, transparent);
+  border-radius: 2px;
+}
+.t3 .sm-tier-group-hd h4 { font-size: 40px; color: #fff; }
+.t3 .sm-tier-group-pkg {
+  background: rgba(255,255,255,.07);
+  border-color: rgba(255,255,255,.3);
+}
+.t3 .sm-tier-group-pkg-price { font-size: 44px; }
+.t3 .sm-tier-group-pkg-save { color: var(--ball); font-size: 13px; }
+
+/* T3 module rows: more prominent */
+.t3 .sm-list .sm-card {
+  background: linear-gradient(90deg, rgba(255,255,255,.04) 0%, transparent 100%), var(--navy-deep);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.2);
+}
+.t3 .sm-list .sm-card:hover {
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.4);
+  background: linear-gradient(90deg, rgba(255,255,255,.07) 0%, transparent 100%), var(--navy-deep);
+}
+
+/* Tier left-border accents on rows */
+.t1 .sm-list .sm-card { border-left: 2px solid rgba(255,255,255,.14); }
+.t2 .sm-list .sm-card { border-left: 2px solid rgba(223,255,41,.25); }
+.t3 .sm-list .sm-card { border-left: 2px solid rgba(255,255,255,.5); }
+.t3 .sm-list .sm-card.in-cart { border-left-color: var(--ball); }
+
+/* ── Compact Module List ───────────────────────────── */
+.sm-list { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.sm-list .sm-card { flex-direction: row; align-items: center; padding: 13px 16px; border-radius: 10px; gap: 12px; }
+.sm-list .sm-card .sm-card-img { display: none; }
+.sm-mod-thumb {
+  width: 68px; height: 52px; border-radius: 10px;
+  object-fit: cover; flex-shrink: 0;
+  opacity: .8; transition: opacity .18s, transform .18s;
+}
+.sm-list .sm-card:hover .sm-mod-thumb { opacity: 1; transform: scale(1.04); }
+.sm-list .sm-card.in-cart .sm-mod-thumb {
+  box-shadow: 0 0 0 2px var(--ball);
+}
+.sm-list .sm-card .sm-card-badge {
+  position: static; display: none; min-width: 22px; height: 22px; padding: 0 5px;
+  border-radius: 100px; background: var(--ball); color: var(--navy);
+  align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0;
+}
+.sm-list .sm-card .sm-card-badge.show { display: inline-flex; }
+.sm-mod-name { flex: 1; font-size: 15px; font-weight: 600; color: rgba(255,255,255,.9); line-height: 1.25; }
+.sm-mod-price { font-size: 15px; font-weight: 700; font-style: italic; color: rgba(255,255,255,.35); flex-shrink: 0; min-width: 34px; text-align: right; }
+.t3 .sm-mod-price { color: rgba(255,255,255,.55); }
+.sm-list .sm-card.in-cart .sm-mod-price { color: var(--ball); }
+.sm-list .sm-card.in-cart .sm-mod-addbtn { box-shadow: 0 0 0 3px rgba(223,255,41,.3); }
+.sm-mod-addbtn {
+  width: 32px; height: 32px; border-radius: 50%; background: var(--ball); color: var(--navy);
+  border: none; cursor: pointer; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font); transition: filter .15s, transform .12s;
+}
+.sm-mod-addbtn:hover { filter: brightness(1.08); }
+.sm-mod-addbtn:active { transform: scale(.92); }
+.sm-mod-buybtn {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: transparent; border: 1.5px solid var(--white-40);
+  color: rgba(255,255,255,.65); flex-shrink: 0; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font); transition: border-color .15s, color .15s, background .15s;
+}
+.sm-mod-buybtn:hover { border-color: #fff; color: #fff; background: var(--white-16); }
+.sm-mod-buybtn:active { transform: scale(.92); }
+.sm-list .sm-stepper { gap: 6px; }
+@media (max-width: 860px) { .sm-list { grid-template-columns: 1fr; } }
+
 /* ── Mobile Nav ───────────────────────────── */
 .sm-nav-right { display: flex; align-items: center; gap: 10px; }
 .sm-hamburger {
@@ -572,15 +673,6 @@ img { display: block; }
   </div>
 </nav>
 
-<!-- ═══════════════════ HERO ═══════════════════ -->
-<section class="sm-hero">
-  <div class="sm-hero-bg" id="smHeroBg" style="background-image:url('https://dev.schafermethod.online/wp-content/uploads/2026/06/header.webp')"></div>
-  <div class="sm-hero-content">
-    <div class="sm-eyebrow"><span class="sm-dot"></span>THE COACHING VAULT</div>
-    <h1>The Store</h1>
-    <p>Buy modules individually, or stack them up. The more of the method you take, the more you save — bundle pricing is built right into your cart.</p>
-  </div>
-</section>
 
 
 <!-- ═══════════════════ PRODUCTS ═══════════════════ -->
@@ -591,7 +683,7 @@ img { display: block; }
   </div>
 
   <!-- ── TIER 1 — STARTER ── -->
-  <div class="sm-tier-group">
+  <div class="sm-tier-group t1">
     <div class="sm-tier-group-hd">
       <div class="sm-tier-group-hd-left">
         <span class="sm-tag sm-tag-glass">STARTER TIER · €29 / MODULE</span>
@@ -605,82 +697,25 @@ img { display: block; }
           <div class="sm-tier-group-pkg-orig">€203 if bought separately</div>
           <div class="sm-tier-group-pkg-save">YOU SAVE €104</div>
         </div>
-        <a href="checkout.html?offer=starter" class="sm-btn sm-btn-accent sm-btn-lg">
+        <a href="https://padel.schafermethod.online/offers/cmeQAeza" class="sm-btn sm-btn-accent sm-btn-lg">
           <span class="sm-btn-pill">Get All 8 Modules</span>
           <span class="sm-btn-circle"><svg width="12" height="12" viewBox="0 0 12.394 12.394" fill="currentColor"><path d="M 1.044 12.394 L 0 11.35 L 9.84 1.5 L 0.894 1.5 L 0.894 0 L 12.394 0 L 12.394 11.5 L 10.894 11.5 L 10.894 2.554 L 1.044 12.394 Z"/></svg></span>
         </a>
       </div>
     </div>
-    <div class="sm-grid">
-
-      <div class="sm-card" data-id="1" data-tier="t1">
-        <div class="sm-card-img"><img src="https://dev.schafermethod.online/wp-content/uploads/2026/06/module1.webp" alt="Game Day Ready" /><div class="sm-card-scrim"></div><div class="sm-card-logo"><a href="#" class="sm-logo"><img class="sm-logo-img" src="../assets/logo/GERMAN SCHAFER_logo horizontal 2-26 white.png" alt="Schafer Method" /></a></div><span class="sm-card-badge" id="smBadge1">1</span></div>
-        <div class="sm-card-body"><h3>Game Day Ready</h3><p>Warm up, move right, and step onto the court with the physical and mental edge that separates winners.</p>
-          <div class="sm-card-footer"><span class="sm-card-price">€29</span>
-            <button class="sm-btn sm-btn-accent" id="smAddBtn1" onclick="smAdd(1)"><span class="sm-btn-pill">Add to cart</span><span class="sm-btn-circle"><svg width="12" height="12" viewBox="0 0 12.394 12.394" fill="currentColor"><path d="M 1.044 12.394 L 0 11.35 L 9.84 1.5 L 0.894 1.5 L 0.894 0 L 12.394 0 L 12.394 11.5 L 10.894 11.5 L 10.894 2.554 L 1.044 12.394 Z"/></svg></span></button>
-            <div class="sm-stepper" id="smStepper1"><button class="sm-icb" style="width:36px;height:36px;background:var(--white-16);border:1px solid var(--white-40);" onclick="smRemove(1)"><svg width="14" height="2" viewBox="0 0 13 1.5" fill="#fff"><path d="M 0 0 L 13 0 L 13 1.5 L 0 1.5 Z"/></svg></button><span class="sm-stepper-qty" id="smQty1">0</span><button class="sm-icb" style="width:36px;height:36px;background:var(--ball);" onclick="smAdd(1)"><svg width="14" height="14" viewBox="0 0 13 13" fill="rgb(19,29,42)"><path d="M 5.75 13 L 5.75 7.25 L 0 7.25 L 0 5.75 L 5.75 5.75 L 5.75 0 L 7.25 0 L 7.25 5.75 L 13 5.75 L 13 7.25 L 7.25 7.25 L 7.25 13 Z"/></svg></button></div>
-          </div></div>
-      </div>
-
-      <div class="sm-card" data-id="2" data-tier="t1">
-        <div class="sm-card-img"><img src="https://dev.schafermethod.online/wp-content/uploads/2026/06/module2.webp" alt="Grip" /><div class="sm-card-scrim"></div><div class="sm-card-logo"><a href="#" class="sm-logo"><img class="sm-logo-img" src="../assets/logo/GERMAN SCHAFER_logo horizontal 2-26 white.png" alt="Schafer Method" /></a></div><span class="sm-card-badge" id="smBadge2">1</span></div>
-        <div class="sm-card-body"><h3>Grip: The Foundation of Every Shot</h3><p>How you hold the racket changes every shot. Master the grips used at the top of the game.</p>
-          <div class="sm-card-footer"><span class="sm-card-price">€29</span>
-            <button class="sm-btn sm-btn-accent" id="smAddBtn2" onclick="smAdd(2)"><span class="sm-btn-pill">Add to cart</span><span class="sm-btn-circle"><svg width="12" height="12" viewBox="0 0 12.394 12.394" fill="currentColor"><path d="M 1.044 12.394 L 0 11.35 L 9.84 1.5 L 0.894 1.5 L 0.894 0 L 12.394 0 L 12.394 11.5 L 10.894 11.5 L 10.894 2.554 L 1.044 12.394 Z"/></svg></span></button>
-            <div class="sm-stepper" id="smStepper2"><button class="sm-icb" style="width:36px;height:36px;background:var(--white-16);border:1px solid var(--white-40);" onclick="smRemove(2)"><svg width="14" height="2" viewBox="0 0 13 1.5" fill="#fff"><path d="M 0 0 L 13 0 L 13 1.5 L 0 1.5 Z"/></svg></button><span class="sm-stepper-qty" id="smQty2">0</span><button class="sm-icb" style="width:36px;height:36px;background:var(--ball);" onclick="smAdd(2)"><svg width="14" height="14" viewBox="0 0 13 13" fill="rgb(19,29,42)"><path d="M 5.75 13 L 5.75 7.25 L 0 7.25 L 0 5.75 L 5.75 5.75 L 5.75 0 L 7.25 0 L 7.25 5.75 L 13 5.75 L 13 7.25 L 7.25 7.25 L 7.25 13 Z"/></svg></button></div>
-          </div></div>
-      </div>
-
-      <div class="sm-card" data-id="3" data-tier="t1">
-        <div class="sm-card-img"><img src="https://dev.schafermethod.online/wp-content/uploads/2026/06/module3.webp" alt="Flat Forehand" /><div class="sm-card-scrim"></div><div class="sm-card-logo"><a href="#" class="sm-logo"><img class="sm-logo-img" src="../assets/logo/GERMAN SCHAFER_logo horizontal 2-26 white.png" alt="Schafer Method" /></a></div><span class="sm-card-badge" id="smBadge3">1</span></div>
-        <div class="sm-card-body"><h3>Flat Forehand: Built to Last</h3><p>Develop a reliable forehand drive that holds up under match pressure on any surface.</p>
-          <div class="sm-card-footer"><span class="sm-card-price">€29</span>
-            <button class="sm-btn sm-btn-accent" id="smAddBtn3" onclick="smAdd(3)"><span class="sm-btn-pill">Add to cart</span><span class="sm-btn-circle"><svg width="12" height="12" viewBox="0 0 12.394 12.394" fill="currentColor"><path d="M 1.044 12.394 L 0 11.35 L 9.84 1.5 L 0.894 1.5 L 0.894 0 L 12.394 0 L 12.394 11.5 L 10.894 11.5 L 10.894 2.554 L 1.044 12.394 Z"/></svg></span></button>
-            <div class="sm-stepper" id="smStepper3"><button class="sm-icb" style="width:36px;height:36px;background:var(--white-16);border:1px solid var(--white-40);" onclick="smRemove(3)"><svg width="14" height="2" viewBox="0 0 13 1.5" fill="#fff"><path d="M 0 0 L 13 0 L 13 1.5 L 0 1.5 Z"/></svg></button><span class="sm-stepper-qty" id="smQty3">0</span><button class="sm-icb" style="width:36px;height:36px;background:var(--ball);" onclick="smAdd(3)"><svg width="14" height="14" viewBox="0 0 13 13" fill="rgb(19,29,42)"><path d="M 5.75 13 L 5.75 7.25 L 0 7.25 L 0 5.75 L 5.75 5.75 L 5.75 0 L 7.25 0 L 7.25 5.75 L 13 5.75 L 13 7.25 L 7.25 7.25 L 7.25 13 Z"/></svg></button></div>
-          </div></div>
-      </div>
-
-      <div class="sm-card" data-id="4" data-tier="t1">
-        <div class="sm-card-img"><img src="https://dev.schafermethod.online/wp-content/uploads/2026/06/module1.webp" alt="Flat Backhand" /><div class="sm-card-scrim"></div><div class="sm-card-logo"><a href="#" class="sm-logo"><img class="sm-logo-img" src="../assets/logo/GERMAN SCHAFER_logo horizontal 2-26 white.png" alt="Schafer Method" /></a></div><span class="sm-card-badge" id="smBadge4">1</span></div>
-        <div class="sm-card-body"><h3>Flat Backhand: Solid Under Pressure</h3><p>Eliminate your weak side. A technically sound backhand that stands firm when it matters most.</p>
-          <div class="sm-card-footer"><span class="sm-card-price">€29</span>
-            <button class="sm-btn sm-btn-accent" id="smAddBtn4" onclick="smAdd(4)"><span class="sm-btn-pill">Add to cart</span><span class="sm-btn-circle"><svg width="12" height="12" viewBox="0 0 12.394 12.394" fill="currentColor"><path d="M 1.044 12.394 L 0 11.35 L 9.84 1.5 L 0.894 1.5 L 0.894 0 L 12.394 0 L 12.394 11.5 L 10.894 11.5 L 10.894 2.554 L 1.044 12.394 Z"/></svg></span></button>
-            <div class="sm-stepper" id="smStepper4"><button class="sm-icb" style="width:36px;height:36px;background:var(--white-16);border:1px solid var(--white-40);" onclick="smRemove(4)"><svg width="14" height="2" viewBox="0 0 13 1.5" fill="#fff"><path d="M 0 0 L 13 0 L 13 1.5 L 0 1.5 Z"/></svg></button><span class="sm-stepper-qty" id="smQty4">0</span><button class="sm-icb" style="width:36px;height:36px;background:var(--ball);" onclick="smAdd(4)"><svg width="14" height="14" viewBox="0 0 13 13" fill="rgb(19,29,42)"><path d="M 5.75 13 L 5.75 7.25 L 0 7.25 L 0 5.75 L 5.75 5.75 L 5.75 0 L 7.25 0 L 7.25 5.75 L 13 5.75 L 13 7.25 L 7.25 7.25 L 7.25 13 Z"/></svg></button></div>
-          </div></div>
-      </div>
-
-      <div class="sm-card" data-id="5" data-tier="t1">
-        <div class="sm-card-img"><img src="https://dev.schafermethod.online/wp-content/uploads/2026/06/module2.webp" alt="Serve and Return" /><div class="sm-card-scrim"></div><div class="sm-card-logo"><a href="#" class="sm-logo"><img class="sm-logo-img" src="../assets/logo/GERMAN SCHAFER_logo horizontal 2-26 white.png" alt="Schafer Method" /></a></div><span class="sm-card-badge" id="smBadge5">1</span></div>
-        <div class="sm-card-body"><h3>Serve &amp; Return: Start Every Point Strong</h3><p>Control every point from the very first shot. The serve and return mechanics that dictate rallies.</p>
-          <div class="sm-card-footer"><span class="sm-card-price">€29</span>
-            <button class="sm-btn sm-btn-accent" id="smAddBtn5" onclick="smAdd(5)"><span class="sm-btn-pill">Add to cart</span><span class="sm-btn-circle"><svg width="12" height="12" viewBox="0 0 12.394 12.394" fill="currentColor"><path d="M 1.044 12.394 L 0 11.35 L 9.84 1.5 L 0.894 1.5 L 0.894 0 L 12.394 0 L 12.394 11.5 L 10.894 11.5 L 10.894 2.554 L 1.044 12.394 Z"/></svg></span></button>
-            <div class="sm-stepper" id="smStepper5"><button class="sm-icb" style="width:36px;height:36px;background:var(--white-16);border:1px solid var(--white-40);" onclick="smRemove(5)"><svg width="14" height="2" viewBox="0 0 13 1.5" fill="#fff"><path d="M 0 0 L 13 0 L 13 1.5 L 0 1.5 Z"/></svg></button><span class="sm-stepper-qty" id="smQty5">0</span><button class="sm-icb" style="width:36px;height:36px;background:var(--ball);" onclick="smAdd(5)"><svg width="14" height="14" viewBox="0 0 13 13" fill="rgb(19,29,42)"><path d="M 5.75 13 L 5.75 7.25 L 0 7.25 L 0 5.75 L 5.75 5.75 L 5.75 0 L 7.25 0 L 7.25 5.75 L 13 5.75 L 13 7.25 L 7.25 7.25 L 7.25 13 Z"/></svg></button></div>
-          </div></div>
-      </div>
-
-      <div class="sm-card" data-id="6" data-tier="t1">
-        <div class="sm-card-img"><img src="https://dev.schafermethod.online/wp-content/uploads/2026/06/module3.webp" alt="Back Wall" /><div class="sm-card-scrim"></div><div class="sm-card-logo"><a href="#" class="sm-logo"><img class="sm-logo-img" src="../assets/logo/GERMAN SCHAFER_logo horizontal 2-26 white.png" alt="Schafer Method" /></a></div><span class="sm-card-badge" id="smBadge6">1</span></div>
-        <div class="sm-card-body"><h3>Back Wall: Turn Defence Into Attack</h3><p>Read the bounce, position correctly, and convert back wall rebounds from defence into offensive pressure.</p>
-          <div class="sm-card-footer"><span class="sm-card-price">€29</span>
-            <button class="sm-btn sm-btn-accent" id="smAddBtn6" onclick="smAdd(6)"><span class="sm-btn-pill">Add to cart</span><span class="sm-btn-circle"><svg width="12" height="12" viewBox="0 0 12.394 12.394" fill="currentColor"><path d="M 1.044 12.394 L 0 11.35 L 9.84 1.5 L 0.894 1.5 L 0.894 0 L 12.394 0 L 12.394 11.5 L 10.894 11.5 L 10.894 2.554 L 1.044 12.394 Z"/></svg></span></button>
-            <div class="sm-stepper" id="smStepper6"><button class="sm-icb" style="width:36px;height:36px;background:var(--white-16);border:1px solid var(--white-40);" onclick="smRemove(6)"><svg width="14" height="2" viewBox="0 0 13 1.5" fill="#fff"><path d="M 0 0 L 13 0 L 13 1.5 L 0 1.5 Z"/></svg></button><span class="sm-stepper-qty" id="smQty6">0</span><button class="sm-icb" style="width:36px;height:36px;background:var(--ball);" onclick="smAdd(6)"><svg width="14" height="14" viewBox="0 0 13 13" fill="rgb(19,29,42)"><path d="M 5.75 13 L 5.75 7.25 L 0 7.25 L 0 5.75 L 5.75 5.75 L 5.75 0 L 7.25 0 L 7.25 5.75 L 13 5.75 L 13 7.25 L 7.25 7.25 L 7.25 13 Z"/></svg></button></div>
-          </div></div>
-      </div>
-
-      <div class="sm-card" data-id="7" data-tier="t1">
-        <div class="sm-card-img"><img src="https://dev.schafermethod.online/wp-content/uploads/2026/06/module1.webp" alt="Lob" /><div class="sm-card-scrim"></div><div class="sm-card-logo"><a href="#" class="sm-logo"><img class="sm-logo-img" src="../assets/logo/GERMAN SCHAFER_logo horizontal 2-26 white.png" alt="Schafer Method" /></a></div><span class="sm-card-badge" id="smBadge7">1</span></div>
-        <div class="sm-card-body"><h3>Lob: The Shot That Resets Everything</h3><p>The lob is not a last resort. Learn when and how to use it to reset the point and control the net.</p>
-          <div class="sm-card-footer"><span class="sm-card-price">€29</span>
-            <button class="sm-btn sm-btn-accent" id="smAddBtn7" onclick="smAdd(7)"><span class="sm-btn-pill">Add to cart</span><span class="sm-btn-circle"><svg width="12" height="12" viewBox="0 0 12.394 12.394" fill="currentColor"><path d="M 1.044 12.394 L 0 11.35 L 9.84 1.5 L 0.894 1.5 L 0.894 0 L 12.394 0 L 12.394 11.5 L 10.894 11.5 L 10.894 2.554 L 1.044 12.394 Z"/></svg></span></button>
-            <div class="sm-stepper" id="smStepper7"><button class="sm-icb" style="width:36px;height:36px;background:var(--white-16);border:1px solid var(--white-40);" onclick="smRemove(7)"><svg width="14" height="2" viewBox="0 0 13 1.5" fill="#fff"><path d="M 0 0 L 13 0 L 13 1.5 L 0 1.5 Z"/></svg></button><span class="sm-stepper-qty" id="smQty7">0</span><button class="sm-icb" style="width:36px;height:36px;background:var(--ball);" onclick="smAdd(7)"><svg width="14" height="14" viewBox="0 0 13 13" fill="rgb(19,29,42)"><path d="M 5.75 13 L 5.75 7.25 L 0 7.25 L 0 5.75 L 5.75 5.75 L 5.75 0 L 7.25 0 L 7.25 5.75 L 13 5.75 L 13 7.25 L 7.25 7.25 L 7.25 13 Z"/></svg></button></div>
-          </div></div>
-      </div>
-
+    <div class="sm-list">
+      <div class="sm-card" data-id="1" data-tier="t1"><img src="https://dev.schafermethod.online/wp-content/uploads/2026/06/module1.webp" alt="" class="sm-mod-thumb"><span class="sm-card-badge" id="smBadge1"></span><span class="sm-mod-name">Game Day Ready</span><span class="sm-mod-price">€29</span><button class="sm-mod-buybtn" onclick="smBuyNow(this)" title="Buy now"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor"><path d="M1 6h8.5M6.5 2.5L10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button><button class="sm-mod-addbtn" id="smAddBtn1" onclick="smAdd(1)"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M5 12V7H0V5h5V0h2v5h5v2H7v5z"/></svg></button></div>
+      <div class="sm-card" data-id="2" data-tier="t1"><img src="https://dev.schafermethod.online/wp-content/uploads/2026/06/module2.webp" alt="" class="sm-mod-thumb"><span class="sm-card-badge" id="smBadge2"></span><span class="sm-mod-name">Grip: The Foundation of Every Shot</span><span class="sm-mod-price">€29</span><button class="sm-mod-buybtn" onclick="smBuyNow(this)" title="Buy now"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor"><path d="M1 6h8.5M6.5 2.5L10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button><button class="sm-mod-addbtn" id="smAddBtn2" onclick="smAdd(2)"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M5 12V7H0V5h5V0h2v5h5v2H7v5z"/></svg></button></div>
+      <div class="sm-card" data-id="3" data-tier="t1"><img src="https://dev.schafermethod.online/wp-content/uploads/2026/06/module3.webp" alt="" class="sm-mod-thumb"><span class="sm-card-badge" id="smBadge3"></span><span class="sm-mod-name">Flat Forehand: Built to Last</span><span class="sm-mod-price">€29</span><button class="sm-mod-buybtn" onclick="smBuyNow(this)" title="Buy now"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor"><path d="M1 6h8.5M6.5 2.5L10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button><button class="sm-mod-addbtn" id="smAddBtn3" onclick="smAdd(3)"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M5 12V7H0V5h5V0h2v5h5v2H7v5z"/></svg></button></div>
+      <div class="sm-card" data-id="4" data-tier="t1"><img src="https://dev.schafermethod.online/wp-content/uploads/2026/06/module1.webp" alt="" class="sm-mod-thumb"><span class="sm-card-badge" id="smBadge4"></span><span class="sm-mod-name">Flat Backhand: Solid Under Pressure</span><span class="sm-mod-price">€29</span><button class="sm-mod-buybtn" onclick="smBuyNow(this)" title="Buy now"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor"><path d="M1 6h8.5M6.5 2.5L10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button><button class="sm-mod-addbtn" id="smAddBtn4" onclick="smAdd(4)"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M5 12V7H0V5h5V0h2v5h5v2H7v5z"/></svg></button></div>
+      <div class="sm-card" data-id="5" data-tier="t1"><img src="https://dev.schafermethod.online/wp-content/uploads/2026/06/module2.webp" alt="" class="sm-mod-thumb"><span class="sm-card-badge" id="smBadge5"></span><span class="sm-mod-name">Serve &amp; Return: Start Every Point Strong</span><span class="sm-mod-price">€29</span><button class="sm-mod-buybtn" onclick="smBuyNow(this)" title="Buy now"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor"><path d="M1 6h8.5M6.5 2.5L10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button><button class="sm-mod-addbtn" id="smAddBtn5" onclick="smAdd(5)"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M5 12V7H0V5h5V0h2v5h5v2H7v5z"/></svg></button></div>
+      <div class="sm-card" data-id="6" data-tier="t1"><img src="https://dev.schafermethod.online/wp-content/uploads/2026/06/module3.webp" alt="" class="sm-mod-thumb"><span class="sm-card-badge" id="smBadge6"></span><span class="sm-mod-name">Back Wall: Turn Defence Into Attack</span><span class="sm-mod-price">€29</span><button class="sm-mod-buybtn" onclick="smBuyNow(this)" title="Buy now"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor"><path d="M1 6h8.5M6.5 2.5L10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button><button class="sm-mod-addbtn" id="smAddBtn6" onclick="smAdd(6)"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M5 12V7H0V5h5V0h2v5h5v2H7v5z"/></svg></button></div>
+      <div class="sm-card" data-id="7" data-tier="t1"><img src="https://dev.schafermethod.online/wp-content/uploads/2026/06/module1.webp" alt="" class="sm-mod-thumb"><span class="sm-card-badge" id="smBadge7"></span><span class="sm-mod-name">Lob: The Shot That Resets Everything</span><span class="sm-mod-price">€29</span><button class="sm-mod-buybtn" onclick="smBuyNow(this)" title="Buy now"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor"><path d="M1 6h8.5M6.5 2.5L10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button><button class="sm-mod-addbtn" id="smAddBtn7" onclick="smAdd(7)"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M5 12V7H0V5h5V0h2v5h5v2H7v5z"/></svg></button></div>
     </div>
   </div>
 
   <!-- ── TIER 2 — CLASSIC ── -->
-  <div class="sm-tier-group">
+  <div class="sm-tier-group t2">
     <div class="sm-tier-group-hd">
       <div class="sm-tier-group-hd-left">
         <span class="sm-tag sm-tag-accent">CLASSIC TIER · €39 / MODULE</span>
@@ -694,73 +729,24 @@ img { display: block; }
           <div class="sm-tier-group-pkg-orig">€476 if bought separately</div>
           <div class="sm-tier-group-pkg-save">YOU SAVE €277</div>
         </div>
-        <a href="checkout.html?offer=classic" class="sm-btn sm-btn-accent sm-btn-lg">
+        <a href="https://padel.schafermethod.online/offers/cmeQAeza" class="sm-btn sm-btn-accent sm-btn-lg">
           <span class="sm-btn-pill">Get All 14 Modules</span>
           <span class="sm-btn-circle"><svg width="12" height="12" viewBox="0 0 12.394 12.394" fill="currentColor"><path d="M 1.044 12.394 L 0 11.35 L 9.84 1.5 L 0.894 1.5 L 0.894 0 L 12.394 0 L 12.394 11.5 L 10.894 11.5 L 10.894 2.554 L 1.044 12.394 Z"/></svg></span>
         </a>
       </div>
     </div>
-    <div class="sm-grid">
-
-      <div class="sm-card" data-id="8" data-tier="t2">
-        <div class="sm-card-img"><img src="https://dev.schafermethod.online/wp-content/uploads/2026/06/module2.webp" alt="Volley" /><div class="sm-card-scrim"></div><div class="sm-card-logo"><a href="#" class="sm-logo"><img class="sm-logo-img" src="../assets/logo/GERMAN SCHAFER_logo horizontal 2-26 white.png" alt="Schafer Method" /></a></div><span class="sm-card-badge" id="smBadge8">1</span></div>
-        <div class="sm-card-body"><h3>Volley: Own the Net</h3><p>Position and technique for winning the net. Forehand and backhand volleys that put points away cleanly.</p>
-          <div class="sm-card-footer"><span class="sm-card-price">€39</span>
-            <button class="sm-btn sm-btn-accent" id="smAddBtn8" onclick="smAdd(8)"><span class="sm-btn-pill">Add to cart</span><span class="sm-btn-circle"><svg width="12" height="12" viewBox="0 0 12.394 12.394" fill="currentColor"><path d="M 1.044 12.394 L 0 11.35 L 9.84 1.5 L 0.894 1.5 L 0.894 0 L 12.394 0 L 12.394 11.5 L 10.894 11.5 L 10.894 2.554 L 1.044 12.394 Z"/></svg></span></button>
-            <div class="sm-stepper" id="smStepper8"><button class="sm-icb" style="width:36px;height:36px;background:var(--white-16);border:1px solid var(--white-40);" onclick="smRemove(8)"><svg width="14" height="2" viewBox="0 0 13 1.5" fill="#fff"><path d="M 0 0 L 13 0 L 13 1.5 L 0 1.5 Z"/></svg></button><span class="sm-stepper-qty" id="smQty8">0</span><button class="sm-icb" style="width:36px;height:36px;background:var(--ball);" onclick="smAdd(8)"><svg width="14" height="14" viewBox="0 0 13 13" fill="rgb(19,29,42)"><path d="M 5.75 13 L 5.75 7.25 L 0 7.25 L 0 5.75 L 5.75 5.75 L 5.75 0 L 7.25 0 L 7.25 5.75 L 13 5.75 L 13 7.25 L 7.25 7.25 L 7.25 13 Z"/></svg></button></div>
-          </div></div>
-      </div>
-
-      <div class="sm-card" data-id="9" data-tier="t2">
-        <div class="sm-card-img"><img src="https://dev.schafermethod.online/wp-content/uploads/2026/06/module3.webp" alt="Slice" /><div class="sm-card-scrim"></div><div class="sm-card-logo"><a href="#" class="sm-logo"><img class="sm-logo-img" src="../assets/logo/GERMAN SCHAFER_logo horizontal 2-26 white.png" alt="Schafer Method" /></a></div><span class="sm-card-badge" id="smBadge9">1</span></div>
-        <div class="sm-card-body"><h3>Slice: Your Secret Weapon</h3><p>The slice creates pace changes that disrupt opponents. Learn to use it offensively and defensively.</p>
-          <div class="sm-card-footer"><span class="sm-card-price">€39</span>
-            <button class="sm-btn sm-btn-accent" id="smAddBtn9" onclick="smAdd(9)"><span class="sm-btn-pill">Add to cart</span><span class="sm-btn-circle"><svg width="12" height="12" viewBox="0 0 12.394 12.394" fill="currentColor"><path d="M 1.044 12.394 L 0 11.35 L 9.84 1.5 L 0.894 1.5 L 0.894 0 L 12.394 0 L 12.394 11.5 L 10.894 11.5 L 10.894 2.554 L 1.044 12.394 Z"/></svg></span></button>
-            <div class="sm-stepper" id="smStepper9"><button class="sm-icb" style="width:36px;height:36px;background:var(--white-16);border:1px solid var(--white-40);" onclick="smRemove(9)"><svg width="14" height="2" viewBox="0 0 13 1.5" fill="#fff"><path d="M 0 0 L 13 0 L 13 1.5 L 0 1.5 Z"/></svg></button><span class="sm-stepper-qty" id="smQty9">0</span><button class="sm-icb" style="width:36px;height:36px;background:var(--ball);" onclick="smAdd(9)"><svg width="14" height="14" viewBox="0 0 13 13" fill="rgb(19,29,42)"><path d="M 5.75 13 L 5.75 7.25 L 0 7.25 L 0 5.75 L 5.75 5.75 L 5.75 0 L 7.25 0 L 7.25 5.75 L 13 5.75 L 13 7.25 L 7.25 7.25 L 7.25 13 Z"/></svg></button></div>
-          </div></div>
-      </div>
-
-      <div class="sm-card" data-id="10" data-tier="t2">
-        <div class="sm-card-img"><img src="https://dev.schafermethod.online/wp-content/uploads/2026/06/module1.webp" alt="Side Wall" /><div class="sm-card-scrim"></div><div class="sm-card-logo"><a href="#" class="sm-logo"><img class="sm-logo-img" src="../assets/logo/GERMAN SCHAFER_logo horizontal 2-26 white.png" alt="Schafer Method" /></a></div><span class="sm-card-badge" id="smBadge10">1</span></div>
-        <div class="sm-card-body"><h3>Side Wall: Read It, Use It</h3><p>Navigate the side wall rebounds that define padel. Turn the walls from a hazard into a weapon.</p>
-          <div class="sm-card-footer"><span class="sm-card-price">€39</span>
-            <button class="sm-btn sm-btn-accent" id="smAddBtn10" onclick="smAdd(10)"><span class="sm-btn-pill">Add to cart</span><span class="sm-btn-circle"><svg width="12" height="12" viewBox="0 0 12.394 12.394" fill="currentColor"><path d="M 1.044 12.394 L 0 11.35 L 9.84 1.5 L 0.894 1.5 L 0.894 0 L 12.394 0 L 12.394 11.5 L 10.894 11.5 L 10.894 2.554 L 1.044 12.394 Z"/></svg></span></button>
-            <div class="sm-stepper" id="smStepper10"><button class="sm-icb" style="width:36px;height:36px;background:var(--white-16);border:1px solid var(--white-40);" onclick="smRemove(10)"><svg width="14" height="2" viewBox="0 0 13 1.5" fill="#fff"><path d="M 0 0 L 13 0 L 13 1.5 L 0 1.5 Z"/></svg></button><span class="sm-stepper-qty" id="smQty10">0</span><button class="sm-icb" style="width:36px;height:36px;background:var(--ball);" onclick="smAdd(10)"><svg width="14" height="14" viewBox="0 0 13 13" fill="rgb(19,29,42)"><path d="M 5.75 13 L 5.75 7.25 L 0 7.25 L 0 5.75 L 5.75 5.75 L 5.75 0 L 7.25 0 L 7.25 5.75 L 13 5.75 L 13 7.25 L 7.25 7.25 L 7.25 13 Z"/></svg></button></div>
-          </div></div>
-      </div>
-
-      <div class="sm-card" data-id="11" data-tier="t2">
-        <div class="sm-card-img"><img src="https://dev.schafermethod.online/wp-content/uploads/2026/06/module2.webp" alt="Bandeja" /><div class="sm-card-scrim"></div><div class="sm-card-logo"><a href="#" class="sm-logo"><img class="sm-logo-img" src="../assets/logo/GERMAN SCHAFER_logo horizontal 2-26 white.png" alt="Schafer Method" /></a></div><span class="sm-card-badge" id="smBadge11">1</span></div>
-        <div class="sm-card-body"><h3>Bandeja: Stay in Every Point</h3><p>The bandeja keeps you at the net and in control. Master the shot that sustains offensive pressure.</p>
-          <div class="sm-card-footer"><span class="sm-card-price">€39</span>
-            <button class="sm-btn sm-btn-accent" id="smAddBtn11" onclick="smAdd(11)"><span class="sm-btn-pill">Add to cart</span><span class="sm-btn-circle"><svg width="12" height="12" viewBox="0 0 12.394 12.394" fill="currentColor"><path d="M 1.044 12.394 L 0 11.35 L 9.84 1.5 L 0.894 1.5 L 0.894 0 L 12.394 0 L 12.394 11.5 L 10.894 11.5 L 10.894 2.554 L 1.044 12.394 Z"/></svg></span></button>
-            <div class="sm-stepper" id="smStepper11"><button class="sm-icb" style="width:36px;height:36px;background:var(--white-16);border:1px solid var(--white-40);" onclick="smRemove(11)"><svg width="14" height="2" viewBox="0 0 13 1.5" fill="#fff"><path d="M 0 0 L 13 0 L 13 1.5 L 0 1.5 Z"/></svg></button><span class="sm-stepper-qty" id="smQty11">0</span><button class="sm-icb" style="width:36px;height:36px;background:var(--ball);" onclick="smAdd(11)"><svg width="14" height="14" viewBox="0 0 13 13" fill="rgb(19,29,42)"><path d="M 5.75 13 L 5.75 7.25 L 0 7.25 L 0 5.75 L 5.75 5.75 L 5.75 0 L 7.25 0 L 7.25 5.75 L 13 5.75 L 13 7.25 L 7.25 7.25 L 7.25 13 Z"/></svg></button></div>
-          </div></div>
-      </div>
-
-      <div class="sm-card" data-id="12" data-tier="t2">
-        <div class="sm-card-img"><img src="https://dev.schafermethod.online/wp-content/uploads/2026/06/module3.webp" alt="Smash" /><div class="sm-card-scrim"></div><div class="sm-card-logo"><a href="#" class="sm-logo"><img class="sm-logo-img" src="../assets/logo/GERMAN SCHAFER_logo horizontal 2-26 white.png" alt="Schafer Method" /></a></div><span class="sm-card-badge" id="smBadge12">1</span></div>
-        <div class="sm-card-body"><h3>Smash: Finish With Authority</h3><p>When the opportunity arrives, finish the point. Correct smash technique from every position on court.</p>
-          <div class="sm-card-footer"><span class="sm-card-price">€39</span>
-            <button class="sm-btn sm-btn-accent" id="smAddBtn12" onclick="smAdd(12)"><span class="sm-btn-pill">Add to cart</span><span class="sm-btn-circle"><svg width="12" height="12" viewBox="0 0 12.394 12.394" fill="currentColor"><path d="M 1.044 12.394 L 0 11.35 L 9.84 1.5 L 0.894 1.5 L 0.894 0 L 12.394 0 L 12.394 11.5 L 10.894 11.5 L 10.894 2.554 L 1.044 12.394 Z"/></svg></span></button>
-            <div class="sm-stepper" id="smStepper12"><button class="sm-icb" style="width:36px;height:36px;background:var(--white-16);border:1px solid var(--white-40);" onclick="smRemove(12)"><svg width="14" height="2" viewBox="0 0 13 1.5" fill="#fff"><path d="M 0 0 L 13 0 L 13 1.5 L 0 1.5 Z"/></svg></button><span class="sm-stepper-qty" id="smQty12">0</span><button class="sm-icb" style="width:36px;height:36px;background:var(--ball);" onclick="smAdd(12)"><svg width="14" height="14" viewBox="0 0 13 13" fill="rgb(19,29,42)"><path d="M 5.75 13 L 5.75 7.25 L 0 7.25 L 0 5.75 L 5.75 5.75 L 5.75 0 L 7.25 0 L 7.25 5.75 L 13 5.75 L 13 7.25 L 7.25 7.25 L 7.25 13 Z"/></svg></button></div>
-          </div></div>
-      </div>
-
-      <div class="sm-card" data-id="13" data-tier="t2">
-        <div class="sm-card-img"><img src="https://dev.schafermethod.online/wp-content/uploads/2026/06/module1.webp" alt="Attack Tactics" /><div class="sm-card-scrim"></div><div class="sm-card-logo"><a href="#" class="sm-logo"><img class="sm-logo-img" src="../assets/logo/GERMAN SCHAFER_logo horizontal 2-26 white.png" alt="Schafer Method" /></a></div><span class="sm-card-badge" id="smBadge13">1</span></div>
-        <div class="sm-card-body"><h3>Attack Tactics: Play Smarter, Win More</h3><p>How to construct attack sequences, press opponents, and capitalise on openings as a team.</p>
-          <div class="sm-card-footer"><span class="sm-card-price">€39</span>
-            <button class="sm-btn sm-btn-accent" id="smAddBtn13" onclick="smAdd(13)"><span class="sm-btn-pill">Add to cart</span><span class="sm-btn-circle"><svg width="12" height="12" viewBox="0 0 12.394 12.394" fill="currentColor"><path d="M 1.044 12.394 L 0 11.35 L 9.84 1.5 L 0.894 1.5 L 0.894 0 L 12.394 0 L 12.394 11.5 L 10.894 11.5 L 10.894 2.554 L 1.044 12.394 Z"/></svg></span></button>
-            <div class="sm-stepper" id="smStepper13"><button class="sm-icb" style="width:36px;height:36px;background:var(--white-16);border:1px solid var(--white-40);" onclick="smRemove(13)"><svg width="14" height="2" viewBox="0 0 13 1.5" fill="#fff"><path d="M 0 0 L 13 0 L 13 1.5 L 0 1.5 Z"/></svg></button><span class="sm-stepper-qty" id="smQty13">0</span><button class="sm-icb" style="width:36px;height:36px;background:var(--ball);" onclick="smAdd(13)"><svg width="14" height="14" viewBox="0 0 13 13" fill="rgb(19,29,42)"><path d="M 5.75 13 L 5.75 7.25 L 0 7.25 L 0 5.75 L 5.75 5.75 L 5.75 0 L 7.25 0 L 7.25 5.75 L 13 5.75 L 13 7.25 L 7.25 7.25 L 7.25 13 Z"/></svg></button></div>
-          </div></div>
-      </div>
-
+    <div class="sm-list">
+      <div class="sm-card" data-id="8" data-tier="t2"><img src="https://dev.schafermethod.online/wp-content/uploads/2026/06/module2.webp" alt="" class="sm-mod-thumb"><span class="sm-card-badge" id="smBadge8"></span><span class="sm-mod-name">Volley: Own the Net</span><span class="sm-mod-price">€39</span><button class="sm-mod-buybtn" onclick="smBuyNow(this)" title="Buy now"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor"><path d="M1 6h8.5M6.5 2.5L10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button><button class="sm-mod-addbtn" id="smAddBtn8" onclick="smAdd(8)"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M5 12V7H0V5h5V0h2v5h5v2H7v5z"/></svg></button></div>
+      <div class="sm-card" data-id="9" data-tier="t2"><img src="https://dev.schafermethod.online/wp-content/uploads/2026/06/module3.webp" alt="" class="sm-mod-thumb"><span class="sm-card-badge" id="smBadge9"></span><span class="sm-mod-name">Slice: Your Secret Weapon</span><span class="sm-mod-price">€39</span><button class="sm-mod-buybtn" onclick="smBuyNow(this)" title="Buy now"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor"><path d="M1 6h8.5M6.5 2.5L10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button><button class="sm-mod-addbtn" id="smAddBtn9" onclick="smAdd(9)"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M5 12V7H0V5h5V0h2v5h5v2H7v5z"/></svg></button></div>
+      <div class="sm-card" data-id="10" data-tier="t2"><img src="https://dev.schafermethod.online/wp-content/uploads/2026/06/module1.webp" alt="" class="sm-mod-thumb"><span class="sm-card-badge" id="smBadge10"></span><span class="sm-mod-name">Side Wall: Read It, Use It</span><span class="sm-mod-price">€39</span><button class="sm-mod-buybtn" onclick="smBuyNow(this)" title="Buy now"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor"><path d="M1 6h8.5M6.5 2.5L10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button><button class="sm-mod-addbtn" id="smAddBtn10" onclick="smAdd(10)"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M5 12V7H0V5h5V0h2v5h5v2H7v5z"/></svg></button></div>
+      <div class="sm-card" data-id="11" data-tier="t2"><img src="https://dev.schafermethod.online/wp-content/uploads/2026/06/module2.webp" alt="" class="sm-mod-thumb"><span class="sm-card-badge" id="smBadge11"></span><span class="sm-mod-name">Bandeja: Stay in Every Point</span><span class="sm-mod-price">€39</span><button class="sm-mod-buybtn" onclick="smBuyNow(this)" title="Buy now"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor"><path d="M1 6h8.5M6.5 2.5L10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button><button class="sm-mod-addbtn" id="smAddBtn11" onclick="smAdd(11)"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M5 12V7H0V5h5V0h2v5h5v2H7v5z"/></svg></button></div>
+      <div class="sm-card" data-id="12" data-tier="t2"><img src="https://dev.schafermethod.online/wp-content/uploads/2026/06/module3.webp" alt="" class="sm-mod-thumb"><span class="sm-card-badge" id="smBadge12"></span><span class="sm-mod-name">Smash: Finish With Authority</span><span class="sm-mod-price">€39</span><button class="sm-mod-buybtn" onclick="smBuyNow(this)" title="Buy now"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor"><path d="M1 6h8.5M6.5 2.5L10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button><button class="sm-mod-addbtn" id="smAddBtn12" onclick="smAdd(12)"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M5 12V7H0V5h5V0h2v5h5v2H7v5z"/></svg></button></div>
+      <div class="sm-card" data-id="13" data-tier="t2"><img src="https://dev.schafermethod.online/wp-content/uploads/2026/06/module1.webp" alt="" class="sm-mod-thumb"><span class="sm-card-badge" id="smBadge13"></span><span class="sm-mod-name">Attack Tactics: Play Smarter, Win More</span><span class="sm-mod-price">€39</span><button class="sm-mod-buybtn" onclick="smBuyNow(this)" title="Buy now"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor"><path d="M1 6h8.5M6.5 2.5L10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button><button class="sm-mod-addbtn" id="smAddBtn13" onclick="smAdd(13)"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M5 12V7H0V5h5V0h2v5h5v2H7v5z"/></svg></button></div>
     </div>
   </div>
 
   <!-- ── TIER 3 — ELITE ── -->
-  <div class="sm-tier-group">
+  <div class="sm-tier-group t3">
     <div class="sm-tier-group-hd">
       <div class="sm-tier-group-hd-left">
         <span class="sm-tag sm-tag-outline">ELITE TIER · €49 / MODULE</span>
@@ -774,68 +760,19 @@ img { display: block; }
           <div class="sm-tier-group-pkg-orig">€790 if bought separately</div>
           <div class="sm-tier-group-pkg-save">YOU SAVE €491</div>
         </div>
-        <a href="checkout.html?offer=elite" class="sm-btn sm-btn-light sm-btn-lg">
+        <a href="https://padel.schafermethod.online/offers/cmeQAeza" class="sm-btn sm-btn-light sm-btn-lg">
           <span class="sm-btn-pill">Get All 20 Modules</span>
           <span class="sm-btn-circle"><svg width="12" height="12" viewBox="0 0 12.394 12.394" fill="currentColor"><path d="M 1.044 12.394 L 0 11.35 L 9.84 1.5 L 0.894 1.5 L 0.894 0 L 12.394 0 L 12.394 11.5 L 10.894 11.5 L 10.894 2.554 L 1.044 12.394 Z"/></svg></span>
         </a>
       </div>
     </div>
-    <div class="sm-grid">
-
-      <div class="sm-card" data-id="14" data-tier="t3">
-        <div class="sm-card-img"><img src="https://dev.schafermethod.online/wp-content/uploads/2026/06/module2.webp" alt="Vibora" /><div class="sm-card-scrim"></div><div class="sm-card-logo"><a href="#" class="sm-logo"><img class="sm-logo-img" src="../assets/logo/GERMAN SCHAFER_logo horizontal 2-26 white.png" alt="Schafer Method" /></a></div><span class="sm-card-badge" id="smBadge14">1</span></div>
-        <div class="sm-card-body"><h3>Vibora: The Shot Your Opponent Can't Read</h3><p>The spin and trajectory of the vibora is nearly impossible to defend. Add it to your offensive arsenal.</p>
-          <div class="sm-card-footer"><span class="sm-card-price">€49</span>
-            <button class="sm-btn sm-btn-accent" id="smAddBtn14" onclick="smAdd(14)"><span class="sm-btn-pill">Add to cart</span><span class="sm-btn-circle"><svg width="12" height="12" viewBox="0 0 12.394 12.394" fill="currentColor"><path d="M 1.044 12.394 L 0 11.35 L 9.84 1.5 L 0.894 1.5 L 0.894 0 L 12.394 0 L 12.394 11.5 L 10.894 11.5 L 10.894 2.554 L 1.044 12.394 Z"/></svg></span></button>
-            <div class="sm-stepper" id="smStepper14"><button class="sm-icb" style="width:36px;height:36px;background:var(--white-16);border:1px solid var(--white-40);" onclick="smRemove(14)"><svg width="14" height="2" viewBox="0 0 13 1.5" fill="#fff"><path d="M 0 0 L 13 0 L 13 1.5 L 0 1.5 Z"/></svg></button><span class="sm-stepper-qty" id="smQty14">0</span><button class="sm-icb" style="width:36px;height:36px;background:var(--ball);" onclick="smAdd(14)"><svg width="14" height="14" viewBox="0 0 13 13" fill="rgb(19,29,42)"><path d="M 5.75 13 L 5.75 7.25 L 0 7.25 L 0 5.75 L 5.75 5.75 L 5.75 0 L 7.25 0 L 7.25 5.75 L 13 5.75 L 13 7.25 L 7.25 7.25 L 7.25 13 Z"/></svg></button></div>
-          </div></div>
-      </div>
-
-      <div class="sm-card" data-id="15" data-tier="t3">
-        <div class="sm-card-img"><img src="https://dev.schafermethod.online/wp-content/uploads/2026/06/module3.webp" alt="Kick Smash" /><div class="sm-card-scrim"></div><div class="sm-card-logo"><a href="#" class="sm-logo"><img class="sm-logo-img" src="../assets/logo/GERMAN SCHAFER_logo horizontal 2-26 white.png" alt="Schafer Method" /></a></div><span class="sm-card-badge" id="smBadge15">1</span></div>
-        <div class="sm-card-body"><h3>Kick Smash: Smash Out of Reach</h3><p>The kick smash redirects out of your opponent's reach. A match-winning shot when conditions are right.</p>
-          <div class="sm-card-footer"><span class="sm-card-price">€49</span>
-            <button class="sm-btn sm-btn-accent" id="smAddBtn15" onclick="smAdd(15)"><span class="sm-btn-pill">Add to cart</span><span class="sm-btn-circle"><svg width="12" height="12" viewBox="0 0 12.394 12.394" fill="currentColor"><path d="M 1.044 12.394 L 0 11.35 L 9.84 1.5 L 0.894 1.5 L 0.894 0 L 12.394 0 L 12.394 11.5 L 10.894 11.5 L 10.894 2.554 L 1.044 12.394 Z"/></svg></span></button>
-            <div class="sm-stepper" id="smStepper15"><button class="sm-icb" style="width:36px;height:36px;background:var(--white-16);border:1px solid var(--white-40);" onclick="smRemove(15)"><svg width="14" height="2" viewBox="0 0 13 1.5" fill="#fff"><path d="M 0 0 L 13 0 L 13 1.5 L 0 1.5 Z"/></svg></button><span class="sm-stepper-qty" id="smQty15">0</span><button class="sm-icb" style="width:36px;height:36px;background:var(--ball);" onclick="smAdd(15)"><svg width="14" height="14" viewBox="0 0 13 13" fill="rgb(19,29,42)"><path d="M 5.75 13 L 5.75 7.25 L 0 7.25 L 0 5.75 L 5.75 5.75 L 5.75 0 L 7.25 0 L 7.25 5.75 L 13 5.75 L 13 7.25 L 7.25 7.25 L 7.25 13 Z"/></svg></button></div>
-          </div></div>
-      </div>
-
-      <div class="sm-card" data-id="16" data-tier="t3">
-        <div class="sm-card-img"><img src="https://dev.schafermethod.online/wp-content/uploads/2026/06/module1.webp" alt="Bajada" /><div class="sm-card-scrim"></div><div class="sm-card-logo"><a href="#" class="sm-logo"><img class="sm-logo-img" src="../assets/logo/GERMAN SCHAFER_logo horizontal 2-26 white.png" alt="Schafer Method" /></a></div><span class="sm-card-badge" id="smBadge16">1</span></div>
-        <div class="sm-card-body"><h3>Bajada: Attack From the Back</h3><p>Drive the ball low and fast from the back wall. The bajada turns defence into an instant offensive weapon.</p>
-          <div class="sm-card-footer"><span class="sm-card-price">€49</span>
-            <button class="sm-btn sm-btn-accent" id="smAddBtn16" onclick="smAdd(16)"><span class="sm-btn-pill">Add to cart</span><span class="sm-btn-circle"><svg width="12" height="12" viewBox="0 0 12.394 12.394" fill="currentColor"><path d="M 1.044 12.394 L 0 11.35 L 9.84 1.5 L 0.894 1.5 L 0.894 0 L 12.394 0 L 12.394 11.5 L 10.894 11.5 L 10.894 2.554 L 1.044 12.394 Z"/></svg></span></button>
-            <div class="sm-stepper" id="smStepper16"><button class="sm-icb" style="width:36px;height:36px;background:var(--white-16);border:1px solid var(--white-40);" onclick="smRemove(16)"><svg width="14" height="2" viewBox="0 0 13 1.5" fill="#fff"><path d="M 0 0 L 13 0 L 13 1.5 L 0 1.5 Z"/></svg></button><span class="sm-stepper-qty" id="smQty16">0</span><button class="sm-icb" style="width:36px;height:36px;background:var(--ball);" onclick="smAdd(16)"><svg width="14" height="14" viewBox="0 0 13 13" fill="rgb(19,29,42)"><path d="M 5.75 13 L 5.75 7.25 L 0 7.25 L 0 5.75 L 5.75 5.75 L 5.75 0 L 7.25 0 L 7.25 5.75 L 13 5.75 L 13 7.25 L 7.25 7.25 L 7.25 13 Z"/></svg></button></div>
-          </div></div>
-      </div>
-
-      <div class="sm-card" data-id="17" data-tier="t3">
-        <div class="sm-card-img"><img src="https://dev.schafermethod.online/wp-content/uploads/2026/06/module2.webp" alt="Rulo" /><div class="sm-card-scrim"></div><div class="sm-card-logo"><a href="#" class="sm-logo"><img class="sm-logo-img" src="../assets/logo/GERMAN SCHAFER_logo horizontal 2-26 white.png" alt="Schafer Method" /></a></div><span class="sm-card-badge" id="smBadge17">1</span></div>
-        <div class="sm-card-body"><h3>Rulo: The Overhead That Deceives</h3><p>An overhead designed to confuse. The rulo's unexpected angle creates winners under the most pressure.</p>
-          <div class="sm-card-footer"><span class="sm-card-price">€49</span>
-            <button class="sm-btn sm-btn-accent" id="smAddBtn17" onclick="smAdd(17)"><span class="sm-btn-pill">Add to cart</span><span class="sm-btn-circle"><svg width="12" height="12" viewBox="0 0 12.394 12.394" fill="currentColor"><path d="M 1.044 12.394 L 0 11.35 L 9.84 1.5 L 0.894 1.5 L 0.894 0 L 12.394 0 L 12.394 11.5 L 10.894 11.5 L 10.894 2.554 L 1.044 12.394 Z"/></svg></span></button>
-            <div class="sm-stepper" id="smStepper17"><button class="sm-icb" style="width:36px;height:36px;background:var(--white-16);border:1px solid var(--white-40);" onclick="smRemove(17)"><svg width="14" height="2" viewBox="0 0 13 1.5" fill="#fff"><path d="M 0 0 L 13 0 L 13 1.5 L 0 1.5 Z"/></svg></button><span class="sm-stepper-qty" id="smQty17">0</span><button class="sm-icb" style="width:36px;height:36px;background:var(--ball);" onclick="smAdd(17)"><svg width="14" height="14" viewBox="0 0 13 13" fill="rgb(19,29,42)"><path d="M 5.75 13 L 5.75 7.25 L 0 7.25 L 0 5.75 L 5.75 5.75 L 5.75 0 L 7.25 0 L 7.25 5.75 L 13 5.75 L 13 7.25 L 7.25 7.25 L 7.25 13 Z"/></svg></button></div>
-          </div></div>
-      </div>
-
-      <div class="sm-card" data-id="18" data-tier="t3">
-        <div class="sm-card-img"><img src="https://dev.schafermethod.online/wp-content/uploads/2026/06/module3.webp" alt="Gancho" /><div class="sm-card-scrim"></div><div class="sm-card-logo"><a href="#" class="sm-logo"><img class="sm-logo-img" src="../assets/logo/GERMAN SCHAFER_logo horizontal 2-26 white.png" alt="Schafer Method" /></a></div><span class="sm-card-badge" id="smBadge18">1</span></div>
-        <div class="sm-card-body"><h3>Gancho: Recovery Into Attack</h3><p>When pulled out of position, the gancho keeps you in the point and puts your opponent under immediate pressure.</p>
-          <div class="sm-card-footer"><span class="sm-card-price">€49</span>
-            <button class="sm-btn sm-btn-accent" id="smAddBtn18" onclick="smAdd(18)"><span class="sm-btn-pill">Add to cart</span><span class="sm-btn-circle"><svg width="12" height="12" viewBox="0 0 12.394 12.394" fill="currentColor"><path d="M 1.044 12.394 L 0 11.35 L 9.84 1.5 L 0.894 1.5 L 0.894 0 L 12.394 0 L 12.394 11.5 L 10.894 11.5 L 10.894 2.554 L 1.044 12.394 Z"/></svg></span></button>
-            <div class="sm-stepper" id="smStepper18"><button class="sm-icb" style="width:36px;height:36px;background:var(--white-16);border:1px solid var(--white-40);" onclick="smRemove(18)"><svg width="14" height="2" viewBox="0 0 13 1.5" fill="#fff"><path d="M 0 0 L 13 0 L 13 1.5 L 0 1.5 Z"/></svg></button><span class="sm-stepper-qty" id="smQty18">0</span><button class="sm-icb" style="width:36px;height:36px;background:var(--ball);" onclick="smAdd(18)"><svg width="14" height="14" viewBox="0 0 13 13" fill="rgb(19,29,42)"><path d="M 5.75 13 L 5.75 7.25 L 0 7.25 L 0 5.75 L 5.75 5.75 L 5.75 0 L 7.25 0 L 7.25 5.75 L 13 5.75 L 13 7.25 L 7.25 7.25 L 7.25 13 Z"/></svg></button></div>
-          </div></div>
-      </div>
-
-      <div class="sm-card" data-id="19" data-tier="t3">
-        <div class="sm-card-img"><img src="https://dev.schafermethod.online/wp-content/uploads/2026/06/module1.webp" alt="Chiquita" /><div class="sm-card-scrim"></div><div class="sm-card-logo"><a href="#" class="sm-logo"><img class="sm-logo-img" src="../assets/logo/GERMAN SCHAFER_logo horizontal 2-26 white.png" alt="Schafer Method" /></a></div><span class="sm-card-badge" id="smBadge19">1</span></div>
-        <div class="sm-card-body"><h3>Chiquita: Low, Fast, Lethal</h3><p>A low, dipping ball at the net player's feet. When executed correctly, the chiquita is almost impossible to handle.</p>
-          <div class="sm-card-footer"><span class="sm-card-price">€49</span>
-            <button class="sm-btn sm-btn-accent" id="smAddBtn19" onclick="smAdd(19)"><span class="sm-btn-pill">Add to cart</span><span class="sm-btn-circle"><svg width="12" height="12" viewBox="0 0 12.394 12.394" fill="currentColor"><path d="M 1.044 12.394 L 0 11.35 L 9.84 1.5 L 0.894 1.5 L 0.894 0 L 12.394 0 L 12.394 11.5 L 10.894 11.5 L 10.894 2.554 L 1.044 12.394 Z"/></svg></span></button>
-            <div class="sm-stepper" id="smStepper19"><button class="sm-icb" style="width:36px;height:36px;background:var(--white-16);border:1px solid var(--white-40);" onclick="smRemove(19)"><svg width="14" height="2" viewBox="0 0 13 1.5" fill="#fff"><path d="M 0 0 L 13 0 L 13 1.5 L 0 1.5 Z"/></svg></button><span class="sm-stepper-qty" id="smQty19">0</span><button class="sm-icb" style="width:36px;height:36px;background:var(--ball);" onclick="smAdd(19)"><svg width="14" height="14" viewBox="0 0 13 13" fill="rgb(19,29,42)"><path d="M 5.75 13 L 5.75 7.25 L 0 7.25 L 0 5.75 L 5.75 5.75 L 5.75 0 L 7.25 0 L 7.25 5.75 L 13 5.75 L 13 7.25 L 7.25 7.25 L 7.25 13 Z"/></svg></button></div>
-          </div></div>
-      </div>
-
+    <div class="sm-list">
+      <div class="sm-card" data-id="14" data-tier="t3"><img src="https://dev.schafermethod.online/wp-content/uploads/2026/06/module2.webp" alt="" class="sm-mod-thumb"><span class="sm-card-badge" id="smBadge14"></span><span class="sm-mod-name">Vibora: The Shot Your Opponent Can't Read</span><span class="sm-mod-price">€49</span><button class="sm-mod-buybtn" onclick="smBuyNow(this)" title="Buy now"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor"><path d="M1 6h8.5M6.5 2.5L10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button><button class="sm-mod-addbtn" id="smAddBtn14" onclick="smAdd(14)"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M5 12V7H0V5h5V0h2v5h5v2H7v5z"/></svg></button></div>
+      <div class="sm-card" data-id="15" data-tier="t3"><img src="https://dev.schafermethod.online/wp-content/uploads/2026/06/module3.webp" alt="" class="sm-mod-thumb"><span class="sm-card-badge" id="smBadge15"></span><span class="sm-mod-name">Kick Smash: Smash Out of Reach</span><span class="sm-mod-price">€49</span><button class="sm-mod-buybtn" onclick="smBuyNow(this)" title="Buy now"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor"><path d="M1 6h8.5M6.5 2.5L10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button><button class="sm-mod-addbtn" id="smAddBtn15" onclick="smAdd(15)"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M5 12V7H0V5h5V0h2v5h5v2H7v5z"/></svg></button></div>
+      <div class="sm-card" data-id="16" data-tier="t3"><img src="https://dev.schafermethod.online/wp-content/uploads/2026/06/module1.webp" alt="" class="sm-mod-thumb"><span class="sm-card-badge" id="smBadge16"></span><span class="sm-mod-name">Bajada: Attack From the Back</span><span class="sm-mod-price">€49</span><button class="sm-mod-buybtn" onclick="smBuyNow(this)" title="Buy now"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor"><path d="M1 6h8.5M6.5 2.5L10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button><button class="sm-mod-addbtn" id="smAddBtn16" onclick="smAdd(16)"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M5 12V7H0V5h5V0h2v5h5v2H7v5z"/></svg></button></div>
+      <div class="sm-card" data-id="17" data-tier="t3"><img src="https://dev.schafermethod.online/wp-content/uploads/2026/06/module2.webp" alt="" class="sm-mod-thumb"><span class="sm-card-badge" id="smBadge17"></span><span class="sm-mod-name">Rulo: The Overhead That Deceives</span><span class="sm-mod-price">€49</span><button class="sm-mod-buybtn" onclick="smBuyNow(this)" title="Buy now"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor"><path d="M1 6h8.5M6.5 2.5L10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button><button class="sm-mod-addbtn" id="smAddBtn17" onclick="smAdd(17)"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M5 12V7H0V5h5V0h2v5h5v2H7v5z"/></svg></button></div>
+      <div class="sm-card" data-id="18" data-tier="t3"><img src="https://dev.schafermethod.online/wp-content/uploads/2026/06/module3.webp" alt="" class="sm-mod-thumb"><span class="sm-card-badge" id="smBadge18"></span><span class="sm-mod-name">Gancho: Recovery Into Attack</span><span class="sm-mod-price">€49</span><button class="sm-mod-buybtn" onclick="smBuyNow(this)" title="Buy now"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor"><path d="M1 6h8.5M6.5 2.5L10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button><button class="sm-mod-addbtn" id="smAddBtn18" onclick="smAdd(18)"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M5 12V7H0V5h5V0h2v5h5v2H7v5z"/></svg></button></div>
+      <div class="sm-card" data-id="19" data-tier="t3"><img src="https://dev.schafermethod.online/wp-content/uploads/2026/06/module1.webp" alt="" class="sm-mod-thumb"><span class="sm-card-badge" id="smBadge19"></span><span class="sm-mod-name">Chiquita: Low, Fast, Lethal</span><span class="sm-mod-price">€49</span><button class="sm-mod-buybtn" onclick="smBuyNow(this)" title="Buy now"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor"><path d="M1 6h8.5M6.5 2.5L10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button><button class="sm-mod-addbtn" id="smAddBtn19" onclick="smAdd(19)"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M5 12V7H0V5h5V0h2v5h5v2H7v5z"/></svg></button></div>
     </div>
   </div>
 
@@ -851,7 +788,7 @@ img { display: block; }
       <h2>Watch One Full Module Before You Decide.</h2>
       <p>Step inside The Schafer Method with a complete free lesson. See the coaching pace, the tactical detail, and the way every correction connects directly to stronger match play.</p>
       <div class="sm-preview-actions">
-        <a href="checkout.html?offer=free-module" class="sm-btn sm-btn-accent">
+        <a href="https://padel.schafermethod.online/offers/cmeQAeza" class="sm-btn sm-btn-accent">
           <span class="sm-btn-pill">Watch Free Module</span>
           <span class="sm-btn-circle"><svg width="12" height="12" viewBox="0 0 12.394 12.394" fill="currentColor"><path d="M 1.044 12.394 L 0 11.35 L 9.84 1.5 L 0.894 1.5 L 0.894 0 L 12.394 0 L 12.394 11.5 L 10.894 11.5 L 10.894 2.554 L 1.044 12.394 Z"/></svg></span>
         </a>
@@ -896,7 +833,7 @@ img { display: block; }
   </div>
   <div class="sm-footer-bottom">
     <span class="sm-footer-copy">© 2026 The Schafer Method. All rights reserved.</span>
-    <a href="checkout.html?offer=full-method" class="sm-btn sm-btn-accent">
+    <a href="https://padel.schafermethod.online/offers/cmeQAeza" class="sm-btn sm-btn-accent">
       <span class="sm-btn-pill">Unlock The Schafer Method<span class="sm-btn-price">€289</span></span>
       <span class="sm-btn-circle"><svg width="12" height="12" viewBox="0 0 12.394 12.394" fill="currentColor"><path d="M 1.044 12.394 L 0 11.35 L 9.84 1.5 L 0.894 1.5 L 0.894 0 L 12.394 0 L 12.394 11.5 L 10.894 11.5 L 10.894 2.554 L 1.044 12.394 Z"/></svg></span>
     </a>
@@ -1031,9 +968,9 @@ const SM_PRODUCTS = [
 
 // Variant C: discount = price of one module of that tier
 const SM_PACKAGES = {
-  t1: { name: 'Starter',  full: 99,  price: 70,  save: 29, url: 'checkout.html?offer=starter' },
-  t2: { name: 'Classic',  full: 199, price: 160, save: 39, url: 'checkout.html?offer=classic' },
-  t3: { name: 'Elite',    full: 299, price: 250, save: 49, url: 'checkout.html?offer=elite'   },
+  t1: { name: 'Starter',  full: 99,  price: 70,  save: 29, url: 'https://padel.schafermethod.online/offers/cmeQAeza' },
+  t2: { name: 'Classic',  full: 199, price: 160, save: 39, url: 'https://padel.schafermethod.online/offers/cmeQAeza' },
+  t3: { name: 'Elite',    full: 299, price: 250, save: 49, url: 'https://padel.schafermethod.online/offers/cmeQAeza' },
 };
 
 const smCart = {};
@@ -1047,11 +984,12 @@ function smHighestTier() {
   return tiers.has('t3') ? 't3' : tiers.has('t2') ? 't2' : tiers.has('t1') ? 't1' : null;
 }
 
-function smAdd(id) { smCart[id] = (smCart[id] || 0) + 1; smUpdateUI(); }
+function smAdd(id) {
+  if (smCart[id]) { delete smCart[id]; } else { smCart[id] = 1; }
+  smUpdateUI();
+}
 function smRemove(id) {
-  if (!smCart[id]) return;
-  smCart[id]--;
-  if (smCart[id] <= 0) delete smCart[id];
+  delete smCart[id];
   smUpdateUI();
 }
 
@@ -1066,19 +1004,21 @@ function smUpdateUI() {
   countEl.classList.toggle('has-items', totalQty > 0);
 
   // Per-product card UI
+  const iconAdd   = `<svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M5 12V7H0V5h5V0h2v5h5v2H7v5z"/></svg>`;
+  const iconCheck = `<svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 7L5.5 10.5L12 3.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   SM_PRODUCTS.forEach(p => {
-    const qty     = smCart[p.id] || 0;
-    const card    = document.querySelector(`.sm-card[data-id="${p.id}"]`);
+    const selected = !!smCart[p.id];
+    const card   = document.querySelector(`.sm-card[data-id="${p.id}"]`);
     if (!card) return;
-    card.classList.toggle('in-cart', qty > 0);
-    const badge   = document.getElementById(`smBadge${p.id}`);
-    const addBtn  = document.getElementById(`smAddBtn${p.id}`);
-    const stepper = document.getElementById(`smStepper${p.id}`);
-    const qtyEl   = document.getElementById(`smQty${p.id}`);
-    if (badge)   { badge.textContent = qty; badge.classList.toggle('show', qty > 0); }
-    if (addBtn)  addBtn.style.display = qty > 0 ? 'none' : '';
-    if (stepper) stepper.classList.toggle('show', qty > 0);
-    if (qtyEl)   qtyEl.textContent = qty;
+    card.classList.toggle('in-cart', selected);
+    const badge  = document.getElementById(`smBadge${p.id}`);
+    const addBtn = document.getElementById(`smAddBtn${p.id}`);
+    if (badge)  { badge.textContent = '✓'; badge.classList.toggle('show', selected); }
+    if (addBtn) {
+      addBtn.innerHTML = selected ? iconCheck : iconAdd;
+      addBtn.style.background = selected ? 'var(--ball)' : 'var(--ball)';
+      addBtn.style.opacity = selected ? '1' : '1';
+    }
   });
 
   // Cart drawer items
@@ -1096,12 +1036,10 @@ function smUpdateUI() {
       <img src="${imgEl ? imgEl.src : ''}" alt="" style="width:56px;height:56px;border-radius:10px;object-fit:cover;flex-shrink:0" />
       <div class="sm-drawer-item-info">
         <span class="sm-drawer-item-name">${p.name}</span>
-        <span class="sm-drawer-item-price">€${(p.price * smCart[p.id])}</span>
+        <span class="sm-drawer-item-price">€${p.price}</span>
       </div>
       <div class="sm-drawer-item-ctrl">
-        <button class="sm-icb" style="width:30px;height:30px;background:var(--white-16);" onclick="smRemove(${p.id})"><svg width="12" height="2" viewBox="0 0 13 1.5" fill="#fff"><path d="M 0 0 L 13 0 L 13 1.5 L 0 1.5 Z"/></svg></button>
-        <span class="sm-drawer-item-qty">${smCart[p.id]}</span>
-        <button class="sm-icb" style="width:30px;height:30px;background:var(--ball);" onclick="smAdd(${p.id})"><svg width="12" height="12" viewBox="0 0 13 13" fill="rgb(19,29,42)"><path d="M 5.75 13 L 5.75 7.25 L 0 7.25 L 0 5.75 L 5.75 5.75 L 5.75 0 L 7.25 0 L 7.25 5.75 L 13 5.75 L 13 7.25 L 7.25 7.25 L 7.25 13 Z"/></svg></button>
+        <button class="sm-icb" style="width:30px;height:30px;background:var(--white-16);" onclick="smRemove(${p.id})"><svg width="10" height="10" viewBox="0 0 12 12" fill="#fff"><path d="M1 1L11 11M11 1L1 11" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></button>
       </div>`;
     itemsEl.appendChild(row);
   });
@@ -1130,12 +1068,16 @@ function smUpdateUI() {
   // Checkout button
   const chkBtn = document.getElementById('smCheckoutBtn');
   if (chkBtn) {
-    chkBtn.href = 'checkout.html?offer=modules';
+    chkBtn.href = 'https://padel.schafermethod.online/offers/cmeQAeza';
     const pill = chkBtn.querySelector('.sm-btn-pill');
     pill.childNodes[0].textContent = totalQty
       ? `Checkout · ${totalQty} module${totalQty > 1 ? 's' : ''}`
       : 'Checkout';
   }
+}
+
+function smBuyNow(btn) {
+  window.location.href = 'https://padel.schafermethod.online/offers/cmeQAeza';
 }
 
 function smToggleNav() { document.getElementById('smNavLinks').classList.toggle('open'); }
@@ -1153,8 +1095,8 @@ const SM_UPSELL_CONTENT = {
     credit:    '−€29',
     feats:     ['All 8 Foundation Modules included', 'Everything you just bought, plus 7 more', '1 Year Access — start any time'],
     acceptLabel: 'Yes — Upgrade for €70',
-    acceptUrl:   'checkout.html?offer=starter-upgrade',
-    declineUrl:  'checkout.html?offer=modules',
+    acceptUrl:   'https://padel.schafermethod.online/offers/cmeQAeza',
+    declineUrl:  'https://padel.schafermethod.online/offers/cmeQAeza',
   },
   t2: {
     eyebrow:   'WAIT — ONE-TIME OFFER FOR CLASSIC BUYERS',
@@ -1165,8 +1107,8 @@ const SM_UPSELL_CONTENT = {
     credit:    '−€39',
     feats:     ['All 14 Modules — Starter + Mastery', 'Everything you just bought, plus 13 more', '1 Year Access — start any time'],
     acceptLabel: 'Yes — Upgrade for €160',
-    acceptUrl:   'checkout.html?offer=classic-upgrade',
-    declineUrl:  'checkout.html?offer=modules',
+    acceptUrl:   'https://padel.schafermethod.online/offers/cmeQAeza',
+    declineUrl:  'https://padel.schafermethod.online/offers/cmeQAeza',
   },
   t3: {
     eyebrow:   'WAIT — ONE-TIME OFFER FOR ELITE BUYERS',
@@ -1177,18 +1119,18 @@ const SM_UPSELL_CONTENT = {
     credit:    '−€49',
     feats:     ['All 20 Modules — The Complete Method', 'Every shot from foundation to elite level', '1 Year Access — start any time'],
     acceptLabel: 'Yes — Upgrade for €250',
-    acceptUrl:   'checkout.html?offer=elite-upgrade',
-    declineUrl:  'checkout.html?offer=modules',
+    acceptUrl:   'https://padel.schafermethod.online/offers/cmeQAeza',
+    declineUrl:  'https://padel.schafermethod.online/offers/cmeQAeza',
   },
 };
 
-let smUpsellDeclineUrl = 'checkout.html?offer=modules';
-let smUpsellAcceptUrl  = 'checkout.html?offer=starter-upgrade';
+let smUpsellDeclineUrl = 'https://padel.schafermethod.online/offers/cmeQAeza';
+let smUpsellAcceptUrl  = 'https://padel.schafermethod.online/offers/cmeQAeza';
 
 function smShowUpsell() {
   const tier = smHighestTier();
   if (!tier || smTotalQty() === 0) {
-    window.location.href = 'checkout.html?offer=modules';
+    window.location.href = 'https://padel.schafermethod.online/offers/cmeQAeza';
     return;
   }
   const c = SM_UPSELL_CONTENT[tier];
@@ -1223,3 +1165,4 @@ smUpdateUI();
 
 </body>
 </html>
+

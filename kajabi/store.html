@@ -248,12 +248,11 @@ img { display: block; }
 /* ── Pricing ───────────────────────────── */
 .sm-pricing { padding: 80px 60px; }
 .sm-pricing-intro { text-align: center; margin-bottom: 48px; }
-.sm-pricing-intro h2 { font-weight: 900; font-style: italic; font-size: 52px; letter-spacing: .01em; color: #fff; margin-top: 16px; }
-.sm-pricing-intro p { margin-top: 14px; font-size: 15px; color: rgba(255,255,255,.7); max-width: 480px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+.sm-pricing-intro h2 { font-weight: 900; font-style: italic; font-size: 64px; letter-spacing: .03em; color: var(--ball); text-transform: uppercase; }
 .sm-plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
 .sm-plan {
-  position: relative; overflow: hidden; border-radius: 20px; padding: 24px;
-  min-height: 380px; display: flex; flex-direction: column; justify-content: space-between;
+  position: relative; overflow: hidden; border-radius: 20px; padding: 28px;
+  display: flex; flex-direction: column; justify-content: space-between;
   background: linear-gradient(180deg, rgba(3,3,4,0) 0%, rgba(3,3,4,.7) 100%), var(--navy-deep);
   box-shadow: inset 0 0 0 1px var(--white-16);
 }
@@ -264,23 +263,34 @@ img { display: block; }
   background-size: cover; background-position: center;
   border-radius: 20px; transform: rotate(-12deg);
 }
-.sm-plan-top { position: relative; display: flex; flex-direction: column; gap: 24px; }
+.sm-plan-top { position: relative; display: flex; flex-direction: column; gap: 20px; }
 .sm-plan-title-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-.sm-plan-title-row h3 { font-size: 24px; font-weight: 500; letter-spacing: .02em; color: #fff; }
-.sm-plan-features { display: flex; flex-direction: column; gap: 12px; }
-.sm-plan-feat { display: flex; align-items: center; gap: 10px; }
+.sm-plan-title-row h3 { font-size: 24px; font-weight: 700; letter-spacing: .01em; color: #fff; }
+.sm-plan-desc { font-size: 14px; color: rgba(255,255,255,.55); line-height: 1.5; margin-top: -8px; }
+.sm-plan-features { display: flex; flex-direction: column; gap: 11px; }
+.sm-plan-feat { display: flex; align-items: flex-start; gap: 10px; }
 .sm-plan-feat-icon {
-  width: 18px; height: 18px; border-radius: 50%; background: var(--ball);
-  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: 20px; height: 20px; border-radius: 50%; background: var(--ball);
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
 }
-.sm-plan-feat span:last-child { font-size: 14px; color: rgba(255,255,255,.9); }
+.sm-plan-feat span:last-child { font-size: 15px; color: rgba(255,255,255,.9); line-height: 1.4; }
 .sm-plan-bottom {
-  position: relative; display: flex; align-items: flex-end; justify-content: space-between;
-  gap: 16px; margin-top: 32px;
+  position: relative; display: flex; flex-direction: column;
+  gap: 14px; margin-top: 28px;
 }
-.sm-plan-price-lbl { font-size: 12px; letter-spacing: .04em; color: rgba(255,255,255,.6); margin-bottom: 6px; }
-.sm-plan-amount    { font-size: 40px; font-weight: 900; font-style: italic; color: #fff; }
+.sm-plan-price-lbl { font-size: 12px; letter-spacing: .04em; color: rgba(255,255,255,.5); margin-bottom: 4px; }
+.sm-plan-amount    { font-size: 44px; font-weight: 900; font-style: italic; color: #fff; }
 .sm-plan-unit      { font-size: 12px; color: var(--ball); letter-spacing: .04em; margin-left: 10px; }
+.sm-plan-cta {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; height: 54px; border-radius: 100px;
+  font-size: 15px; font-weight: 700; letter-spacing: .02em;
+  text-decoration: none; transition: filter .15s, transform .12s;
+  background: var(--white); color: var(--navy);
+}
+.sm-plan-cta:hover  { filter: brightness(1.06); }
+.sm-plan-cta:active { transform: scale(.98); }
+.sm-plan-cta.accent { background: var(--ball); }
 
 /* ── Free Preview Promo ───────────────────────────── */
 .sm-preview { position: relative; overflow: hidden; padding: 88px 60px; }
@@ -375,6 +385,139 @@ img { display: block; }
   align-items: center; justify-content: center;
 }
 
+/* ── Corner badge on Elite ───────────────────────────────── */
+.sm-plan-corner-badge {
+  position: absolute; top: 20px; right: 20px; z-index: 2;
+  display: inline-flex; align-items: center;
+  height: 28px; padding: 0 12px; border-radius: 100px;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.35);
+  color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .1em;
+  white-space: nowrap;
+}
+.sm-plan-corner-badge--accent {
+  background: var(--ball); border-color: var(--ball); color: var(--navy);
+}
+
+/* ── Plan badge spacer (align titles across all 3 cards) ─── */
+.sm-plan-badge-spacer {
+  height: 38px; /* matches tag height (28px) + margin-bottom (10px) */
+}
+
+/* ── Price "Separately" row ───────────────────────────────── */
+.sm-plan-retail {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 6px;
+}
+.sm-plan-retail-lbl {
+  font-size: 10px; font-weight: 700; letter-spacing: .14em;
+  text-transform: uppercase; color: rgba(255,255,255,.4);
+}
+.sm-plan-orig {
+  font-size: 15px; font-weight: 700; font-style: normal;
+  color: rgba(255,255,255,.55);
+  text-decoration: line-through;
+  text-decoration-color: rgba(255,255,255,.4);
+  text-decoration-thickness: 1.5px;
+}
+.sm-plan-price-row { display: flex; align-items: baseline; gap: 0; }
+
+/* ── Tier stack block (shows inherited tiers) ────────────── */
+.sm-plan-stack {
+  background: rgba(255,255,255,.055);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 10px;
+  padding: 10px 14px;
+  display: flex; flex-direction: column; gap: 7px;
+  margin-bottom: 2px;
+}
+.sm-plan-stack-lbl {
+  font-size: 9px; font-weight: 700; letter-spacing: .18em;
+  text-transform: uppercase; color: rgba(255,255,255,.35);
+  margin-bottom: 1px;
+}
+.sm-plan-stack-tier {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 12.5px; font-weight: 500; color: rgba(255,255,255,.6);
+}
+.sm-plan-stack-tier svg { color: rgba(223,255,41,.7); flex-shrink: 0; }
+.sm-plan-stack-count {
+  margin-left: auto;
+  font-size: 11px; font-weight: 400; color: rgba(255,255,255,.35);
+  letter-spacing: .02em;
+}
+/* Separator label between inherited block and new features */
+.sm-plan-new-lbl {
+  font-size: 10px; font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--ball);
+  padding-top: 4px; margin-bottom: -2px;
+}
+
+/* ── Modular approach — compact strip ────────────────────── */
+.sm-modular {
+  padding: 36px 60px;
+  background: var(--navy-deep);
+  border-top: 1px solid var(--white-16);
+  border-bottom: 1px solid var(--white-16);
+}
+.sm-modular-inner {
+  display: flex; align-items: center;
+  justify-content: space-between; gap: 40px; flex-wrap: wrap;
+}
+.sm-modular-copy { display: flex; flex-direction: column; gap: 8px; }
+.sm-modular-eyebrow {
+  font-size: 10px; font-weight: 700; letter-spacing: .28em;
+  color: var(--ball); text-transform: uppercase;
+}
+.sm-modular-h2 {
+  font-size: 28px; font-weight: 900; font-style: italic;
+  line-height: 1.05; letter-spacing: .01em; color: #fff;
+}
+.sm-modular-desc {
+  font-size: 13px; line-height: 1.5; color: rgba(255,255,255,.55);
+  max-width: 420px;
+}
+/* Right: price + button inline */
+.sm-modular-card {
+  display: flex; align-items: center; gap: 20px; flex-shrink: 0;
+}
+.sm-modular-card-price {
+  display: flex; align-items: baseline; gap: 5px;
+}
+.sm-modular-card-from {
+  font-size: 11px; font-weight: 500; color: rgba(255,255,255,.45);
+  letter-spacing: .03em; align-self: flex-end; padding-bottom: 3px;
+}
+.sm-modular-card-amount {
+  font-size: 42px; font-weight: 900; font-style: italic;
+  line-height: 1; color: var(--ball); letter-spacing: -.01em;
+}
+.sm-modular-card-unit {
+  font-size: 13px; font-weight: 400; color: rgba(255,255,255,.45);
+  align-self: flex-end; padding-bottom: 4px;
+}
+.sm-modular-card-note { display: none; }
+
+/* ── Pre-footer CTA ──────────────────────────────────────── */
+.sm-prefooter-cta {
+  background: var(--navy-deep);
+  border-top: 1px solid var(--white-16);
+  padding: 48px 60px;
+}
+.sm-prefooter-cta-inner {
+  display: flex; align-items: center;
+  justify-content: space-between; gap: 32px; flex-wrap: wrap;
+  max-width: 900px; margin: 0 auto;
+}
+.sm-prefooter-copy { display: flex; flex-direction: column; gap: 6px; }
+.sm-prefooter-label {
+  font-size: 11px; font-weight: 700; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--ball);
+}
+.sm-prefooter-text {
+  font-size: 18px; font-weight: 500; color: #fff; line-height: 1.35;
+  max-width: 460px;
+}
+
 /* ── Responsive ───────────────────────────── */
 @media (max-width: 860px) {
   .sm-nav { padding: 16px 20px; }
@@ -409,6 +552,12 @@ img { display: block; }
   .sm-preview-inner { grid-template-columns: 1fr; gap: 32px; }
   .sm-preview h2 { font-size: 38px; }
 
+  .sm-modular { padding: 32px 20px; }
+  .sm-modular-inner { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .sm-modular-h2 { font-size: 22px; }
+  .sm-prefooter-cta { padding: 40px 20px; }
+  .sm-prefooter-cta-inner { flex-direction: column; align-items: flex-start; }
+  .sm-prefooter-text { font-size: 16px; }
   .sm-footer { padding: 48px 20px 28px; }
   .sm-footer-grid { grid-template-columns: 1fr; gap: 32px; }
   .sm-footer-brand { grid-template-columns: 1fr; gap: 14px; }
@@ -456,9 +605,7 @@ img { display: block; }
 <!-- ═══════════════════ PRICING ═══════════════════ -->
 <section class="sm-pricing">
   <div class="sm-pricing-intro">
-    <div class="sm-eyebrow" style="justify-content:center"><span class="sm-dot"></span>CHOOSE YOUR PLAN</div>
-    <h2>Pick Your Package</h2>
-    <p>Three tiers of coaching. One method. Buy the package that matches your ambition — or build it module by module.</p>
+    <h2>Choose Your Plan</h2>
   </div>
   <div class="sm-plans">
 
@@ -466,104 +613,148 @@ img { display: block; }
     <div class="sm-plan">
       <div class="sm-plan-bg" style="background-image:url('https://dev.schafermethod.online/wp-content/uploads/2026/06/cta_bg1.webp')"></div>
       <div class="sm-plan-top">
-        <div class="sm-plan-title-row">
+        <div>
+          <div class="sm-plan-badge-spacer"></div>
           <h3>Schäfer Method: Starter</h3>
-          <span class="sm-tag sm-tag-glass">TIER 1</span>
         </div>
         <div class="sm-plan-features">
+          <div class="sm-plan-stack" aria-hidden="true" style="visibility:hidden;">
+            <span class="sm-plan-stack-lbl">Includes</span>
+            <div class="sm-plan-stack-tier"><span>—</span></div>
+            <div class="sm-plan-stack-tier"><span>—</span></div>
+          </div>
+          <div class="sm-plan-new-lbl" style="visibility:hidden;">placeholder</div>
           <div class="sm-plan-feat"><span class="sm-plan-feat-icon"><svg width="11" height="11" viewBox="0 0 15 15" fill="rgb(19,29,42)"><path d="M 12.127 8.25 L 0 8.25 L 0 6.75 L 12.127 6.75 L 6.431 1.054 L 7.5 0 L 15 7.5 L 7.5 15 L 6.431 13.946 L 12.127 8.25 Z"/></svg></span><span>8 Foundation Modules</span></div>
-          <div class="sm-plan-feat"><span class="sm-plan-feat-icon"><svg width="11" height="11" viewBox="0 0 15 15" fill="rgb(19,29,42)"><path d="M 12.127 8.25 L 0 8.25 L 0 6.75 L 12.127 6.75 L 6.431 1.054 L 7.5 0 L 15 7.5 L 7.5 15 L 6.431 13.946 L 12.127 8.25 Z"/></svg></span><span>Forehand, Backhand, Serve, Lob &amp; More</span></div>
-          <div class="sm-plan-feat"><span class="sm-plan-feat-icon"><svg width="11" height="11" viewBox="0 0 15 15" fill="rgb(19,29,42)"><path d="M 12.127 8.25 L 0 8.25 L 0 6.75 L 12.127 6.75 L 6.431 1.054 L 7.5 0 L 15 7.5 L 7.5 15 L 6.431 13.946 L 12.127 8.25 Z"/></svg></span><span>1 Year Access</span></div>
+          <div class="sm-plan-feat"><span class="sm-plan-feat-icon"><svg width="11" height="11" viewBox="0 0 15 15" fill="rgb(19,29,42)"><path d="M 12.127 8.25 L 0 8.25 L 0 6.75 L 12.127 6.75 L 6.431 1.054 L 7.5 0 L 15 7.5 L 7.5 15 L 6.431 13.946 L 12.127 8.25 Z"/></svg></span><span>Grip, Flat Forehand &amp; Flat Backhand</span></div>
+          <div class="sm-plan-feat"><span class="sm-plan-feat-icon"><svg width="11" height="11" viewBox="0 0 15 15" fill="rgb(19,29,42)"><path d="M 12.127 8.25 L 0 8.25 L 0 6.75 L 12.127 6.75 L 6.431 1.054 L 7.5 0 L 15 7.5 L 7.5 15 L 6.431 13.946 L 12.127 8.25 Z"/></svg></span><span>Serve &amp; Return, Back Wall &amp; Lob</span></div>
+          <div class="sm-plan-feat"><span class="sm-plan-feat-icon"><svg width="11" height="11" viewBox="0 0 15 15" fill="rgb(19,29,42)"><path d="M 12.127 8.25 L 0 8.25 L 0 6.75 L 12.127 6.75 L 6.431 1.054 L 7.5 0 L 15 7.5 L 7.5 15 L 6.431 13.946 L 12.127 8.25 Z"/></svg></span><span>1 Year Full Access</span></div>
+          <div class="sm-plan-feat"><span class="sm-plan-feat-icon"><svg width="11" height="11" viewBox="0 0 15 15" fill="rgb(19,29,42)"><path d="M 12.127 8.25 L 0 8.25 L 0 6.75 L 12.127 6.75 L 6.431 1.054 L 7.5 0 L 15 7.5 L 7.5 15 L 6.431 13.946 L 12.127 8.25 Z"/></svg></span><span>Credit toward Classic or Elite upgrade</span></div>
         </div>
       </div>
       <div class="sm-plan-bottom">
         <div>
-          <div class="sm-plan-price-lbl">One payment · <del style="opacity:.5">€203</del></div>
-          <div><span class="sm-plan-amount">€99</span><span class="sm-plan-unit">Save €104</span></div>
+          <div class="sm-plan-retail">
+            <span class="sm-plan-retail-lbl">Separately</span>
+            <del class="sm-plan-orig">€203</del>
+          </div>
+          <div class="sm-plan-price-row"><span class="sm-plan-amount">€99</span><span class="sm-plan-unit">Save €104</span></div>
         </div>
-        <a href="checkout.html?offer=starter" class="sm-btn sm-btn-light">
-          <span class="sm-btn-pill">Get Starter</span>
-          <span class="sm-btn-circle"><svg width="12" height="12" viewBox="0 0 12.394 12.394" fill="currentColor"><path d="M 1.044 12.394 L 0 11.35 L 9.84 1.5 L 0.894 1.5 L 0.894 0 L 12.394 0 L 12.394 11.5 L 10.894 11.5 L 10.894 2.554 L 1.044 12.394 Z"/></svg></span>
-        </a>
+        <a href="https://padel.schafermethod.online/offers/cmeQAeza" class="sm-plan-cta">Get Starter</a>
       </div>
     </div>
 
     <!-- Plan: Classic -->
     <div class="sm-plan highlight">
+      <span class="sm-plan-corner-badge sm-plan-corner-badge--accent">MOST POPULAR</span>
       <div class="sm-plan-bg" style="background-image:url('https://dev.schafermethod.online/wp-content/uploads/2026/06/premium_bg.webp')"></div>
       <div class="sm-plan-top">
-        <div class="sm-plan-title-row">
+        <div>
+          <div class="sm-plan-badge-spacer"></div>
           <h3>Schäfer Method: Classic</h3>
-          <span class="sm-tag sm-tag-accent">MOST POPULAR</span>
         </div>
         <div class="sm-plan-features">
-          <div class="sm-plan-feat"><span class="sm-plan-feat-icon"><svg width="11" height="11" viewBox="0 0 15 15" fill="rgb(19,29,42)"><path d="M 12.127 8.25 L 0 8.25 L 0 6.75 L 12.127 6.75 L 6.431 1.054 L 7.5 0 L 15 7.5 L 7.5 15 L 6.431 13.946 L 12.127 8.25 Z"/></svg></span><span>14 Modules — Starter + Mastery</span></div>
-          <div class="sm-plan-feat"><span class="sm-plan-feat-icon"><svg width="11" height="11" viewBox="0 0 15 15" fill="rgb(19,29,42)"><path d="M 12.127 8.25 L 0 8.25 L 0 6.75 L 12.127 6.75 L 6.431 1.054 L 7.5 0 L 15 7.5 L 7.5 15 L 6.431 13.946 L 12.127 8.25 Z"/></svg></span><span>+ Volleys, Slice, Smash &amp; Tactics</span></div>
-          <div class="sm-plan-feat"><span class="sm-plan-feat-icon"><svg width="11" height="11" viewBox="0 0 15 15" fill="rgb(19,29,42)"><path d="M 12.127 8.25 L 0 8.25 L 0 6.75 L 12.127 6.75 L 6.431 1.054 L 7.5 0 L 15 7.5 L 7.5 15 L 6.431 13.946 L 12.127 8.25 Z"/></svg></span><span>1 Year Access</span></div>
+          <div class="sm-plan-stack">
+            <span class="sm-plan-stack-lbl">Includes</span>
+            <div class="sm-plan-stack-tier">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><circle cx="5" cy="5" r="4.5" stroke="currentColor" stroke-width="1"/><path d="M2.5 5l1.8 1.8L7.5 3.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Starter</span>
+              <span class="sm-plan-stack-count">8 modules</span>
+            </div>
+            <div class="sm-plan-stack-tier" style="visibility:hidden;" aria-hidden="true">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><circle cx="5" cy="5" r="4.5" stroke="currentColor" stroke-width="1"/></svg>
+              <span>—</span>
+            </div>
+          </div>
+          <div class="sm-plan-new-lbl">+ What's new in Classic</div>
+          <div class="sm-plan-feat"><span class="sm-plan-feat-icon"><svg width="11" height="11" viewBox="0 0 15 15" fill="rgb(19,29,42)"><path d="M 12.127 8.25 L 0 8.25 L 0 6.75 L 12.127 6.75 L 6.431 1.054 L 7.5 0 L 15 7.5 L 7.5 15 L 6.431 13.946 L 12.127 8.25 Z"/></svg></span><span>Volley, Slice &amp; Side Wall</span></div>
+          <div class="sm-plan-feat"><span class="sm-plan-feat-icon"><svg width="11" height="11" viewBox="0 0 15 15" fill="rgb(19,29,42)"><path d="M 12.127 8.25 L 0 8.25 L 0 6.75 L 12.127 6.75 L 6.431 1.054 L 7.5 0 L 15 7.5 L 7.5 15 L 6.431 13.946 L 12.127 8.25 Z"/></svg></span><span>Bandeja, Smash &amp; Attack Tactics</span></div>
+          <div class="sm-plan-feat"><span class="sm-plan-feat-icon"><svg width="11" height="11" viewBox="0 0 15 15" fill="rgb(19,29,42)"><path d="M 12.127 8.25 L 0 8.25 L 0 6.75 L 12.127 6.75 L 6.431 1.054 L 7.5 0 L 15 7.5 L 7.5 15 L 6.431 13.946 L 12.127 8.25 Z"/></svg></span><span>14 modules total</span></div>
+          <div class="sm-plan-feat"><span class="sm-plan-feat-icon"><svg width="11" height="11" viewBox="0 0 15 15" fill="rgb(19,29,42)"><path d="M 12.127 8.25 L 0 8.25 L 0 6.75 L 12.127 6.75 L 6.431 1.054 L 7.5 0 L 15 7.5 L 7.5 15 L 6.431 13.946 L 12.127 8.25 Z"/></svg></span><span>1 Year Full Access</span></div>
+          <div class="sm-plan-feat"><span class="sm-plan-feat-icon"><svg width="11" height="11" viewBox="0 0 15 15" fill="rgb(19,29,42)"><path d="M 12.127 8.25 L 0 8.25 L 0 6.75 L 12.127 6.75 L 6.431 1.054 L 7.5 0 L 15 7.5 L 7.5 15 L 6.431 13.946 L 12.127 8.25 Z"/></svg></span><span>Credit toward Elite upgrade</span></div>
         </div>
       </div>
       <div class="sm-plan-bottom">
         <div>
-          <div class="sm-plan-price-lbl">One payment · <del style="opacity:.5">€476</del></div>
-          <div><span class="sm-plan-amount">€199</span><span class="sm-plan-unit">Save €277</span></div>
+          <div class="sm-plan-retail">
+            <span class="sm-plan-retail-lbl">Separately</span>
+            <del class="sm-plan-orig">€476</del>
+          </div>
+          <div class="sm-plan-price-row"><span class="sm-plan-amount">€199</span><span class="sm-plan-unit">Save €277</span></div>
         </div>
-        <a href="checkout.html?offer=classic" class="sm-btn sm-btn-accent">
-          <span class="sm-btn-pill">Get Classic</span>
-          <span class="sm-btn-circle"><svg width="12" height="12" viewBox="0 0 12.394 12.394" fill="currentColor"><path d="M 1.044 12.394 L 0 11.35 L 9.84 1.5 L 0.894 1.5 L 0.894 0 L 12.394 0 L 12.394 11.5 L 10.894 11.5 L 10.894 2.554 L 1.044 12.394 Z"/></svg></span>
-        </a>
+        <a href="https://padel.schafermethod.online/offers/cmeQAeza" class="sm-plan-cta accent">Get Classic</a>
       </div>
     </div>
 
     <!-- Plan: Elite -->
     <div class="sm-plan">
+      <span class="sm-plan-corner-badge">BEST VALUE</span>
       <div class="sm-plan-bg" style="background-image:url('https://dev.schafermethod.online/wp-content/uploads/2026/06/faq_bg.webp')"></div>
       <div class="sm-plan-top">
-        <div class="sm-plan-title-row">
+        <div>
+          <div class="sm-plan-badge-spacer"></div>
           <h3>Schäfer Method: Elite</h3>
-          <span class="sm-tag sm-tag-outline">TIER 3</span>
         </div>
         <div class="sm-plan-features">
-          <div class="sm-plan-feat"><span class="sm-plan-feat-icon"><svg width="11" height="11" viewBox="0 0 15 15" fill="rgb(19,29,42)"><path d="M 12.127 8.25 L 0 8.25 L 0 6.75 L 12.127 6.75 L 6.431 1.054 L 7.5 0 L 15 7.5 L 7.5 15 L 6.431 13.946 L 12.127 8.25 Z"/></svg></span><span>All 20 Modules — Complete Method</span></div>
-          <div class="sm-plan-feat"><span class="sm-plan-feat-icon"><svg width="11" height="11" viewBox="0 0 15 15" fill="rgb(19,29,42)"><path d="M 12.127 8.25 L 0 8.25 L 0 6.75 L 12.127 6.75 L 6.431 1.054 L 7.5 0 L 15 7.5 L 7.5 15 L 6.431 13.946 L 12.127 8.25 Z"/></svg></span><span>Vibora, Kick Smash, Bajada &amp; More</span></div>
-          <div class="sm-plan-feat"><span class="sm-plan-feat-icon"><svg width="11" height="11" viewBox="0 0 15 15" fill="rgb(19,29,42)"><path d="M 12.127 8.25 L 0 8.25 L 0 6.75 L 12.127 6.75 L 6.431 1.054 L 7.5 0 L 15 7.5 L 7.5 15 L 6.431 13.946 L 12.127 8.25 Z"/></svg></span><span>1 Year Access</span></div>
+          <div class="sm-plan-stack">
+            <span class="sm-plan-stack-lbl">Includes</span>
+            <div class="sm-plan-stack-tier">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><circle cx="5" cy="5" r="4.5" stroke="currentColor" stroke-width="1"/><path d="M2.5 5l1.8 1.8L7.5 3.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Starter</span>
+              <span class="sm-plan-stack-count">8 modules</span>
+            </div>
+            <div class="sm-plan-stack-tier">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><circle cx="5" cy="5" r="4.5" stroke="currentColor" stroke-width="1"/><path d="M2.5 5l1.8 1.8L7.5 3.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Classic</span>
+              <span class="sm-plan-stack-count">+6 modules</span>
+            </div>
+          </div>
+          <div class="sm-plan-new-lbl">+ What's new in Elite</div>
+          <div class="sm-plan-feat"><span class="sm-plan-feat-icon"><svg width="11" height="11" viewBox="0 0 15 15" fill="rgb(19,29,42)"><path d="M 12.127 8.25 L 0 8.25 L 0 6.75 L 12.127 6.75 L 6.431 1.054 L 7.5 0 L 15 7.5 L 7.5 15 L 6.431 13.946 L 12.127 8.25 Z"/></svg></span><span>Vibora, Kick Smash &amp; Bajada</span></div>
+          <div class="sm-plan-feat"><span class="sm-plan-feat-icon"><svg width="11" height="11" viewBox="0 0 15 15" fill="rgb(19,29,42)"><path d="M 12.127 8.25 L 0 8.25 L 0 6.75 L 12.127 6.75 L 6.431 1.054 L 7.5 0 L 15 7.5 L 7.5 15 L 6.431 13.946 L 12.127 8.25 Z"/></svg></span><span>Rulo, Gancho &amp; Chiquita</span></div>
+          <div class="sm-plan-feat"><span class="sm-plan-feat-icon"><svg width="11" height="11" viewBox="0 0 15 15" fill="rgb(19,29,42)"><path d="M 12.127 8.25 L 0 8.25 L 0 6.75 L 12.127 6.75 L 6.431 1.054 L 7.5 0 L 15 7.5 L 7.5 15 L 6.431 13.946 L 12.127 8.25 Z"/></svg></span><span>20 modules total</span></div>
+          <div class="sm-plan-feat"><span class="sm-plan-feat-icon"><svg width="11" height="11" viewBox="0 0 15 15" fill="rgb(19,29,42)"><path d="M 12.127 8.25 L 0 8.25 L 0 6.75 L 12.127 6.75 L 6.431 1.054 L 7.5 0 L 15 7.5 L 7.5 15 L 6.431 13.946 L 12.127 8.25 Z"/></svg></span><span>1 Year Full Access</span></div>
+          <div class="sm-plan-feat"><span class="sm-plan-feat-icon"><svg width="11" height="11" viewBox="0 0 15 15" fill="rgb(19,29,42)"><path d="M 12.127 8.25 L 0 8.25 L 0 6.75 L 12.127 6.75 L 6.431 1.054 L 7.5 0 L 15 7.5 L 7.5 15 L 6.431 13.946 L 12.127 8.25 Z"/></svg></span><span>Module credit fully applied</span></div>
         </div>
       </div>
       <div class="sm-plan-bottom">
         <div>
-          <div class="sm-plan-price-lbl">One payment · <del style="opacity:.5">€790</del></div>
-          <div><span class="sm-plan-amount">€299</span><span class="sm-plan-unit">Save €491</span></div>
+          <div class="sm-plan-retail">
+            <span class="sm-plan-retail-lbl">Separately</span>
+            <del class="sm-plan-orig">€790</del>
+          </div>
+          <div class="sm-plan-price-row"><span class="sm-plan-amount">€299</span><span class="sm-plan-unit">Save €491</span></div>
         </div>
-        <a href="checkout.html?offer=elite" class="sm-btn sm-btn-light">
-          <span class="sm-btn-pill">Get Elite</span>
-          <span class="sm-btn-circle"><svg width="12" height="12" viewBox="0 0 12.394 12.394" fill="currentColor"><path d="M 1.044 12.394 L 0 11.35 L 9.84 1.5 L 0.894 1.5 L 0.894 0 L 12.394 0 L 12.394 11.5 L 10.894 11.5 L 10.894 2.554 L 1.044 12.394 Z"/></svg></span>
-        </a>
+        <a href="https://padel.schafermethod.online/offers/cmeQAeza" class="sm-plan-cta">Get Elite</a>
       </div>
     </div>
 
   </div>
 
-  <!-- Modular Approach row -->
-  <div style="margin-top:20px;border-radius:20px;padding:24px 28px;background:var(--navy-deep);box-shadow:inset 0 0 0 1px var(--white-16);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;">
-    <div style="display:flex;flex-direction:column;gap:10px;">
-      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-        <span class="sm-tag sm-tag-glass">THE MODULAR APPROACH</span>
-        <span style="font-size:13px;color:rgba(255,255,255,.5)">Not ready for the full package?</span>
-      </div>
-      <p style="font-size:14px;color:rgba(255,255,255,.72);max-width:520px;line-height:1.5;">Pick one shot, master it, then come back for more. Buy individual modules from €29 — and if you later upgrade to a package, your module price is credited toward it.</p>
+
+</section>
+
+<!-- ═══════════════════ MODULAR APPROACH ═══════════════════ -->
+<section class="sm-modular">
+  <div class="sm-modular-inner">
+    <div class="sm-modular-copy">
+      <span class="sm-modular-eyebrow">● THE MODULAR APPROACH</span>
+      <h2 class="sm-modular-h2">Not ready for<br>the full package?</h2>
+      <p class="sm-modular-desc">Pick one shot, master it, come back for more.<br>And if you later upgrade — your module price counts toward the package.</p>
     </div>
-    <div style="display:flex;align-items:center;gap:16px;flex-shrink:0;">
-      <div>
-        <div style="font-size:11px;letter-spacing:.04em;color:rgba(255,255,255,.5);margin-bottom:4px;">Starting from</div>
-        <div style="font-size:32px;font-weight:900;font-style:italic;color:#fff;">€29<span style="font-size:13px;font-weight:400;color:var(--ball);margin-left:6px;letter-spacing:.04em;">per module</span></div>
+    <div class="sm-modular-card">
+      <div class="sm-modular-card-price">
+        <span class="sm-modular-card-from">From</span>
+        <span class="sm-modular-card-amount">€29</span>
+        <span class="sm-modular-card-unit">/ module</span>
       </div>
-      <a href="modules.html" class="sm-btn sm-btn-glass sm-btn-lg">
+      <a href="modules.html" class="sm-btn sm-btn-accent sm-btn-lg">
         <span class="sm-btn-pill">Browse Modules</span>
         <span class="sm-btn-circle"><svg width="12" height="12" viewBox="0 0 12.394 12.394" fill="currentColor"><path d="M 1.044 12.394 L 0 11.35 L 9.84 1.5 L 0.894 1.5 L 0.894 0 L 12.394 0 L 12.394 11.5 L 10.894 11.5 L 10.894 2.554 L 1.044 12.394 Z"/></svg></span>
       </a>
     </div>
   </div>
-
 </section>
+
 
 <!-- ═══════════════════ FOOTER ═══════════════════ -->
 <footer class="sm-footer">
@@ -589,10 +780,10 @@ img { display: block; }
   </div>
   <div class="sm-footer-bottom">
     <span class="sm-footer-copy">© 2026 The Schafer Method. All rights reserved.</span>
-    <a href="checkout.html?offer=elite" class="sm-btn sm-btn-accent">
-      <span class="sm-btn-pill">Unlock The Schafer Method<span class="sm-btn-price">€299</span></span>
-      <span class="sm-btn-circle"><svg width="12" height="12" viewBox="0 0 12.394 12.394" fill="currentColor"><path d="M 1.044 12.394 L 0 11.35 L 9.84 1.5 L 0.894 1.5 L 0.894 0 L 12.394 0 L 12.394 11.5 L 10.894 11.5 L 10.894 2.554 L 1.044 12.394 Z"/></svg></span>
-    </a>
+    <div style="display:flex;gap:18px;">
+      <a href="#" style="font-size:12px;color:rgba(255,255,255,.5);">Terms</a>
+      <a href="#" style="font-size:12px;color:rgba(255,255,255,.5);">Privacy</a>
+    </div>
   </div>
 </footer>
 
@@ -620,7 +811,7 @@ img { display: block; }
       <span class="sm-drawer-total-lbl">Total</span>
       <span class="sm-drawer-total-amt" id="smTotal">€0.00</span>
     </div>
-    <a href="checkout.html?offer=modules" class="sm-btn sm-btn-accent sm-btn-fw" id="smCheckoutBtn">
+    <a href="https://padel.schafermethod.online/offers/cmeQAeza" class="sm-btn sm-btn-accent sm-btn-fw" id="smCheckoutBtn">
       <span class="sm-btn-pill">Checkout</span>
       <span class="sm-btn-circle"><svg width="12" height="12" viewBox="0 0 12.394 12.394" fill="currentColor"><path d="M 1.044 12.394 L 0 11.35 L 9.84 1.5 L 0.894 1.5 L 0.894 0 L 12.394 0 L 12.394 11.5 L 10.894 11.5 L 10.894 2.554 L 1.044 12.394 Z"/></svg></span>
     </a>
