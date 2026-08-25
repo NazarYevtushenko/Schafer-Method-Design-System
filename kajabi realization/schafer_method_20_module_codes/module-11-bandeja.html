@@ -1,0 +1,297 @@
+﻿<!--
+  ================================================================
+  SCHÄFER METHOD - Checkout Left Column
+  Module 11: Bandeja: Stay in the Point
+  Kajabi: Checkout Page > Section "Checkout" > Custom Code
+  Block width: 12
+  ================================================================
+-->
+
+
+<style>
+/* ── Kajabi checkout field colours ── */
+.pds-input__label-wrapper label.pds-input__label,
+.pds-input__label-wrapper label.pds-input__label span,
+label.pds-input__label[for="email"],
+label.pds-input__label[for="email"] span {
+  color: #ffffff !important;
+}
+
+.pds-input input.pds-input__field {
+  color: #ffffff !important;
+  caret-color: #ffffff !important;
+}
+
+.pds-input input.pds-input__field::placeholder {
+  color: rgba(255, 255, 255, 0.65) !important;
+  opacity: 1 !important;
+}
+
+.pds-input input.pds-input__field:-webkit-autofill,
+.pds-input input.pds-input__field:-webkit-autofill:hover,
+.pds-input input.pds-input__field:-webkit-autofill:focus {
+  -webkit-text-fill-color: #ffffff !important;
+  caret-color: #ffffff !important;
+}
+
+/* ── Kajabi checkout CTA ── */
+div.sage-frame.embedded-checkout__cta {
+  background: none !important;
+  background-color: transparent !important;
+}
+
+div.embedded-checkout__cta button.sage-btn[data-testid="popup-submit-button"] {
+  background: linear-gradient(90deg, #ff8a00, #e52e71) !important;
+  border: none !important;
+  color: #ffffff !important;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+  font-size: 18px !important;
+  font-weight: bold !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1px !important;
+  box-shadow: 0 4px 15px rgba(229, 46, 113, 0.4) !important;
+  transition: background .3s ease, transform .3s ease, box-shadow .3s ease !important;
+}
+
+div.embedded-checkout__cta button.sage-btn[data-testid="popup-submit-button"] span.sage-btn__truncate-text {
+  color: #ffffff !important;
+  font-family: inherit !important;
+  transition: color .2s ease !important;
+}
+
+div.embedded-checkout__cta button.sage-btn[data-testid="popup-submit-button"]:hover {
+  background: rgb(223, 255, 41) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(223, 255, 41, 0.5) !important;
+}
+
+div.embedded-checkout__cta button.sage-btn[data-testid="popup-submit-button"]:hover span.sage-btn__truncate-text {
+  color: #000000 !important;
+}
+
+div.embedded-checkout__cta button.sage-btn[data-testid="popup-submit-button"]:focus-visible {
+  outline: 3px solid rgba(223, 255, 41, 0.65) !important;
+  outline-offset: 3px !important;
+}
+
+/* ── Left column content ── */
+.sm-co {
+  --navy: rgb(19, 29, 42);
+  --ball: rgb(223, 255, 41);
+  --w16: rgba(255,255,255,.16);
+  --font: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 8px 0 40px;
+}
+
+.sm-co-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .3em;
+  color: var(--ball);
+  text-transform: uppercase;
+}
+
+.sm-co-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ball);
+  flex-shrink: 0;
+}
+
+.sm-co-headline {
+  font-size: 52px;
+  font-weight: 900;
+  font-style: italic;
+  line-height: .94;
+  letter-spacing: .01em;
+  color: #fff;
+  margin: 14px 0 0;
+}
+
+.sm-co-headline span { color: var(--ball); }
+
+.sm-co-sub {
+  font-size: 15px;
+  line-height: 1.55;
+  color: rgba(255,255,255,.72);
+  max-width: 500px;
+  margin: 14px 0 0;
+}
+
+.sm-co-section-lbl {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .3em;
+  color: rgba(255,255,255,.4);
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.sm-co-feats {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sm-co-feat {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 15px;
+  color: rgba(255,255,255,.9);
+  line-height: 1.35;
+}
+
+.sm-co-feat-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ball);
+  color: var(--navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.sm-co-feat-icon svg { display: block; }
+.sm-co-feat strong { color: #fff; font-weight: 700; }
+.sm-co-feat span { color: rgba(255,255,255,.65); font-size: 13px; display: block; margin-top: 2px; }
+
+.sm-co-div {
+  height: 1px;
+  background: var(--w16);
+  border: none;
+  margin: 0;
+}
+
+.sm-co-trust {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.sm-co-trust-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: rgba(255,255,255,.48);
+  font-weight: 600;
+  letter-spacing: .03em;
+}
+
+.sm-co-trust-item svg { color: rgba(255,255,255,.3); flex-shrink: 0; }
+
+@media (max-width: 680px) {
+  .sm-co-headline { font-size: 36px; }
+  .sm-co { gap: 26px; }
+}
+</style>
+
+
+<div class="sm-co">
+  <div>
+    <div class="sm-co-eyebrow">
+      <span class="sm-co-dot"></span>
+      Module 11 &middot; You're one step away
+    </div>
+
+    <h2 class="sm-co-headline">
+      Stay in the Point with<br>
+      <span>The Bandeja</span>
+    </h2>
+
+    <p class="sm-co-sub">
+      Learn the shot that keeps you alive at the net without giving up your position. Covers technique, common timing mistakes, and when to use it instead of forcing a smash.
+    </p>
+  </div>
+
+  <hr class="sm-co-div">
+
+  <div>
+    <div class="sm-co-section-lbl">Inside this module</div>
+    <ul class="sm-co-feats">
+      <li class="sm-co-feat">
+        <span class="sm-co-feat-icon">
+          <svg width="10" height="8" viewBox="0 0 10 8" fill="none" aria-hidden="true">
+            <path d="M1 4l2.5 2.5L9 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <div>
+          <strong>Reliable bandeja technique</strong>
+          <span>Control the overhead without sacrificing your net position.</span>
+        </div>
+      </li>      <li class="sm-co-feat">
+        <span class="sm-co-feat-icon">
+          <svg width="10" height="8" viewBox="0 0 10 8" fill="none" aria-hidden="true">
+            <path d="M1 4l2.5 2.5L9 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <div>
+          <strong>Better overhead timing</strong>
+          <span>Correct the mistakes that lead to rushed or weak contact.</span>
+        </div>
+      </li>      <li class="sm-co-feat">
+        <span class="sm-co-feat-icon">
+          <svg width="10" height="8" viewBox="0 0 10 8" fill="none" aria-hidden="true">
+            <path d="M1 4l2.5 2.5L9 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <div>
+          <strong>Smarter shot selection</strong>
+          <span>Know when control is more valuable than forcing a smash.</span>
+        </div>
+      </li>      <li class="sm-co-feat">
+        <span class="sm-co-feat-icon">
+          <svg width="10" height="8" viewBox="0 0 10 8" fill="none" aria-hidden="true">
+            <path d="M1 4l2.5 2.5L9 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <div>
+          <strong>1 year of instant access</strong>
+          <span>Open the module immediately in your Kajabi library and revisit it whenever you need.</span>
+        </div>
+      </li>    </ul>
+  </div>
+
+  <div class="sm-co-trust">
+    <div class="sm-co-trust-item">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5Z"/>
+      </svg>
+      SSL Secured
+    </div>
+
+    <div class="sm-co-trust-item">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <rect x="2" y="5" width="20" height="14" rx="2"/>
+        <path d="M2 10h20"/>
+      </svg>
+      Stripe Payments
+    </div>
+
+    <div class="sm-co-trust-item">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/>
+        <path d="M12 6v6l4 2"/>
+      </svg>
+      Instant Access
+    </div>
+  </div>
+</div>
+

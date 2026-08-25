@@ -1,0 +1,496 @@
+<!--
+  ================================================================
+  SCHAFER METHOD — Checkout Left Column
+  Module 09: Bandeja
+  Kajabi: Checkout Page → Section "Checkout" → Custom Code
+  Block width: 12
+  ================================================================
+-->
+
+
+<style>
+/* ── Kajabi checkout field colours ── */
+.pds-input__label-wrapper label.pds-input__label,
+.pds-input__label-wrapper label.pds-input__label span,
+label.pds-input__label[for="email"],
+label.pds-input__label[for="email"] span {
+  color: #ffffff !important;
+}
+
+.pds-input input.pds-input__field {
+  color: #ffffff !important;
+  caret-color: #ffffff !important;
+}
+
+.pds-input input.pds-input__field::placeholder {
+  color: rgba(255, 255, 255, 0.65) !important;
+  opacity: 1 !important;
+}
+
+.pds-input input.pds-input__field:-webkit-autofill,
+.pds-input input.pds-input__field:-webkit-autofill:hover,
+.pds-input input.pds-input__field:-webkit-autofill:focus {
+  -webkit-text-fill-color: #ffffff !important;
+  caret-color: #ffffff !important;
+}
+
+/* ── Kajabi checkout CTA ── */
+div.sage-frame.embedded-checkout__cta {
+  background: none !important;
+  background-color: transparent !important;
+}
+
+div.embedded-checkout__cta button.sage-btn[data-testid="popup-submit-button"] {
+  background: linear-gradient(90deg, #ff8a00, #e52e71) !important;
+  border: none !important;
+  color: #ffffff !important;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+  font-size: 18px !important;
+  font-weight: bold !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1px !important;
+  box-shadow: 0 4px 15px rgba(229, 46, 113, 0.4) !important;
+  transition: background .3s ease, transform .3s ease, box-shadow .3s ease !important;
+}
+
+div.embedded-checkout__cta button.sage-btn[data-testid="popup-submit-button"] span.sage-btn__truncate-text {
+  color: #ffffff !important;
+  font-family: inherit !important;
+  transition: color .2s ease !important;
+}
+
+div.embedded-checkout__cta button.sage-btn[data-testid="popup-submit-button"]:hover {
+  background: rgb(223, 255, 41) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(223, 255, 41, 0.5) !important;
+}
+
+div.embedded-checkout__cta button.sage-btn[data-testid="popup-submit-button"]:hover span.sage-btn__truncate-text {
+  color: #000000 !important;
+}
+
+div.embedded-checkout__cta button.sage-btn[data-testid="popup-submit-button"]:focus-visible {
+  outline: 3px solid rgba(223, 255, 41, 0.65) !important;
+  outline-offset: 3px !important;
+}
+
+/* ── Left column content ── */
+.sm-co {
+  --navy: rgb(19, 29, 42);
+  --ball: rgb(223, 255, 41);
+  --w16: rgba(255,255,255,.16);
+  --font: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 8px 0 40px;
+}
+
+.sm-co-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .3em;
+  color: var(--ball);
+  text-transform: uppercase;
+}
+
+.sm-co-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ball);
+  flex-shrink: 0;
+}
+
+.sm-co-headline {
+  font-size: 52px;
+  font-weight: 900;
+  font-style: italic;
+  line-height: .94;
+  letter-spacing: .01em;
+  color: #fff;
+  margin: 14px 0 0;
+}
+
+.sm-co-headline span { color: var(--ball); }
+
+.sm-co-sub {
+  font-size: 15px;
+  line-height: 1.55;
+  color: rgba(255,255,255,.72);
+  max-width: 500px;
+  margin: 14px 0 0;
+}
+
+.sm-co-section-lbl {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .3em;
+  color: rgba(255,255,255,.4);
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.sm-co-feats {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sm-co-feat {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 15px;
+  color: rgba(255,255,255,.9);
+  line-height: 1.35;
+}
+
+.sm-co-feat-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ball);
+  color: var(--navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.sm-co-feat-icon svg { display: block; }
+.sm-co-feat strong { color: #fff; font-weight: 700; }
+.sm-co-feat span { color: rgba(255,255,255,.65); font-size: 13px; display: block; margin-top: 2px; }
+
+.sm-co-div {
+  height: 1px;
+  background: var(--w16);
+  border: none;
+  margin: 0;
+}
+
+.sm-co-coach {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: rgba(255,255,255,.05);
+  border: 1px solid var(--w16);
+}
+
+.sm-co-coach-img {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 2px solid rgba(255,255,255,.2);
+}
+
+.sm-co-coach-body { display: flex; flex-direction: column; gap: 4px; }
+.sm-co-coach-quote { margin: 0; font-size: 14px; line-height: 1.45; color: rgba(255,255,255,.82); font-style: italic; }
+.sm-co-coach-name { font-size: 12px; font-weight: 700; letter-spacing: .06em; color: var(--ball); }
+
+.sm-co-guarantee {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: rgba(223,255,41,.07);
+  border: 1px solid rgba(223,255,41,.22);
+}
+
+.sm-co-guarantee-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--ball);
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sm-co-guarantee-title { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 3px; }
+.sm-co-guarantee-sub { font-size: 13px; line-height: 1.4; color: rgba(255,255,255,.6); }
+
+.sm-co-faq { display: flex; flex-direction: column; }
+.sm-co-faq-item { border-bottom: 1px solid var(--w16); }
+.sm-co-faq-item:first-child { border-top: 1px solid var(--w16); }
+
+.sm-co-faq-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255,255,255,.9);
+  text-align: left;
+}
+
+.sm-co-faq-btn:hover { color: #fff; }
+.sm-co-faq-chevron { flex-shrink: 0; transition: transform .22s ease; color: rgba(255,255,255,.4); }
+.sm-co-faq-item.open .sm-co-faq-chevron { transform: rotate(180deg); color: var(--ball); }
+
+.sm-co-faq-answer {
+  font-size: 13px;
+  line-height: 1.55;
+  color: rgba(255,255,255,.62);
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .28s ease, padding .22s ease;
+  padding: 0;
+}
+
+.sm-co-faq-item.open .sm-co-faq-answer {
+  max-height: 240px;
+  padding: 0 0 16px;
+}
+
+.sm-co-trust {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.sm-co-trust-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: rgba(255,255,255,.48);
+  font-weight: 600;
+  letter-spacing: .03em;
+}
+
+.sm-co-trust-item svg { color: rgba(255,255,255,.3); flex-shrink: 0; }
+
+@media (max-width: 680px) {
+  .sm-co-headline { font-size: 36px; }
+  .sm-co { gap: 26px; }
+}
+</style>
+
+
+<div class="sm-co">
+  <div>
+    <div class="sm-co-eyebrow">
+      <span class="sm-co-dot"></span>
+      Module 09 · You're one step away
+    </div>
+
+    <h2 class="sm-co-headline">
+      Control the net<br>
+      <span>with the Bandeja</span>
+    </h2>
+
+    <p class="sm-co-sub">
+      Master padel&#x27;s most iconic safety shot to maintain your position at the net and neutralize the opponent&#x27;s lob.
+    </p>
+  </div>
+
+  <hr class="sm-co-div">
+
+  <div>
+    <div class="sm-co-section-lbl">Inside this module</div>
+    <ul class="sm-co-feats">
+      <li class="sm-co-feat">
+        <span class="sm-co-feat-icon">
+<svg width="10" height="8" viewBox="0 0 10 8" fill="none" aria-hidden="true">
+<path d="M1 4l2.5 2.5L9 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</span>
+        <div>
+          <strong>The complete bandeja technique</strong>
+          <span>Learn preparation, contact, body rotation, and recovery for a controlled overhead.</span>
+        </div>
+      </li>
+      <li class="sm-co-feat">
+        <span class="sm-co-feat-icon">
+<svg width="10" height="8" viewBox="0 0 10 8" fill="none" aria-hidden="true">
+<path d="M1 4l2.5 2.5L9 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</span>
+        <div>
+          <strong>Neutralise the opponent&#x27;s lob</strong>
+          <span>Use depth and placement to prevent opponents from taking control of the rally.</span>
+        </div>
+      </li>
+      <li class="sm-co-feat">
+        <span class="sm-co-feat-icon">
+<svg width="10" height="8" viewBox="0 0 10 8" fill="none" aria-hidden="true">
+<path d="M1 4l2.5 2.5L9 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</span>
+        <div>
+          <strong>Maintain your net position</strong>
+          <span>Recover correctly after the shot and keep the tactical advantage.</span>
+        </div>
+      </li>
+      <li class="sm-co-feat">
+        <span class="sm-co-feat-icon">
+<svg width="10" height="8" viewBox="0 0 10 8" fill="none" aria-hidden="true">
+<path d="M1 4l2.5 2.5L9 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</span>
+        <div>
+          <strong>1 year of instant access</strong>
+          <span>Open the module immediately in your Kajabi library and revisit the shot progressions.</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <hr class="sm-co-div">
+
+  <div class="sm-co-coach">
+    <img
+      class="sm-co-coach-img"
+      src="https://dev.schafermethod.online/wp-content/uploads/2026/06/module1.webp"
+      alt="German Schäfer"
+    >
+    <div class="sm-co-coach-body">
+      <p class="sm-co-coach-quote">
+        “Every shot I teach has a reason. Learn it once, own it for life.”
+      </p>
+      <span class="sm-co-coach-name">— German Schäfer, Head Coach</span>
+    </div>
+  </div>
+
+  <div class="sm-co-guarantee">
+    <div class="sm-co-guarantee-icon">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5Zm-1 14-4-4 1.4-1.4 2.6 2.6 5.6-5.6L18 9Z"/>
+      </svg>
+    </div>
+    <div>
+      <div class="sm-co-guarantee-title">14-day money-back guarantee</div>
+      <div class="sm-co-guarantee-sub">
+        Not happy? Email us within 14 days — full refund, no questions asked.
+      </div>
+    </div>
+  </div>
+
+  <hr class="sm-co-div">
+
+  <div>
+    <div class="sm-co-section-lbl">Frequently asked</div>
+    <div class="sm-co-faq">
+      <div class="sm-co-faq-item">
+        <button class="sm-co-faq-btn" type="button" aria-expanded="false" onclick="smCoToggle(this)">
+          Is this module suitable for my level?
+          <svg class="sm-co-faq-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="sm-co-faq-answer">
+          This module is part of The Schafer Method progression. Newer players can use it to build correct foundations, while experienced players can use it to refine technique, positioning, and decision-making.
+        </div>
+      </div>
+      <div class="sm-co-faq-item">
+        <button class="sm-co-faq-btn" type="button" aria-expanded="false" onclick="smCoToggle(this)">
+          How do I access the content?
+          <svg class="sm-co-faq-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="sm-co-faq-answer">
+          Immediately after payment, your Kajabi member account is created and this module is unlocked. You will receive a confirmation email with your login link.
+        </div>
+      </div>
+      <div class="sm-co-faq-item">
+        <button class="sm-co-faq-btn" type="button" aria-expanded="false" onclick="smCoToggle(this)">
+          Can I upgrade to a larger package later?
+          <svg class="sm-co-faq-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="sm-co-faq-answer">
+          Yes — your module purchase can be credited toward an eligible package upgrade. Contact us after purchasing and we will help apply the available credit.
+        </div>
+      </div>
+      <div class="sm-co-faq-item">
+        <button class="sm-co-faq-btn" type="button" aria-expanded="false" onclick="smCoToggle(this)">
+          Is there a subscription or recurring charge?
+          <svg class="sm-co-faq-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="sm-co-faq-answer">
+          No. This is a one-time payment that gives you 1 year of access to this module. There are no recurring charges or hidden fees.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sm-co-trust">
+    <div class="sm-co-trust-item">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5Z"/>
+      </svg>
+      SSL Secured
+    </div>
+
+    <div class="sm-co-trust-item">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <rect x="2" y="5" width="20" height="14" rx="2"/>
+        <path d="M2 10h20"/>
+      </svg>
+      Stripe Payments
+    </div>
+
+    <div class="sm-co-trust-item">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/>
+        <path d="M12 6v6l4 2"/>
+      </svg>
+      Instant Access
+    </div>
+
+    <div class="sm-co-trust-item">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+      </svg>
+      14-day Guarantee
+    </div>
+  </div>
+</div>
+
+<script>
+function smCoToggle(btn) {
+  var scope = btn.closest('.sm-co');
+  var item = btn.closest('.sm-co-faq-item');
+  var isOpen = item.classList.contains('open');
+
+  scope.querySelectorAll('.sm-co-faq-item.open').forEach(function(el) {
+    el.classList.remove('open');
+    var openButton = el.querySelector('.sm-co-faq-btn');
+    if (openButton) openButton.setAttribute('aria-expanded', 'false');
+  });
+
+  if (!isOpen) {
+    item.classList.add('open');
+    btn.setAttribute('aria-expanded', 'true');
+  }
+}
+</script>
